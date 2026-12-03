@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en" class="is-blooming has-bloom">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Rahulraj P V · Portfolio</title>
+<meta name="description" content="Creative technologist and MRes Creative Computing graduate from UAL in London. My work connects machine learning, cinematic perception, audience behaviour and AI media systems. Builder of pitute, Gradient, Madhuri and ShadowStage." />
+<meta name="author" content="Rahulraj P V" />
+<meta name="theme-color" content="#0c0812" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Rahulraj P V · Portfolio" />
+<meta property="og:description" content="Research on human visual attention, cinematic perception and narrative structure, alongside AI systems for research discovery, news and radio." />
+<meta property="og:url" content="https://rahulrajpv.me/" />
+<meta property="og:image" content="https://rahulrajpv.me/media/og-lotus-2400.jpg" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="A pink glass lotus seen from above, an amber eye at its heart, among the stars." />
+<meta property="og:site_name" content="Rahulraj P V" />
+<meta name="twitter:title" content="Rahulraj P V · Portfolio" />
+<meta name="twitter:description" content="Research on human visual attention, cinematic perception and narrative structure, alongside AI systems for research discovery, news and radio." />
+<meta name="twitter:image" content="https://rahulrajpv.me/media/og-lotus-2400.jpg" />
+<meta name="twitter:site" content="@iam_r7d" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://rahulrajpv.me/" />
+<link rel="alternate" type="application/rss+xml" title="Rahulraj P V: Writing" href="/writing/feed.xml" />
+
+<!-- The faces are self-hosted in fonts/ and declared in css/style.css, so
+     there is no third-party request here and they work offline. -->
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/style.css?v=372" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131313'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23d8d8d8'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+<!-- loading: a petal ring that fills, and the count, until the moon is ready -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <svg class="loader__ring" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="loader__track" cx="60" cy="60" r="52"/><circle class="loader__fill" cx="60" cy="60" r="52" pathLength="100"/>
+    <path class="loader__petal" d="M60 34 C72 46 72 64 60 82 C48 64 48 46 60 34Z"/>
+  </svg>
+  <p class="loader__pct"><span id="loader-n">0</span>%</p>
+  <p class="loader__k">Rahulraj P V</p>
+</div>
+<script>
+(function () {
+  var el = document.getElementById("loader"); if (!el) return;
+  if (/[?&]noloader/.test(location.search)) { el.remove(); return; }
+  var n = document.getElementById("loader-n"), fill = el.querySelector(".loader__fill"), shown = 0, target = 4, done = false, ready = false;
+  function bump(v) { target = Math.max(target, v); }
+  /* the page itself is the first 60%: the document, the fonts, every image and script */
+  if (document.readyState !== "loading") bump(20); else document.addEventListener("DOMContentLoaded", function () { bump(20); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { bump(35); });
+  window.addEventListener("load", function () { bump(60); });
+  /* the opening's own loads are the rest, and 100 waits for its first drawn frames */
+  window.addEventListener("r7d:progress", function (e) { bump(Math.min(99, e.detail)); });
+  window.addEventListener("r7d:ready", function () { ready = true; });
+  var started = Date.now();
+  var tick = setInterval(function () {
+    if (ready && document.readyState === "complete") bump(100);
+    if (Date.now() - started > 25000) { ready = true; bump(100); }
+    shown += (target - shown) * 0.1 + (target > shown ? 0.15 : 0);
+    if (shown > target) shown = target;
+    var v = Math.floor(shown); n.textContent = v; fill.style.strokeDashoffset = (100 - shown).toFixed(2);
+    if (v >= 100 && !done) { done = true; clearInterval(tick); document.documentElement.classList.add("is-loaded"); setTimeout(function () { el.classList.add("is-done"); setTimeout(function () { el.remove(); }, 1200); }, 300); }
+  }, 30);
+})();
+</script>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <g id="i-ads"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a4.5 4.5 0 0 1 0 7"/></g>
+    <g id="i-weather"><path d="M7 18h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6-1.4A3.5 3.5 0 0 0 7 18z"/></g>
+    <g id="i-road"><path d="M12 3v3M12 10v4M12 18v3"/><path d="M7 3 4.5 21M17 3l2.5 18"/></g>
+    <g id="i-news"><path d="M4 5h13v14H4z"/><path d="M7 8.5h7M7 11.5h7M7 14.5h4"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/></g>
+    <g id="i-mic"><path d="M12 4a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-5 0v-5A2.5 2.5 0 0 1 12 4z"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V21M9 21h6"/></g>
+    <g id="i-layers"><path d="m12 3-9 5 9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></g>
+    <g id="i-eye"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></g>
+    <g id="i-chart"><path d="M4 20V11M10 20V4M16 20v-6M2.5 20h19"/></g>
+    <g id="i-code"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></g>
+    <g id="i-frame"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></g>
+    <g id="i-spark"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.6-3.6"/></g>
+<g id="i-laurel"><path class="lr-s" d="M11.40 21.20 Q2.40 16.00 6.80 3.40"/><path class="lr-l" d="M9.73 20.09 Q10.71 18.63 9.72 17.19 Q8.74 18.64 9.73 20.09Z"/><path class="lr-l" d="M9.73 20.09 Q8.10 19.46 6.91 20.76 Q8.55 21.38 9.73 20.09Z"/><path class="lr-l" d="M7.97 18.42 Q9.13 17.28 8.50 15.79 Q7.34 16.92 7.97 18.42Z"/><path class="lr-l" d="M7.97 18.42 Q6.60 17.55 5.29 18.50 Q6.66 19.37 7.97 18.42Z"/><path class="lr-l" d="M6.66 16.50 Q7.92 15.72 7.66 14.25 Q6.40 15.03 6.66 16.50Z"/><path class="lr-l" d="M6.66 16.50 Q5.61 15.44 4.24 16.03 Q5.29 17.08 6.66 16.50Z"/><path class="lr-l" d="M5.80 14.33 Q7.08 13.88 7.13 12.53 Q5.85 12.97 5.80 14.33Z"/><path class="lr-l" d="M5.80 14.33 Q5.07 13.18 3.74 13.43 Q4.47 14.58 5.80 14.33Z"/><path class="lr-l" d="M5.39 11.91 Q6.60 11.74 6.89 10.55 Q5.68 10.72 5.39 11.91Z"/><path class="lr-l" d="M5.39 11.91 Q4.95 10.77 3.73 10.75 Q4.17 11.90 5.39 11.91Z"/><path class="lr-l" d="M5.44 9.24 Q6.53 9.27 6.96 8.27 Q5.87 8.24 5.44 9.24Z"/><path class="lr-l" d="M5.44 9.24 Q5.22 8.17 4.15 7.98 Q4.37 9.05 5.44 9.24Z"/><path class="lr-l" d="M5.94 6.32 Q6.88 6.47 7.37 5.66 Q6.43 5.50 5.94 6.32Z"/><path class="lr-l" d="M5.94 6.32 Q5.88 5.36 4.97 5.07 Q5.03 6.02 5.94 6.32Z"/><path class="lr-l" d="M6.80 3.40 q0.60 -1.4 -0.40 -2.6 q-0.90 1.3 0.40 2.6Z"/><path class="lr-s" d="M12.60 21.20 Q21.60 16.00 17.20 3.40"/><path class="lr-l" d="M14.27 20.09 Q15.45 21.38 17.09 20.76 Q15.90 19.46 14.27 20.09Z"/><path class="lr-l" d="M14.27 20.09 Q15.26 18.64 14.28 17.19 Q13.29 18.63 14.27 20.09Z"/><path class="lr-l" d="M16.03 18.42 Q17.34 19.37 18.71 18.50 Q17.40 17.55 16.03 18.42Z"/><path class="lr-l" d="M16.03 18.42 Q16.66 16.92 15.50 15.79 Q14.87 17.28 16.03 18.42Z"/><path class="lr-l" d="M17.34 16.50 Q18.71 17.08 19.76 16.03 Q18.39 15.44 17.34 16.50Z"/><path class="lr-l" d="M17.34 16.50 Q17.60 15.03 16.34 14.25 Q16.08 15.72 17.34 16.50Z"/><path class="lr-l" d="M18.20 14.33 Q19.53 14.58 20.26 13.43 Q18.93 13.18 18.20 14.33Z"/><path class="lr-l" d="M18.20 14.33 Q18.15 12.97 16.87 12.53 Q16.92 13.88 18.20 14.33Z"/><path class="lr-l" d="M18.61 11.91 Q19.83 11.90 20.27 10.75 Q19.05 10.77 18.61 11.91Z"/><path class="lr-l" d="M18.61 11.91 Q18.32 10.72 17.11 10.55 Q17.40 11.74 18.61 11.91Z"/><path class="lr-l" d="M18.56 9.24 Q19.63 9.05 19.85 7.98 Q18.78 8.17 18.56 9.24Z"/><path class="lr-l" d="M18.56 9.24 Q18.13 8.24 17.04 8.27 Q17.47 9.27 18.56 9.24Z"/><path class="lr-l" d="M18.06 6.32 Q18.97 6.02 19.03 5.07 Q18.12 5.36 18.06 6.32Z"/><path class="lr-l" d="M18.06 6.32 Q17.57 5.50 16.63 5.66 Q17.12 6.47 18.06 6.32Z"/><path class="lr-l" d="M17.20 3.40 q-0.60 -1.4 0.40 -2.6 q0.90 1.3 -0.40 2.6Z"/><path class="lr-s" d="M10.6 21.4 Q12 20.4 13.4 21.4"/></g>
+    <g id="i-play"><path d="M9 7.5v9l7.5-4.5z"/></g>
+    <g id="i-link"><path d="M14 5h5v5M19 5l-8 8M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></g>
+    <g id="i-instagram"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.2" cy="6.8" r="0.6"/></g>
+    <g id="i-x"><path d="M4 4l16 16M20 4L4 20"/></g>
+    <g id="i-msg"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></g>
+    <g id="i-sun"><path d="M12 3v2M5.6 6.6 7 8M3 13h2M19 13h2M17 8l1.4-1.4M7 17a5 5 0 0 1 10 0"/><path d="M3 20h18"/></g>
+    <g id="i-cal"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.6"/><path d="M15.5 14.4v1.2l.8.6"/></g>
+    <g id="i-users"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.5 14.2a4.6 4.6 0 0 1 5.5 4.8"/></g>
+    <g id="i-bell"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+    <g id="i-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    <g id="i-check"><path d="M20 6.5 9.5 17 4 11.5"/></g>
+    <g id="i-net"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v2.5M11 10.5 6.5 16M13 10.5 17.5 16"/></g>
+  </defs>
+</svg>
+
+
+<!-- ══ the header: the sections, always one click away (js/header.js) ══ -->
+<header class="site-head" id="top">
+  <a class="site-head__name" href="#top" aria-label="Rahulraj P V, back to the top">Rahulraj&nbsp;P&nbsp;V</a>
+  <button class="site-head__menu" type="button" aria-expanded="false" aria-controls="site-nav">
+    <i class="site-head__bars" aria-hidden="true"></i><b>Menu</b>
+  </button>
+  <nav class="site-head__nav" id="site-nav" aria-label="Sections">
+    <div class="site-head__group">
+      <button class="site-head__drop" type="button" aria-expanded="false" aria-controls="nav-projects">Projects
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="site-head__panel" id="nav-projects">
+        <a href="#pitute"><b>pitute</b><span>A network for researchers</span></a>
+        <a href="#shadowstage"><b>ShadowStage</b><span>Kerala&rsquo;s shadow puppetry, in code</span></a>
+        <a href="#madhuri"><b>Madhuri</b><span>A campus radio station run by AI</span></a>
+        <a href="#shooshoo"><b>shoo shoo</b><span>A private space for two people</span></a>
+        <a href="#dinosynthesis"><b>DinoSynthesis</b><span>What a dinosaur might have sounded like</span></a>
+        <a href="#gradient"><b>Gradient</b><span>An AI newsroom</span></a>
+        <a href="#windmill"><b>windmill.ai</b><span>Decks from one line</span></a>
+        <a href="#labs"><b>Narrative DNA</b><span>Scripts read as a sequence</span></a>
+        <a href="#research"><b>Film research</b><span>How audiences watch films</span></a>
+      </div>
+    </div>
+    <a href="#publications">Research papers</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#recognition">Awards</a>
+    <a href="#expertise">Skills</a>
+    <a href="/writing/">Writing</a>
+    <a class="site-head__cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- the opening: a glass lotus, then the story told inside it, scroll by scroll (js/bloom.js) -->
+<section class="bloom" aria-label="My story">
+  <div class="bloom__stick">
+    <canvas class="bloom__gl" aria-hidden="true"></canvas>
+    <canvas class="bloom__halo" aria-hidden="true"></canvas>
+    <div class="eqfield" aria-hidden="true"></div>
+    <div class="bloom__mist" aria-hidden="true"></div>
+    <div class="bloom__deep" aria-hidden="true"></div>
+    <div class="bloom__veil" aria-hidden="true"></div>
+    <div class="bloom__flash" aria-hidden="true"></div>
+    <div class="bloom__story">
+      <div class="bloom__line" data-a="0.19" data-b="0.238"><p class="bloom__k">Chapter II &middot; A question</p><p class="bloom__t">&ldquo;One day we asked ourselves:<br>how do we see what we see?&rdquo;</p></div>
+      <div class="bloom__line bloom__line--frame" data-c="1" data-a="0.1" data-b="0.74"><p class="bloom__k">Chapter III &middot; Cinema</p><p class="bloom__t">&ldquo;Films became my answer, and my passion.<br>I wanted to make them. But first&hellip;&rdquo;</p></div>
+      <div class="bloom__line" data-a="0.262" data-b="0.33"><p class="bloom__k">Chapter IV &middot; Physics</p><p class="bloom__t">&ldquo;&hellip;I was studying physics. Around then,<br>we started asking how people understand films.&rdquo;</p></div>
+      <div class="bloom__line" data-a="0.335" data-b="0.4"><p class="bloom__k">Chapter V</p><p class="bloom__t">&ldquo;With friends, we ran experiments<br>and analysed how people watch.&rdquo;</p><p class="bloom__s">Every result gave us a rush of dopamine.</p></div>
+      <div class="bloom__line bloom__line--low" data-a="0.405" data-b="0.49"><p class="bloom__k">Chapter VI</p><p class="bloom__t">&ldquo;To understand the patterns, I joined a PG Diploma in Data Science<br>and Analytics at Kannur University, Mangattuparamba campus.&rdquo;</p><p class="bloom__s">My first skills in AI and data science. A second chance in life.</p></div>
+      <div class="bloom__line bloom__line--low" data-a="0.5" data-b="0.585"><p class="bloom__k">Chapter VII</p><p class="bloom__t">&ldquo;And later, I joined Digital University Kerala for an MTech.<br>Guided by Professor Asharaf S, I changed a lot.&rdquo;</p><p class="bloom__s">New skills in AI and data science, and many late nights.</p></div>
+      <div class="bloom__line" data-a="0.64" data-b="0.685"><p class="bloom__k">Chapter VIII</p><p class="bloom__t">&ldquo;But I felt I had to learn more,<br>to truly understand human perception.&rdquo;</p><p class="bloom__s">So I wrote to Professor Tim J. Smith at the Creative Computing Institute, University of the Arts London.</p></div>
+      <div class="bloom__line" data-a="0.69" data-b="0.745"><p class="bloom__k">Chapter IX</p><p class="bloom__t">&ldquo;Then the email came: a place at UAL,<br>with a &pound;25,000 UAL International Postgraduate Scholarship.&rdquo;</p><p class="bloom__s">An MRes in Creative Computing, with Tim as my supervisor. I read it three times. The hard work had paid off.</p></div>
+      <div class="bloom__line bloom__line--top" data-i="1" data-a="0.06" data-b="0.6"><p class="bloom__k">Chapter I &middot; Home</p><p class="bloom__t">&ldquo;I grew up in Kannur,<br>in the north of Kerala, India.&rdquo;</p></div>
+      <div class="bloom__line bloom__name" data-a="0.82" data-b="9"><p class="bloom__k">Chapter X &middot; Me</p><p class="bloom__s bloom__lead">This is my story. My name is</p><p class="bloom__n">Rahulraj P V</p></div>
+    </div>
+    <div class="bloom__hello" aria-hidden="true"><p class="bloom__hello-k">Portfolio website</p><div class="bloom__hello-w"><p class="bloom__hello-n bloom__hello-sh">Rahulraj P V</p><p class="bloom__hello-n bloom__hello-rim" aria-hidden="true">Rahulraj P V</p><p class="bloom__hello-n bloom__hello-fg">Rahulraj P V</p></div></div>
+    <div class="bloom__choices"><button class="bloom__start" type="button"><span class="bloom__start-p" aria-hidden="true"></span>Start</button><button class="bloom__start bloom__skip2" type="button">Skip</button></div>
+    <button class="bloom__skip" type="button" aria-label="Skip the story">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="bloom__ring-bg" cx="20" cy="20" r="17"/><circle class="bloom__ring" cx="20" cy="20" r="17" pathLength="1"/>
+        <path class="bloom__petal" d="M20 9 C26 14 26 22 20 29 C14 22 14 14 20 9Z"/></svg>
+      <span>Skip story</span>
+    </button>
+    <nav class="bloom__social" aria-label="Elsewhere"><a href="https://www.linkedin.com/in/rahulrajpvr7d/" rel="noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.5 9h2.9v1.4h.04c.4-.76 1.4-1.6 2.9-1.6 3.1 0 3.66 2 3.66 4.7V19h-3v-4.8c0-1.15-.02-2.6-1.6-2.6-1.6 0-1.85 1.25-1.85 2.5V19h-3z" fill="currentColor" stroke="none"/></svg></a><a href="https://github.com/iamr7d" rel="noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-2.7 16.57c.43.08.58-.18.58-.4v-1.5c-2.36.5-2.86-1.02-2.86-1.02-.39-.98-.95-1.24-.95-1.24-.77-.53.06-.52.06-.52.85.06 1.3.88 1.3.88.76 1.3 1.99.92 2.48.7.08-.55.3-.92.54-1.13-1.89-.21-3.87-.94-3.87-4.2 0-.93.33-1.69.88-2.28-.09-.22-.38-1.08.08-2.25 0 0 .72-.23 2.34.87a8.1 8.1 0 0 1 4.26 0c1.62-1.1 2.34-.87 2.34-.87.46 1.17.17 2.03.08 2.25.55.6.88 1.35.88 2.28 0 3.27-1.99 3.99-3.88 4.2.3.26.58.78.58 1.58v2.34c0 .22.15.49.59.4A8.5 8.5 0 0 0 12 3.5z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.instagram.com/rahulrajpvr7d/" rel="noopener" target="_blank" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r="0.7" fill="currentColor"/></svg></a><a href="https://x.com/iam_r7d" rel="noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h3.6l4.1 5.6 4.7-5.6h1.9l-5.7 6.8 6.4 8.2h-3.6l-4.4-5.9-5 5.9H5.1l6-7.1z" fill="currentColor" stroke="none"/></svg></a><a href="https://rahulrajpvr7d.medium.com/" rel="noopener" target="_blank" aria-label="Medium" title="Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7.6" cy="12" rx="4.6" ry="4.8" fill="currentColor" stroke="none"/><ellipse cx="15.6" cy="12" rx="2.2" ry="4.5" fill="currentColor" stroke="none"/><ellipse cx="19.6" cy="12" rx="0.8" ry="4" fill="currentColor" stroke="none"/></svg></a><a href="mailto:rahulrajpv.ai@gmail.com" rel="noopener" target="_blank" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a><a href="https://pitute.org/" rel="noopener" target="_blank" aria-label="pitute" title="pitute"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.2 3.6 4.8 3.6 8s-1.2 5.8-3.6 8c-2.4-2.2-3.6-4.8-3.6-8s1.2-5.8 3.6-8z"/></svg></a></nav>
+    <p class="bloom__cue" aria-hidden="true">Scroll</p>
+  </div>
+</section>
+
+<section class="hero">
+  <!-- the world at night: pitute's map as an LED board, with the agents and the stops -->
+  <!-- the latest project, over its own map -->
+  <a class="latest" href="https://pitute.org/" rel="noopener" target="_blank">
+    <img class="latest__mark" src="media/pitute-mark.webp" alt="" width="256" height="217">
+    <span class="latest__txt"><span class="latest__k">Latest project</span><span class="latest__n">pitute<span class="latest__stop">.</span></span><span class="latest__d">A network that finds researchers by the work they do.</span></span>
+    <span class="latest__go">Log in to pitute.org <span aria-hidden="true">&rarr;</span></span>
+  </a>
+  <div class="nightmap" id="nightmap" aria-hidden="true">
+    <canvas class="nightmap__base"></canvas>
+    <canvas class="nightmap__live"></canvas>
+    <div class="nightmap__card"><img class="nightmap__pic" alt="" hidden decoding="async" loading="lazy" decoding="async"><p class="nightmap__kind"></p><p class="nightmap__title"></p><p class="nightmap__place"></p></div>
+    <div class="nightmap__tip"></div>
+  </div>
+  <!-- Gradient on the set: the hero's picture -->
+  <figure class="hero-tv" aria-label="Gradient, an AI news channel, playing on a 1970s television">
+    <div class="tv" id="tv">
+      <img class="tv__body" src="media/tv.webp?v=180"
+           alt="A wooden 1970s television set" loading="lazy" decoding="async">
+      <div class="tvknob tvknob--power" title="On / off">
+        <span class="tvknob__face"></span>
+        <span class="tvknob__mark"></span>
+        <span class="tvknob__state" id="tv-power-state">on</span>
+        <input type="range" autocomplete="off" id="tv-power" min="0" max="100" value="100" step="100"
+               aria-label="Switch the set on or off" />
+      </div>
+      <div class="tvknob tvknob--vol" title="Volume">
+        <span class="tvknob__face"></span>
+        <span class="tvknob__mark"></span>
+        <span class="tvknob__state">vol</span>
+        <input type="range" autocomplete="off" id="tv-vol" min="0" max="100" value="80" aria-label="Volume" />
+      </div>
+
+      <div class="tv__screen" id="tv-screen"></div>
+    </div>
+    <figcaption class="hero-tv__cap"><a href="#gradient">Gradient</a>, an AI newsroom that puts itself to air. Upper knob is power, lower is volume.</figcaption>
+  </figure>
+
+  <!-- heading layer: the head crosses in front of it -->
+  <main class="stage">
+    <h1 class="title visually-hidden">
+      <span>Rahulraj</span>
+      <span>P V</span>
+    </h1>
+
+    <div class="bio">
+      <p class="bio__lede">I study how people watch films, and use machine learning to investigate attention, perception and audience behaviour.</p>
+      <p>MRes Creative Computing graduate from the Creative Computing Institute at the University of the Arts London, where I worked with Professor Tim J. Smith. I build pitute, Gradient, Madhuri and ShadowStage.</p>
+      <p class="bio__meta"><span>Researcher and creative technologist</span><span>Kerala to London</span></p>
+    </div>
+  </main>
+</section>
+
+<!-- ══ the projects, as folders: the face slides down and the thing inside rises ══ -->
+<section class="folders" id="projects" aria-labelledby="folders-title">
+  <div class="folders__head">
+    <p class="folders__kick">Selected projects</p>
+    <h2 class="folders__title" id="folders-title">Six folders, each one a thing I built</h2>
+  </div>
+  <div class="folders__row">
+    <a class="fold" href="#pitute" style="--g1:#5a3cff;--g2:#b06cff;--g3:#3ad1ff;--face:#1f1752;--ink:#efeaff;--sub:rgba(239,234,255,.55)">
+      <span class="fold__back"></span>
+      <img class="fold__obj fold__obj--mark" src="media/pitute-mark.webp" alt="" width="256" height="217" loading="lazy" decoding="async">
+      <span class="fold__face"><b class="fold__n">01</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">pitute</span><span class="fold__text">A network that finds researchers by the work they do.</span></span>
+    </a>
+    <a class="fold" href="#gradient" style="--g1:#ff8a6a;--g2:#e0457b;--g3:#ffcf9a;--face:#dcdcdf;--ink:#121214;--sub:rgba(18,18,20,.55)">
+      <span class="fold__back"></span>
+      <img class="fold__obj fold__obj--tv" src="media/tv.webp" alt="" width="1422" height="984" loading="lazy" decoding="async">
+      <span class="fold__face"><b class="fold__n">02</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">Gradient</span><span class="fold__text">A newsroom of AI agents that puts itself to air.</span></span>
+    </a>
+    <a class="fold" href="#madhuri" style="--g1:#bcd2ef;--g2:#7d93b8;--g3:#eef3ff;--face:#15181d;--ink:#eef1f5;--sub:rgba(238,241,245,.5)">
+      <span class="fold__back"></span>
+      <img class="fold__obj fold__obj--radio" src="media/radio-folder.webp?v=1" alt="" width="1200" height="823" loading="lazy" decoding="async">
+      <span class="fold__face"><b class="fold__n">03</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">Madhuri</span><span class="fold__text">A campus radio station, run by AI.</span></span>
+    </a>
+    <a class="fold" href="#shadowstage" style="--g1:#ffb347;--g2:#ff5e3a;--g3:#ffe7a8;--face:#2a1408;--ink:#fff0de;--sub:rgba(255,240,222,.55)">
+      <span class="fold__back"></span>
+      <img class="fold__obj fold__obj--puppet" src="media/puppets/rama.webp" alt="" width="1030" height="1200" loading="lazy" decoding="async">
+      <span class="fold__face"><b class="fold__n">04</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">ShadowStage</span><span class="fold__text">Tholpavakkoothu, Kerala&rsquo;s shadow puppetry, in code.</span></span>
+    </a>
+    <a class="fold" href="#dinosynthesis" style="--g1:#6be3a4;--g2:#1d8f74;--g3:#d6ffb0;--face:#e9efe6;--ink:#0f1a14;--sub:rgba(15,26,20,.55)">
+      <span class="fold__back"></span>
+      <img class="fold__obj fold__obj--dino" src="media/dino-figure.webp" alt="" width="900" height="339" loading="lazy" decoding="async">
+      <span class="fold__face"><b class="fold__n">05</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">DinoSynthesis</span><span class="fold__text">A dinosaur&rsquo;s call, made by a model.</span></span>
+    </a>
+    <a class="fold" href="#windmill" style="--g1:#7af0ff;--g2:#7a5cff;--g3:#ff9ee8;--face:#0c1630;--ink:#e8f4ff;--sub:rgba(232,244,255,.5)">
+      <span class="fold__back"></span>
+      <svg class="fold__obj fold__obj--mill" viewBox="0 0 200 220" aria-hidden="true">
+        <defs><linearGradient id="millg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfe6ff"/><stop offset="1" stop-color="#8fa8ff"/></linearGradient></defs>
+        <path d="M86 214 L94 92 h12 l8 122 z" fill="url(#millg)" opacity=".95"/>
+        <g class="fold__sails"><path d="M100 92 L96 10 h8 z M100 92 L178 70 l2 8 z M100 92 L130 168 l-7 4 z M100 92 L22 112 l-2 -8 z" fill="url(#millg)"/><circle cx="100" cy="92" r="7" fill="#fff"/></g>
+      </svg>
+      <span class="fold__face"><b class="fold__n">06</b><i class="fold__go" aria-hidden="true">&#8599;</i><span class="fold__name">windmill.ai</span><span class="fold__text">Talks into slides: code, timers and all.</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ══ pitute ═══════════════════════════════════════════════ -->
+<section class="pitute" id="pitute">
+
+  <div class="lap" id="lap">
+    <div class="lap__lid">
+      <div class="lap__screen" id="lap-screen">
+        <img class="lap__shot" src="media/pitute-landing.webp?v=191" alt="pitute.org, the landing page: the map of open research opportunities, sign-up, what pitute does, and what early testers say."
+             width="1500" height="4068" loading="lazy" decoding="async" />
+        <div class="lap__boot"><span></span><span></span><span></span></div>
+      </div>
+      <span class="lap__notch"></span>
+    </div>
+    <div class="lap__base">
+      <span class="lap__hinge"></span>
+      <button type="button" class="lap__power" id="lap-power" aria-pressed="true"
+              aria-label="Power">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 3.6v7.2" /><path d="M7.8 6.4a6.4 6.4 0 1 0 8.4 0" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="lap__note">pitute.org, the landing page as it is today. Scroll the screen.</p>
+  </div>
+
+  <aside class="about">
+    <h2 class="about__title about__title--pit">
+      <span class="about__pit">pitute<span class="about__pitstop">.</span></span>
+    </h2>
+    <p class="about__tag">A social network for researchers</p>
+
+    <p class="about__lede">
+      A network for researchers: scholarships, PhDs, postdocs and research
+      opportunities, and the people behind the work, in one place. pitute
+      surfaces researchers by the work they do, so opportunity reaches talent
+      anywhere.
+    </p>
+
+    <ul class="feats feats--pit">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg>Every opportunity worldwide</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>Matched to you</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Chat with your feed</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Daily Brief</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Agents that work for you</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>Verified researchers</li>
+    </ul>
+
+    <p class="about__body">
+      You search for the work and the people come back. Scholarships, PhDs,
+      postdocs, fellowships, jobs and grants are read every day from the
+      funders, universities and organisers that publish them, more than ninety
+      official sources worldwide, and every listing links to
+      its official page. Joy, pitute&rsquo;s assistant, steers your feed in your
+      own words; a Daily Brief each morning says what is new and what closes
+      this week; save a call and its deadline lands on your calendar, then
+      follow the application from saved to offer. Papers open as card decks,
+      your pitute address doubles as a portfolio, and members verify with ORCID
+      or an institutional email. Live at pitute.org since October 2026, with
+      more than 150,000 open opportunities worldwide, over 30,000 of them research
+      roles, ninety seven data models and more
+      than 3,500 tests behind it. Free to join, and your data is never sold.
+    </p>
+
+    <figure class="pitquote">
+      <p class="pitquote__score"><b>4.8</b> from early testers</p>
+      <blockquote>&ldquo;It&rsquo;s almost another &lsquo;Google&rsquo; for researchers.&rdquo;</blockquote>
+      <figcaption>Akshay Sundar, early tester</figcaption>
+    </figure>
+
+    <p class="label label--kit">Built with</p>
+    <ul class="kit kit--pit">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Next.js 16</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>React 19</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>TypeScript</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Prisma 7</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Postgres</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>Auth.js</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Tailwind 4</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg>MapLibre</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Groq</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>Vitest</li>
+    </ul>
+
+    <div class="links">
+      <a class="store store--pit" href="https://pitute.org/" rel="noopener" target="_blank">
+        <img class="store__mark" src="media/pitute-mark.webp?v=180" alt="" width="26" height="22" decoding="async" loading="lazy" decoding="async">
+        <span class="store__text"><small>Open</small>pitute</span>
+      </a>
+    </div>
+  </aside>
+</section>
+
+<!-- ══ what pitute does: its own onboarding scenes, playing as they come into view (js/pitfeat.js) ══ -->
+<section class="pitfeat" id="pitute-does" aria-labelledby="pitfeat-title">
+  <div class="pitfeat__head">
+    <h2 id="pitfeat-title" class="pitfeat__title">What pitute does</h2>
+    <p class="pitfeat__sub">One place to find research opportunities, keep up with your field and apply on time.</p>
+  </div>
+
+  <ul class="pitfeat__grid">
+    <li class="pf" data-scene="steer">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--violet"><svg class="icon" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span>
+        <div><h3>Chat with your feed</h3><p>Tell Joy what you want more or less of, in your own words. You confirm, and your feed, matches and agents follow it.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--col">
+          <div class="pf-ask"><img class="pf-joy" src="media/agents/joy.webp?v=183" alt="" loading="lazy" decoding="async"><span class="pf-ask__text"><span class="js-typed" data-text="More eye tracking, no off-topic posts" data-delay="250" data-speed="38"></span><span class="s-caret"></span></span><span class="pf-send"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></div>
+          <div class="sc-row">
+            <div class="pf-card pf-card--ask s-rise" style="animation-delay:1500ms">
+              <p class="pf-b">Remember this everywhere?</p>
+              <div class="pf-chips"><span><i>More of</i><b>eye tracking</b></span><span><i>Never show</i><b class="pf-lt">off-topic posts</b></span></div>
+              <span class="pf-swap"><span class="s-wordOut pf-btn" style="animation-delay:2700ms">Remember</span><span class="s-wordIn pf-ok" style="animation-delay:2700ms"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Remembered</span></span>
+            </div>
+            <div class="pf-feed">
+              <p class="pf-cap">Your feed</p>
+              <span class="pf-feedrow s-steerUp" style="top:18px"><i style="background:#8b5cf6"></i>Eye tracking</span>
+              <span class="pf-feedrow" style="top:54px"><i style="background:#10b981"></i>Neuroscience</span>
+              <span class="pf-feedrow s-steerDown" style="top:90px"><i style="background:#f97316"></i><span class="s-strike">I took a cat home</span></span>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf" data-scene="match">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--emerald"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg></span>
+        <div><h3>Matched to you</h3><p>Ranked by your career stage and subjects, with eligibility checked against facts quoted from the call itself.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--center">
+          <div class="pf-card pf-card--match">
+            <span class="pf-badge s-pop" style="animation-delay:2900ms"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> You can apply</span>
+            <p class="pf-h">PhD in climate modelling</p>
+            <p class="pf-m">University in Scotland, UK</p>
+            <div class="pf-meter"><span><i class="s-meterFill" style="animation-delay:350ms"></i></span><span><i class="s-meterFill" style="animation-delay:600ms"></i></span><span><i class="s-meterFill" style="animation-delay:850ms"></i></span><b class="s-rise" style="animation-delay:1100ms">Strong match</b></div>
+            <p class="pf-cap pf-cap--rule">Can you apply?</p>
+            <ul class="pf-quotes">
+              <li class="s-rise" style="animation-delay:1500ms"><span class="pf-tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><q>Open to applicants of any nationality</q></li>
+              <li class="s-rise" style="animation-delay:1920ms"><span class="pf-tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><q>A master&rsquo;s degree in a related subject</q></li>
+              <li class="s-rise" style="animation-delay:2340ms"><span class="pf-tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><q>Covers fees and a living stipend</q></li>
+            </ul>
+          </div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf" data-scene="brief">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--amber"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span>
+        <div><h3>Daily Brief</h3><p>Each morning: what is new for you, what closes this week, and a plan for the day.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--center">
+          <div class="pf-card pf-card--brief">
+            <div class="pf-brief__head"><img class="pf-joy pf-joy--big" src="media/agents/joy.webp?v=183" alt="" loading="lazy" decoding="async"><div><p class="pf-h pf-h--w">Good morning</p><p class="pf-m pf-m--w">Your brief for today</p></div></div>
+            <div class="pf-stats">
+              <span><b class="js-count" data-to="12" data-delay="300">0</b><i>new matches</i></span>
+              <span><b class="js-count" data-to="4" data-delay="500">0</b><i>papers</i></span>
+              <span><b class="js-count" data-to="9" data-delay="700">0</b><i>days to a deadline</i></span>
+            </div>
+            <div class="pf-tabs js-tabs"><span class="is-on">Today</span><span>Week</span><span>Plan with Joy</span></div>
+            <div class="pf-row pf-row--line s-slideIn js-tabrow"><span class="pf-sq"></span><span><b>PhD in neuroscience, Netherlands</b><i>Strong match</i></span></div>
+          </div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf" data-scene="deadline">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--rose"><svg class="icon" viewBox="0 0 24 24"><use href="#i-cal"/></svg></span>
+        <div><h3>Deadlines and applications</h3><p>Save a call and its deadline goes on your calendar. Follow each application from saved to offer.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--center sc--gap">
+          <div class="pf-count js-countdown">
+            <span class="s-pop"><b>20</b><i>Days</i></span><span class="s-pop" style="animation-delay:90ms"><b>07</b><i>Hrs</i></span><span class="s-pop" style="animation-delay:180ms"><b>41</b><i>Min</i></span><span class="s-pop" style="animation-delay:270ms"><b class="s-tick">30</b><i>Sec</i></span>
+          </div>
+          <div class="pf-card pf-card--plan">
+            <div class="pf-plan__head"><span class="pf-b">Your plan</span><span class="pf-pill s-pop" style="animation-delay:600ms"><svg class="s-ringBell" viewBox="0 0 24 24"><use href="#i-bell"/></svg> Reminders on</span></div>
+            <ul class="pf-plan">
+              <li><span class="pf-box2 s-checkFill" style="animation-delay:1200ms"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Ask two referees</span><i>Today</i></li>
+              <li><span class="pf-box2 s-checkFill" style="animation-delay:2000ms"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Draft the research proposal</span><i>Week 2</i></li>
+              <li><span class="pf-box2 s-checkFill" style="animation-delay:2800ms"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Submit on the official page</span><i>Week 3</i></li>
+            </ul>
+          </div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf" data-scene="watch">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--sky"><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+        <div><h3>Agents that work for you</h3><p>Each has one job and keeps at it while you do your research. Make one for anything you are waiting for.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--col">
+          <div class="pf-ask"><img class="pf-joy" src="media/agents/joy.webp?v=183" alt="" loading="lazy" decoding="async"><span class="pf-ask__text"><span class="js-typed" data-text="Tell me when Oxford opens a PhD in AI" data-delay="250" data-speed="34"></span><span class="s-caret"></span></span><span class="pf-send"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></div>
+          <div class="pf-row pf-row--card s-rise" style="animation-delay:1700ms"><span class="pf-face" data-face="cast-scout"></span><span><b>Scout is watching for you</b><span class="pf-tags"><em>University of Oxford</em><em>PhD</em><em>AI</em></span></span></div>
+          <div class="pf-row pf-row--alert s-slideIn" style="animation-delay:3000ms"><span class="pf-bell"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><span><b>Oxford opened a PhD in AI</b><i>Scout, just now · Closes 12 Jan</i></span></div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf" data-scene="papers">
+      <div class="pf__top">
+        <span class="pf__icon pf__icon--indigo"><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg></span>
+        <div><h3>Papers explained as card decks</h3><p>A paper in its own order, one card at a time: abstract, method, results, conclusion and references.</p></div>
+      </div>
+      <div class="pf__stage"><div class="pf__scene" aria-hidden="true">
+        <div class="sc sc--split">
+          <div class="pf-deck">
+            <div class="pf-deck__pile"><span></span><span></span><div class="pf-deck__card js-deck"></div></div>
+            <div class="pf-dots js-dots"><span class="is-on"></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="pf-side">
+            <div class="pf-card pf-card--who s-rise" style="animation-delay:200ms">
+              <span class="pf-who"><span class="pf-av">AR</span><span><b>Dr Ana Ruiz</b><i>Marine ecology, Lisbon</i></span></span>
+              <span class="pf-swap"><span class="s-wordOut pf-btn">Follow</span><span class="s-wordIn pf-ok pf-ok--plain">Following</span></span>
+            </div>
+            <div class="pf-row pf-row--card s-slideIn" style="animation-delay:1400ms"><span class="pf-face" data-face="animal-owl"></span><span><b>Inky posted a paper</b><i>4 cards · just now</i></span></div>
+          </div>
+        </div>
+      </div></div>
+    </li>
+
+    <li class="pf pf--wide" data-scene="crowd">
+      <div class="pf__top pf__top--wide">
+        <span class="pf__icon pf__icon--violet"><svg class="icon" viewBox="0 0 24 24"><use href="#i-users"/></svg></span>
+        <div><h3>We&rsquo;re here for you</h3><p>Agents that read, watch and post for you around the clock. Make as many as you like and give each its own face: thirty nine of them, from felted researchers to a bird and a puppy drawn by a child. Each one also keeps watch over a city on the map at the top of this page.</p></div>
+      </div>
+      <div class="pf-crowd js-crowd" aria-hidden="true"></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ══ ShadowStage: Tholpavakkoothu, the shadow puppetry of Kerala (js/labs.js) ══ -->
+<section class="shadowsec" id="shadowstage" aria-label="ShadowStage">
+  <div class="labs__grid">
+    <article class="lab lab--shadow">
+      <div class="lab__intro">
+        <p class="lab__kicker">Before the show</p>
+        <h3 class="lab__ititle">What Tholpavakkoothu is</h3>
+        <div class="lab__icols">
+          <p>Tholpavakkoothu takes its name from <i>thol</i>, leather, <i>pava</i>,
+             puppet, and <i>koothu</i>, play. It is the shadow puppet theatre of
+             the Palakkad, Thrissur and Malappuram districts of Kerala, and it is
+             played as an offering to the goddess Bhadrakali. The story goes that
+             she was away fighting the demon Darika when Rama killed Ravana, so
+             the war is played again for her, with her idol set on a pedestal
+             facing the screen.</p>
+          <p>It is performed in a temple theatre, the koothumadam, a long stage
+             with a white cloth stretched across it. Behind the cloth, 21 lamps of
+             halved coconut shell or clay sit evenly along a wooden beam, the
+             vilakku madam. The puppets, cut from goat skin (once deer skin),
+             painted with vegetable dyes and some four feet tall, are held flat
+             against the cloth on two sticks, one for the body and a thinner one
+             for a limb, so each throws a sharp shadow and its punched holes turn
+             into points of light.</p>
+          <p>The text is the Kamba Ramayana, sung and argued in a mix of Tamil,
+             Malayalam and Sanskrit by the pulavar, the lead puppeteer and a
+             scholar, who learns more than 3,000 verses over six to ten years of
+             training. A full telling uses 180 to 200 puppets and up to 40
+             artists, runs 21 nights from dusk to dawn, and plays between January
+             and May to the chenda, maddalam, ezhupara, ilathalam, conch and
+             cherukuzhal.</p>
+        </div>
+        <p class="lab__credit">Sources: <a href="https://en.wikipedia.org/wiki/Tholpavakoothu" rel="noopener" target="_blank">Tholpavakoothu</a>, Wikipedia;
+          <a href="https://keralamuseum.org/article/tthe-koonathara-shadow-puppeteers/" rel="noopener" target="_blank">The Koonathara shadow puppeteers</a>, Museum of Kerala History.</p>
+      </div>
+      <div class="lab__show">
+      <div class="lab__stage shadow">
+        <div class="shadow__cloth">
+          <span class="shadow__glow"></span>
+          <svg class="shadow__puppet" viewBox="0 0 200 260" aria-hidden="true">
+            <g class="sp-body">
+              <!-- the back arm, behind the body -->
+              <g class="sp-arm sp-arm--back" style="transform-origin: 112px 92px">
+                <path d="M112 92 L138 132 L134 136 L108 98 Z"/>
+                <g class="sp-fore" style="transform-origin: 136px 134px"><path d="M136 134 L152 170 L147 172 L132 137 Z"/><line class="sp-stick" x1="150" y1="171" x2="168" y2="258"/></g>
+              </g>
+              <!-- crown, head and torso cut as one, with the punched holes of a leather puppet -->
+              <path class="sp-crown" d="M84 30 L92 8 L98 22 L104 4 L110 22 L116 8 L122 30 Q103 36 84 30 Z"/>
+              <path d="M88 34 Q103 28 118 34 Q122 50 114 60 L112 66 Q103 70 94 66 L92 60 Q84 50 88 34 Z"/>
+              <path d="M90 70 Q103 64 116 70 L124 100 Q126 130 118 150 L88 150 Q80 130 82 100 Z"/>
+              <path d="M84 150 L122 150 L130 196 L76 196 Z"/>
+              <circle class="sp-hole" cx="103" cy="92" r="3"/><circle class="sp-hole" cx="95" cy="112" r="2.2"/><circle class="sp-hole" cx="111" cy="112" r="2.2"/>
+              <circle class="sp-hole" cx="103" cy="130" r="2.6"/><circle class="sp-hole" cx="92" cy="172" r="2.4"/><circle class="sp-hole" cx="114" cy="172" r="2.4"/>
+              <path d="M84 196 L94 196 L92 240 L84 240 Z"/><path d="M112 196 L122 196 L124 240 L114 240 Z"/>
+              <!-- the front arm, raised and lowered on its stick -->
+              <g class="sp-arm sp-arm--front" style="transform-origin: 92px 92px">
+                <path d="M92 92 L62 124 L66 129 L96 98 Z"/>
+                <g class="sp-fore" style="transform-origin: 64px 126px"><path d="M64 126 L44 92 L49 89 L68 122 Z"/><path class="sp-bow" d="M40 70 Q30 92 42 114" /><line class="sp-stick" x1="46" y1="90" x2="20" y2="258"/></g>
+              </g>
+              <line class="sp-stick sp-stick--main" x1="103" y1="150" x2="103" y2="260"/>
+            </g>
+            <!-- the joint graph the motion grammar runs on -->
+            <g class="sp-joints">
+              <line x1="103" y1="52" x2="103" y2="92"/><line x1="92" y1="92" x2="64" y2="126"/><line x1="64" y1="126" x2="46" y2="90"/>
+              <line x1="112" y1="92" x2="136" y2="134"/><line x1="136" y1="134" x2="150" y2="171"/><line x1="103" y1="92" x2="103" y2="150"/>
+              <circle cx="103" cy="52" r="4"/><circle cx="92" cy="92" r="4"/><circle cx="112" cy="92" r="4"/><circle cx="64" cy="126" r="4"/>
+              <circle cx="136" cy="134" r="4"/><circle cx="46" cy="90" r="4"/><circle cx="150" cy="171" r="4"/><circle cx="103" cy="150" r="4"/>
+            </g>
+          </svg>
+          <!-- the vilakku madam: 21 lamps on a beam behind the cloth, so their light comes through it -->
+          <span class="shadow__lamps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="shadow__cast"></div>
+          <!-- written on the cloth: the scene, who each figure is beside it, and the move as a surtitle -->
+          <div class="shadow__over" aria-live="polite">
+            <p class="shadow__scene"><span class="shadow__sn">Scene <span class="js-scene-n">1</span> of 4</span> <span class="js-scene-title">The invocation</span></p>
+            <div class="shadow__intro js-intro"><p class="shadow__ikick"></p><h4 class="shadow__ititle"></h4><p class="shadow__itext"></p></div>
+            <div class="shadow__desc js-desc"><b></b><span></span></div>
+          </div>
+        </div>
+        <button class="shadow__sound" type="button" aria-pressed="false" aria-label="Play the Tholpavakkoothu recording">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span>Sound off</span>
+        </button>
+        <audio class="shadow__audio" src="media/pavakkoothu.mp3?v=202" loop preload="none"></audio>
+        <div class="shadow__hud" aria-hidden="true">
+          <p class="shadow__cap">Motion grammar</p>
+          <p class="shadow__seq"><b data-m="0">Enter</b><b data-m="1">Address</b><b data-m="2">Strike</b><b data-m="3">Withdraw</b></p>
+          <p class="shadow__mline"><b class="js-move-name">Enter</b> <span class="js-move-text"></span></p>
+          <p class="shadow__light">Light: <span class="js-light">warm, steady</span></p>
+        </div>
+      </div>
+      </div>
+      <div class="lab__text">
+        <h3><span class="lab__name">ShadowStage</span> <span class="lab__when">2025 to 2026</span></h3>
+        <p>Computational Tholpavakkoothu, the shadow puppetry of Kerala's temples.
+           Each puppet is a graph of joints, and a motion grammar strings poses
+           into gestures: enter, address, strike, withdraw. A
+           semantic light controller answers the scene, so the oil lamps behind
+           the cloth burn steady for a quiet scene and flicker for a battle.
+           The figures on this screen are real leather puppets, Ganesh, Rama,
+           Ravana, Sita and Vishnu, cut out of their photographs so the lamplight
+           comes through the punched holes as it does in the koothumadam.</p>
+        <p class="lab__credit">Puppets: Tholpavakoothu figures in the Museu do Oriente, Lisbon, via
+           <a href="https://commons.wikimedia.org/wiki/Category:Tolpava_Koothu_in_the_Museu_do_Oriente" rel="noopener" target="_blank">Wikimedia Commons</a> (CC0).</p>
+        <ul class="kit kit--lab">
+          <li>Joint based motion grammar</li><li>Semantic light control</li><li>Silhouette extraction</li><li>React · TypeScript</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ madhuri ══════════════════════════════════════════════ -->
+<section class="wireless" id="madhuri">
+
+  <aside class="about">
+    <h2 class="about__title">
+      <span class="about__mad">Madhuri</span>
+    </h2>
+
+    <p class="about__tag">AI campus radio</p>
+
+    <p class="about__lede">
+      An AI radio station that runs itself end to end. One agent writes the
+      links, another voices them as different RJs, another keeps the schedule
+      filled. Nobody is in the studio at any point.
+    </p>
+
+    <ul class="feats feats--warm">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-ads"/></svg>Ads</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-weather"/></svg>Weather</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-road"/></svg>Road updates</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-news"/></svg>News bulletins</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Several RJs</li>
+    </ul>
+
+    <p class="about__body">
+      Built at Digital University Kerala, out of Thingqbator and backed by the
+      Innovation Club. On Google Play since 2024. The set is playing its first
+      ever broadcast.
+    </p>
+
+    <div class="links">
+    <a class="store" href="https://play.google.com/store/apps/details?id=in.duk.iic_radio"
+       rel="noopener" target="_blank">
+      <svg class="store__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="#00A0FF" d="M3.1 1.6c-.4.4-.6 1-.6 1.8v17.2c0 .8.2 1.4.6 1.8l.1.1 9.6-9.6v-.2L3.1 1.6z"/>
+        <path fill="#FFCE00" d="M16 16.2l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.1z"/>
+        <path fill="#FF3A44" d="M16.1 16.1L12.8 12.8 3.1 22.5c.4.4 1 .4 1.7 0l12.3-7z"/>
+        <path fill="#00E676" d="M16.1 7.9L4.8 1.5c-.7-.4-1.3-.4-1.7 0l9.7 9.7 3.3-3.3z"/>
+      </svg>
+      <span class="store__text">
+        <small>Get it on</small>
+        Google Play
+      </span>
+    </a>
+
+    <a class="store store--plain" href="https://github.com/iamr7d/ai_madhuri" rel="noopener" target="_blank">
+      <svg class="store__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      <span class="store__text"><small>Source on</small>GitHub</span>
+    </a>
+    </div>
+  </aside>
+
+  <div class="radio" id="radio">
+
+    <!-- everything visible through the cutouts sits behind the chassis -->
+    <div class="radio__back">
+      <div class="screen">
+        <canvas class="screen__vu" id="vu" width="900" height="340" aria-hidden="true"></canvas>
+        <div class="screen__scan" aria-hidden="true"></div>
+        <div class="screen__hud">
+          <p class="screen__mark"><span class="screen__mark-en">madhuri</span></p>
+          <p class="screen__state" id="screen-state"><i></i><span>off</span></p>
+        </div>
+      </div>
+      <div class="dialface">
+        <canvas id="dial" width="1200" height="80" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <img class="radio__chassis" src="media/radio-chassis.webp?v=180"
+         alt="A 1950s wooden valve radio with two knobs and five keys" loading="lazy" decoding="async">
+
+    <!-- controls fill the holes and sit above the chassis so they are clickable -->
+    <div class="knob knob--vol">
+      <span class="knob__face"></span>
+      <span class="knob__pointer"></span>
+      <input type="range" autocomplete="off" id="vol" min="0" max="100" value="72" aria-label="Volume" />
+    </div>
+
+    <div class="knob knob--tune">
+      <span class="knob__face"></span>
+      <span class="knob__pointer"></span>
+      <input type="range" autocomplete="off" id="tune" min="0" max="100" value="18" aria-label="Tuning" />
+    </div>
+
+    <div class="radio__keys">
+      <button type="button" data-key="power"  aria-pressed="false" title="Power">power</button>
+      <button type="button" data-key="play"   aria-pressed="false" title="Play / pause">play</button>
+      <button type="button" data-key="rewind" title="Back to the start">rewind</button>
+      <button type="button" data-key="tune"   title="Snap to Madhuri&#39;s frequency">tune in</button>
+      <button type="button" data-key="mute"   aria-pressed="false" title="Mute">mute</button>
+    </div>
+  </div>
+
+  <audio id="madhuri-audio" src="media/madhuri-intro.m4a?v=1" preload="none"></audio>
+</section>
+
+
+<!-- ══ shoo shoo ════════════════════════════════════════════ -->
+<section class="shoo" id="shooshoo">
+
+  <div class="pair">
+    <div class="phone phone--back">
+      <div class="phone__screen">
+        <img src="media/shoo-country.webp?v=180" alt="" width="780" height="1688"
+             loading="lazy" decoding="async" />
+      </div>
+    </div>
+    <div class="phone phone--front">
+      <div class="phone__screen">
+        <img src="media/shoo-signup.webp?v=180"
+             alt="The shoo shoo sign up: a username, a password, your name, and where you are."
+             width="780" height="1688" loading="lazy" decoding="async" />
+      </div>
+      <span class="phone__notch"></span>
+    </div>
+  </div>
+
+  <aside class="about">
+    <h2 class="about__title about__title--shoo">
+      <span class="about__shoomark"><i></i><i></i></span>
+      <span class="about__shoo">shoo shoo</span>
+    </h2>
+    <p class="about__tag">A private space for two people</p>
+
+    <p class="about__lede">
+      A private space for two people. Messages, photographs, voice notes,
+      twenty four hour statuses, live presence, games, watching something
+      together, and audio calls that work between countries. There is no
+      email address anywhere in it: a username, a password, and your
+      timezone, so the other one sees your clock beside your messages.
+    </p>
+
+    <ul class="feats feats--shoo">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Voice notes with waveforms</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-eye"/></svg>View once</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg>A shared feelings graph</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-net"/></svg>Calls between countries</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Seven games, and watching in step</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>The nudge</li>
+    </ul>
+
+    <p class="about__body">
+      Two people find each other by a film title rather than a number. One of
+      you makes a code and passes it on by any means that is not this app, and
+      the other types it in. Two hundred and five of them, in Malayalam, Hindi,
+      Tamil and English, because a title survives being read down a phone line
+      in a way that 418293 does not.
+    </p>
+
+    <p class="about__body">
+      Arrive with nobody and you can type make belief, which is passed on by
+      word of mouth rather than printed on the screen. That pairs you with
+      Damu, who is named for you out of Malayalam films, answers in the same
+      language and the same script you write in, plays noughts and crosses,
+      sends a real nudge, and says plainly that he is not a person if you ask.
+    </p>
+
+    <p class="about__body">
+      Abuse is caught in four languages, in both scripts, on the phone and
+      again in the database, so switching it off in the app does not switch it
+      off. Intimacy is not: what two people say in their own room is theirs,
+      and the word lists are written that way on purpose.
+    </p>
+
+
+    <p class="label label--kit">Built with</p>
+    <ul class="kit kit--shoo">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Vite</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>React</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Supabase</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-net"/></svg>WebRTC</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>Capacitor</li>
+    </ul>
+
+    <div class="links">
+      <a class="store store--shoo" href="https://shooshoo.vercel.app/" rel="noopener" target="_blank">
+        <span class="store__shoomark"><i></i><i></i></span>
+        <span class="store__text"><small>Open</small>shoo shoo</span>
+      </a>
+    </div>
+  </aside>
+</section>
+
+<!-- ══ dinosynthesis ════════════════════════════════════════ -->
+<section class="dino" id="dinosynthesis">
+
+  <div class="dino__stage" id="dino-stage">
+    <div class="dino__field">
+      <canvas class="dino__waves" aria-hidden="true"></canvas>
+      <div class="dino__canvas" data-model="media/dino/baryonyx.glb?v=180"></div>
+    </div>
+
+    <audio id="dino-a-call" src="media/dino/call.wav?v=180" loop preload="auto"></audio>
+  </div>
+
+  <aside class="about">
+    <h2 class="about__title"><span class="about__dino">DinoSynthesis</span></h2>
+    <p class="about__tag">Generative paleo acoustics</p>
+
+    <p class="about__lede">
+      A machine learning model that reconstructs what a dinosaur might have
+      sounded like. There is no dinosaur audio to train on, so it learns
+      their living relatives and synthesises the animal that sits between
+      them.
+    </p>
+
+    <ul class="feats feats--dino">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Birds and crocodilians</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>VAE and GAN</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-net"/></svg>Phylogenetic interpolation</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Fossil constrained</li>
+    </ul>
+
+    <p class="about__body">
+      Jurassic Park made its dinosaurs out of layered animal recordings,
+      pitched and retimed until they felt believable. Gary Rydstrom, who built
+      those sounds, did not want to synthesise anything artificially. It is
+      superb work, and it chases how a thing feels rather than what an extinct
+      animal could physically have produced. This asks the other question.
+    </p>
+
+    <p class="about__body">
+      Birds and crocodilians are what is left of the archosaurs, so a dinosaur
+      sits between them on the family tree. The model learns both, reads the
+      point halfway along, and decodes it back into sound, with body mass as a
+      separate influence. Then the physics is imposed rather than hoped for: a
+      throat filter for a vocal tract metres long, a sub harmonic for the body
+      cavity, a breathing envelope in place of a digital attack. The call you
+      are hearing lands near 700 Hz, inside the range worked out from the
+      Parasaurolophus fossil crest.
+    </p>
+
+    <img class="dino__spec" src="media/dino/spectrogram.webp?v=180"
+         alt="Three spectrograms side by side: the bird anchor with its energy high, the dinosaur synthesis in the middle, and the crocodilian anchor with its energy low."
+         width="1400" height="554" loading="lazy" decoding="async" />
+
+    <p class="label label--kit">Built with</p>
+    <ul class="kit kit--dino">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>PyTorch</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>VAE GAN</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Griffin Lim</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Flask and Three.js</li>
+    </ul>
+
+    <div class="links">
+      <a class="store store--plain" href="https://read.bookcreator.com/lXnAu7OGzoR2F2qa5J402V54G4Q2/r9GZCAm_QYuJqOlr-Ekq7Q/a1vviZUiSDSLu_fiN8VHmQ" rel="noopener" target="_blank">
+        <svg class="store__icon icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-frame"/></svg>
+        <span class="store__text"><small>Read the</small>Booklet</span>
+      </a>
+      <a class="store store--plain" href="https://github.com/iamr7d/DinoSynthesis" rel="noopener" target="_blank">
+        <svg class="store__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span class="store__text"><small>Source on</small>GitHub</span>
+      </a>
+    </div>
+  </aside>
+</section>
+
+
+
+<!-- ══ gradient ═════════════════════════════════════════════ -->
+<section class="gradient" id="gradient">
+
+  <!-- the same set, tuned to Gradient alone (js/tv.js runs each set on its own) -->
+  <figure class="grad-tv" aria-label="Gradient's bulletin on a 1970s television">
+    <div class="tv" data-programme="gradient">
+      <img class="tv__body" src="media/tv.webp?v=180" alt="A wooden 1970s television set" loading="lazy" />
+      <div class="tvknob tvknob--power" title="On / off">
+        <span class="tvknob__face"></span>
+        <span class="tvknob__mark"></span>
+        <span class="tvknob__state">on</span>
+        <input type="range" autocomplete="off" min="0" max="100" value="100" step="100" aria-label="Switch the set on or off" />
+      </div>
+      <div class="tvknob tvknob--vol" title="Volume">
+        <span class="tvknob__face"></span>
+        <span class="tvknob__mark"></span>
+        <span class="tvknob__state">vol</span>
+        <input type="range" autocomplete="off" min="0" max="100" value="80" aria-label="Volume" />
+      </div>
+      <div class="tv__screen"></div>
+    </div>
+  </figure>
+
+  <aside class="about about--right">
+
+    <h2 class="about__title">
+      <span class="about__grad">Gradient</span>
+    </h2>
+
+    <p class="about__tag about__tag--cool">Fully AI-automated</p>
+
+    <p class="about__lede">
+      An AI news channel that runs itself end to end. A team of agents pulls
+      the stories, decides what matters, writes the script, finds the footage
+      and puts the bulletin to air, ticker and all.
+    </p>
+
+    <p class="about__body">
+      Each agent has one job. One weighs how urgent a story is, one gathers and
+      summarises, one chooses the pictures, one keeps the running order. Where
+      sources disagree it shows you both, rather than quietly picking one, so
+      you see the reporting behind the report.
+      <br /><br />
+      It doubles as a study. I am testing whether showing people that working
+      makes them trust the news more, or less.
+    </p>
+
+    <ul class="feats feats--cool">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Pulls from many feeds</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-check"/></svg>Cross-checks the claims</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-eye"/></svg>Shows the sources</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Measures how people react</li>
+    </ul>
+
+    <p class="label label--kit">Built with</p>
+    <ul class="kit">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>Python</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Next.js</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>LLMs</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg>RAG</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-net"/></svg>Multi-agent</li>
+    </ul>
+
+    <p class="about__cue">Upper knob switches the set on and off. Lower knob is volume.</p>
+
+    <div class="links">
+      <a class="store store--live" href="https://gradient-ai-ochre.vercel.app/" rel="noopener" target="_blank">
+        <svg class="store__icon icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
+        <span class="store__text"><small>Try it</small>Live</span>
+      </a>
+
+      <a class="store store--plain" href="https://github.com/iamr7d/GRAD0" rel="noopener" target="_blank">
+        <svg class="store__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span class="store__text"><small>Source on</small>GitHub</span>
+      </a>
+
+      <a class="yt" href="media/gradient-v2.mp4?v=1" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+        <span class="yt__text"><small>Watch the</small>Bulletin</span>
+      </a>
+    </div>
+  </aside>
+
+</section>
+
+<!-- ══ windmill.ai ═════════════════════════════════════════════ -->
+<section class="windmill" id="windmill">
+
+  <!-- a deck making itself: the ask, the slides, code typing, presenter timer, themes (js/windmill.js) -->
+  <figure class="wm" aria-label="windmill.ai building a presentation from one line">
+    <div class="wm__win">
+      <div class="wm__bar"><span></span><span></span><span></span><b>windmill.ai</b><em class="wm__mode">Editor</em></div>
+      <div class="wm__body">
+        <aside class="wm__rail" aria-hidden="true">
+          <span class="wm__thumb" data-k="title"></span>
+          <span class="wm__thumb" data-k="points"></span>
+          <span class="wm__thumb" data-k="code"></span>
+          <span class="wm__thumb" data-k="chart"></span>
+          <span class="wm__thumb" data-k="end"></span>
+        </aside>
+        <div class="wm__stage" aria-hidden="true">
+          <div class="wm__ask"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg><span class="wm__typed"></span><i class="wm__caret"></i></div>
+          <div class="wm__slide"></div>
+          <div class="wm__present">
+            <div class="wm__now"></div>
+            <div class="wm__side">
+              <div class="wm__timer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="wm__ring" cx="22" cy="22" r="19"/></svg><b class="wm__clock">10:00</b><i>left of 10 min</i></div>
+              <p class="wm__cap">Next</p>
+              <div class="wm__next"></div>
+              <p class="wm__cap">Notes</p>
+              <p class="wm__notes">Pause on the heat map. Ask the room where they looked first.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wm__foot" aria-hidden="true"><span class="wm__step"></span><span class="wm__theme"></span></div>
+    </div>
+  </figure>
+
+  <aside class="about about--right about--wm">
+    <h2 class="about__title">
+      <img class="wm__mark" src="media/windmill-wordmark.webp?v=192" alt="windmill.ai" width="736" height="99" loading="lazy" decoding="async">
+    </h2>
+
+    <p class="about__tag about__tag--wm">AI presentation generator</p>
+
+    <p class="about__lede">
+      Say what the talk is about and windmill.ai builds the deck: the outline,
+      the slides, the pictures and the theme, ready to present or to take away
+      as PowerPoint.
+    </p>
+
+    <p class="about__body">
+      Behind it a team of agents splits the work. One plans the layout, one
+      writes the text, one chooses the theme, icons and backgrounds, one
+      exports. Every slide stays editable on a canvas, with elements you drag,
+      themes you switch in one click and images from Unsplash. Code goes on a
+      slide with its syntax highlighted, and presenter mode keeps a timer, your
+      notes and the next slide in view, so the talk lands on time.
+    </p>
+
+    <ul class="feats feats--wm">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>A deck from one line</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>Code on slides</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-cal"/></svg>Presenter timer</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-eye"/></svg>Eight themes</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Editable canvas</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>Export to PowerPoint</li>
+    </ul>
+
+    <p class="label label--kit">Built with</p>
+    <ul class="kit kit--wm">
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-frame"/></svg>Next.js</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg>TypeScript</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Gemini</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-net"/></svg>Python agents</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-layers"/></svg>pptxgenjs</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-chart"/></svg>Supabase</li>
+      <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg>Unsplash</li>
+    </ul>
+
+    <p class="about__meta">Source private for now.</p>
+  </aside>
+</section>
+
+
+
+<!-- ══ the research, carried over from the portfolio ═══════════════ -->
+
+<section class="work" id="research">
+  <div class="work__head">
+    <p class="work__label">Research</p>
+    <h2 class="work__title">Computational models of how audiences watch films</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__lede">
+      I study how audiences perceive, interpret and remember cinematic media,
+      combining computational perception models, narrative structure analysis
+      and interactive media systems to understand how films guide attention,
+      emotion and interpretation.
+    </p>
+    <p class="work__note">
+      I treat attention as a perceptual process and trust as a higher level
+      interpretive judgement. My research connects human visual attention,
+      cinematic perception, narrative structure and audience response, asking
+      what computational models can reveal about how people experience and
+      interpret moving images over time.
+    </p>
+    <!-- JOY on its own set: the same television, tuned to the film (js/tv.js) -->
+    <figure class="joyfilm joyfilm--tv" id="joy-film" aria-label="MRes research film on a 1970s television">
+      <div class="tv" data-programme="joy">
+        <img class="tv__body" src="media/tv.webp?v=180" alt="A wooden 1970s television set" loading="lazy" />
+        <div class="tvknob tvknob--power" title="On / off">
+          <span class="tvknob__face"></span>
+          <span class="tvknob__mark"></span>
+          <span class="tvknob__state">on</span>
+          <input type="range" autocomplete="off" min="0" max="100" value="100" step="100" aria-label="Switch the set on or off" />
+        </div>
+        <div class="tvknob tvknob--vol" title="Volume">
+          <span class="tvknob__face"></span>
+          <span class="tvknob__mark"></span>
+          <span class="tvknob__state">vol</span>
+          <input type="range" autocomplete="off" min="0" max="100" value="80" aria-label="Volume" />
+        </div>
+        <div class="tv__screen"></div>
+      </div>
+      <figcaption>MRes research · Computational film perception, Creative Computing Institute, UAL · supervised by Professor Tim J. Smith. Upper knob is power, lower is volume.</figcaption>
+    </figure>
+    <ul class="strands">
+      <li>
+        <h3>Computational film perception</h3>
+        <p>How visual attention, emotion and narrative structure shape viewer
+           engagement, studied through behavioural signals, saliency modelling
+           and temporal media analytics.</p>
+      </li>
+      <li>
+        <h3>Narrative structure intelligence</h3>
+        <p>Models that pull structural patterns out of film scripts and
+           sequences, phases, transitions, tension, causal density, and relate
+           narrative form to how an audience receives it.</p>
+      </li>
+      <li>
+        <h3>Generative and interactive media</h3>
+        <p>Experimental systems for storytelling, performance and AI mediated
+           media, including computational treatments of traditional performance
+           forms and questions of trust in autonomous media.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="eng" id="engagement" aria-labelledby="eng-title">
+  <div class="eng__text">
+    <p class="work__label">2024 to 2025 &middot; Research system</p>
+    <h2 class="eng__title" id="eng-title">Multimodal viewer engagement analysis</h2>
+    <p class="eng__lede">A camera watches the audience while the audience watches the film. Facial emotion recognition, blink rate detection and an engagement curve, all synchronised to the film&rsquo;s own timeline, shot by shot.</p>
+    <ul class="eng__how">
+      <li><b>Face</b> landmarks tracked on every frame</li>
+      <li><b>Emotion</b> read from the expression</li>
+      <li><b>Blinks</b> counted; they fall when attention rises</li>
+      <li><b>Engagement</b> fused from all three, laid on the edit</li>
+    </ul>
+    <p class="eng__note">Shown here as a replay on a synthetic session.</p>
+  </div>
+  <div class="eng__stage">
+    <canvas class="eng__gl" aria-hidden="true"></canvas>
+    <div class="eng__hud eng__hud--tl"><span data-v="tc">00:00:00</span><span data-v="shot">Shot 1 / 8</span></div>
+    <div class="eng__hud eng__hud--tr">
+      <p class="eng__k">Emotion</p>
+      <div class="eng__bar" data-e="joy"><span>Joy</span><i></i></div>
+      <div class="eng__bar" data-e="surprise"><span>Surprise</span><i></i></div>
+      <div class="eng__bar" data-e="fear"><span>Fear</span><i></i></div>
+      <div class="eng__bar" data-e="sadness"><span>Sadness</span><i></i></div>
+      <div class="eng__bar" data-e="neutral"><span>Neutral</span><i></i></div>
+    </div>
+    <div class="eng__hud eng__hud--ml">
+      <p class="eng__k">Blinks</p><p class="eng__big" data-v="blinks">0</p><p class="eng__sub"><span data-v="rate">0.0</span> per min</p>
+      <p class="eng__k">Engagement</p><p class="eng__big" data-v="eng">0</p>
+    </div>
+    <div class="eng__time">
+      <canvas class="eng__curve" aria-hidden="true"></canvas>
+      <div class="eng__strip"></div>
+      <p class="eng__k eng__k--t">Film timeline</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Narrative DNA, running (js/labs.js) ═════════════════ -->
+<section class="labs" id="labs" aria-labelledby="labs-title">
+  <div class="labs__head">
+    <p class="work__label">In motion</p>
+    <h2 id="labs-title" class="labs__title">Narrative DNA, running</h2>
+  </div>
+
+  <div class="labs__grid">
+    <!-- ShadowStage: a Tholpavakkoothu screen, lamps behind the cloth, a jointed puppet -->
+    <!-- Narrative DNA: a script read as a sequence, and a BiLSTM that reads it both ways -->
+    <article class="lab lab--dna">
+      <div class="lab__stage dna" aria-hidden="true">
+        <div class="dna__top">
+          <p class="dna__cap">A feature script, scene by scene</p>
+          <p class="dna__acts"><span>Setup</span><span>Confrontation</span><span>Resolution</span></p>
+        </div>
+        <svg class="dna__helix" viewBox="0 0 600 120" preserveAspectRatio="none"></svg>
+        <ul class="dna__legend"></ul>
+        <div class="dna__model">
+          <div class="dna__script">
+            <p>INT. CINEMA, NIGHT</p>
+            <p>The projector hums. She does not look away.</p>
+            <p>CUT TO: the rooftop, rain.</p>
+          </div>
+          <div class="dna__lstm">
+            <p class="dna__dir">Forward</p>
+            <div class="dna__cells js-fwd"></div>
+            <div class="dna__cells js-bwd"></div>
+            <p class="dna__dir">Backward</p>
+          </div>
+          <div class="dna__out">
+            <p class="dna__cap">BiLSTM on the script</p>
+            <p class="dna__verdict"><b class="js-verdict">Reading</b></p>
+            <p class="dna__score"><span class="js-prob">0.00</span> likely to succeed</p>
+            <p class="dna__acc"><b>82.7%</b> accuracy from scripts alone</p>
+          </div>
+        </div>
+      </div>
+      <div class="lab__text">
+        <h3><span class="lab__name">Narrative DNA</span> <span class="lab__when">2023 to 2026</span></h3>
+        <p>Reading a screenplay the way a biologist reads a sequence. Every scene
+           is tagged with its sub genre, so a film becomes a strand: where the
+           action sits, where romance or dread takes over, how the transitions
+           fall across the acts. A bidirectional LSTM reads the script forward
+           and backward and predicts whether the film will succeed, at 82.7%
+           accuracy from the script alone.</p>
+        <ul class="kit kit--lab">
+          <li>Scene level genre tagging</li><li>Sequence analysis</li><li>BiLSTM</li><li>Python</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<section class="work" id="film">
+  <div class="work__head">
+    <p class="work__label">Creative work</p>
+    <h2 class="work__title">Films, music videos, documentary</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__lede">
+      Directing and writing came before the research, and they are where the
+      interest in narrative structure started. Around fifteen short films,
+      advertisements and music videos, in direction, assistant direction,
+      editing and technical production.
+    </p>
+
+    <ol class="entries entries--film">
+      <li><span class="entries__when">Director</span><div>
+        <a class="film" href="https://www.youtube.com/watch?v=nzZc5e7ADHU"
+           rel="noopener" target="_blank" aria-label="Watch Silent Spring on YouTube">
+          <img src="media/film/silent-spring.webp?v=180" alt="" width="720" height="405"
+               loading="lazy" decoding="async">
+          <span class="film__play">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+          </span>
+        </a>
+        <h3>Silent Spring</h3>
+        <p>A Malayalam music video. A love story told from inside an
+           introvert's head, shot under Section 144 during the COVID lockdown,
+           with the production worked out remotely.</p>
+        <ul class="laurels">
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Quarter finalist, WideScreen Film and Music Video Festival</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Selected for Amazon Prime UK publishing</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Lift-Off Filmmaker Sessions, September to October 2022</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Student World Impact Film Festival, New York</span></li>
+        </ul>
+        <p class="press">
+          <a href="https://www.youtube.com/watch?v=BBq2-bTgses" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Worth Watch Music Video, UnniVlogs</a>
+          <a href="https://www.youtube.com/watch?v=LSuZC31b6v4" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Covered on regional news</a>
+        </p>
+        </div></li>
+
+      <li><span class="entries__when">Director</span><div>
+        <a class="film" href="https://www.youtube.com/watch?v=pHpgFu6dbaI"
+           rel="noopener" target="_blank" aria-label="Watch How Colors are Made on YouTube">
+          <img src="media/film/how-colors.webp?v=180" alt="" width="720" height="405"
+               loading="lazy" decoding="async">
+          <span class="film__play">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+          </span>
+        </a>
+        <h3>How Colors are Made</h3>
+        <p>A public service film and mobile short, after a line from Rachel
+           Houston, arguing for gender as a social construct and for the
+           diversity that follows from it.</p>
+        <ul class="laurels">
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Lift-Off Filmmaker Sessions, August to November 2022</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>First Time Filmmaker Sessions</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Student World Impact Film Festival, New York</span></li>
+          <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Best Ad Film, Kannur University Media Fest Ad Astra</span></li>
+        </ul>
+        </div></li>
+
+      <li><span class="entries__when">Director’s cut</span><div>
+        <a class="film" href="https://www.youtube.com/watch?v=q_uo5tu4X4M"
+           rel="noopener" target="_blank" aria-label="Watch SKYLAB, Sleepless Nights on YouTube">
+          <img src="media/film/skylab.webp?v=180" alt="" width="720" height="405"
+               loading="lazy" decoding="async">
+          <span class="film__play">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+          </span>
+        </a>
+        <h3>SKYLAB, Sleepless Nights</h3>
+        <p>A documentary on NASA's first space station, from its launch in
+           1973 through its missions to the night in 1979 when it came apart
+           in the atmosphere.</p>
+        </div></li>
+
+      <li><span class="entries__when">Director</span><div>
+        <a class="film" href="https://www.instagram.com/reel/DTko3xqDGW7/" rel="noopener" target="_blank" aria-label="Watch Akam on Instagram">
+          <img src="media/film/akam.webp?v=1" alt="" width="720" height="405" loading="lazy" decoding="async">
+          <span class="film__play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <h3>Akam</h3>
+        <p>Short film.</p>
+        <p class="press"><a href="https://www.instagram.com/reel/DTko3xqDGW7/" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Watch Akam on Instagram</a></p></div></li>
+
+      <li><span class="entries__when">Assistant director</span><div>
+        <a class="film" href="https://www.instagram.com/reel/DH0rsy8ylke/" rel="noopener" target="_blank" aria-label="Watch the Regal Jewellers advertisement on Instagram">
+          <img src="media/film/revel.webp?v=1" alt="" width="720" height="405" loading="lazy" decoding="async">
+          <span class="film__play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <h3>Regal Jewellers</h3>
+        <p>Television advertisement.</p>
+        <p class="press"><a href="https://www.instagram.com/reel/DH0rsy8ylke/" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Watch the advertisement on Instagram</a></p></div></li>
+
+      <li><span class="entries__when">Assistant director</span><div>
+        <a class="film" href="https://www.youtube.com/watch?v=thoVCC2T0ys"
+           rel="noopener" target="_blank" aria-label="Watch Revival on YouTube">
+          <img src="media/film/revival.webp?v=180" alt="" width="720" height="405"
+               loading="lazy" decoding="async">
+          <span class="film__play">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+          </span>
+        </a>
+        <h3>Revival</h3>
+        <p>A musical documentary on the Kerala floods of 2018, and on what
+           held afterwards.</p>
+        </div></li>
+    </ol>
+
+    <p class="work__kicker">Screenplay and camp</p>
+    <ul class="prizes prizes--laurel">
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Best Screenplay, Kannur University Kalolsavam 2020, third place</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Best Screenplay, Kannur University Media Fest Ad Astra, 2021</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Best Screenplay, Kannur University Media Fest Ad Astra, 2022</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Best Camp Member, Kerala State Level Film Camp</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="work" id="publications">
+  <div class="work__head">
+    <p class="work__label">Publications</p>
+    <h2 class="work__title">Published and under review</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__kicker">Peer reviewed</p>
+    <ol class="entries entries--refs">
+      <li><div>
+        <h3>Monetize the Dual: A Data Analytic Approach for Native Language and
+            Prequel Movie Popularity Analysis</h3>
+        <p class="cite">Rahulraj P V, Sanil J, Anoop V S, Asharaf S. ICDAI, Springer, 2023.</p>
+        <a class="paper" href="https://link.springer.com/chapter/10.1007/978-981-99-3878-0_16" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>Springer</a>
+        <p>Predicting film popularity from linguistic origin and franchise
+           lineage across multiple data streams.</p></div></li>
+    </ol>
+
+    <p class="work__kicker">Earlier, in physics and education</p>
+    <ol class="entries entries--refs">
+      <li><div><h3>Changes in Atmospheric Air Quality in the Wake of a Lockdown
+        Related to COVID 19 in Kerala</h3>
+        <p class="cite">Rahulraj P V, Antony E. IJAES, 2022.</p>
+        <a class="paper" href="https://www.researchgate.net/publication/361218538_Changes_in_Atmospheric_Air_Quality_in_the_Wake_of_a_Lockdown_Related_to_Covid_-19_in_the_Capital_City_of_Southern_State_of_India_Kerala_-Thiruvananthapuram" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>ResearchGate</a></div></li>
+      <li><div><h3>Influence of AI in Education System</h3>
+        <p class="cite">Rahulraj P V, Antony E. TNOU, 2022.</p>
+        <a class="paper" href="https://www.researchgate.net/publication/361218292_Influence_of_AI_in_education_system" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>ResearchGate</a></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="work" id="experience">
+  <div class="work__head">
+    <p class="work__label">Experience</p>
+    <h2 class="work__title">Where the work has been</h2>
+  </div>
+  <div class="work__body">
+    <ol class="entries">
+      <li><span class="entries__when">Dec 2024–Sept 2025</span><div>
+        <h3>AI Research &amp; Development Engineer, Digital University Kerala</h3>
+        <p>Engineered multimodal AI systems spanning large language models, computer vision pipelines and AI-assisted verification; built LLM pipelines, multi-agent workflows and retrieval-augmented generation architectures; automated data extraction and multimodal information processing for digital media and verification tasks.</p></div></li>
+      <li><span class="entries__when">Jun–Sept 2025</span><div>
+        <h3>AI Academic Tutor, ASAP Kerala</h3>
+        <p>Structured teaching in AI, Python, machine learning and computational thinking; workshops and mentoring for students and working professionals.</p></div></li>
+      <li><span class="entries__when">Jul 2024–Sept 2025</span><div>
+        <h3>Co-Founder, KnowLumi</h3>
+        <p>AI-driven education platform built around adaptive interview simulation; designed and deployed a multi-agent AI interviewer; led AI workflow architecture, experimentation and deployment.</p></div></li>
+      <li><span class="entries__when">Jul–Dec 2023</span><div>
+        <h3>Research Intern, Indian Institute of Management Kozhikode</h3>
+        <p>Large language models and enterprise information systems; prompt engineering workflows and AI-assisted information retrieval.</p></div></li>
+      <li><span class="entries__when">Apr–Jun 2021</span><div>
+        <h3>Research Intern, CSIR-National Physical Laboratory, New Delhi</h3>
+        <p>Atmospheric analysis using NASA AERONET datasets; statistical analysis pipelines and scientific reporting.</p></div></li>
+    </ol>
+
+    <p class="work__kicker">Teaching</p>
+    <ol class="entries">
+      <li><span class="entries__when">2018–present</span><div>
+        <h3>Independent Mathematics &amp; Physics Tutor</h3>
+        <p>Mentored more than 2,000 students across physics and mathematics for higher-secondary and university level, including IIT-JEE and NEET preparation.</p></div></li>
+      <li><span class="entries__when">2022–present</span><div>
+        <h3>Coding &amp; AI Instructor</h3>
+        <p>Beginner-friendly sessions in Python, AI and computational thinking for students from diverse academic backgrounds.</p></div></li>
+    </ol>
+
+    <p class="work__kicker">Creative industry</p>
+    <p class="work__lede">Collaborated on approximately 15 short films, advertisements and music video productions across assistant direction, creative coordination, editing support and technical production, coordinating multidisciplinary pipelines and translating between creative and technical teams.</p>
+  </div>
+</section>
+
+<section class="work" id="education">
+  <div class="work__head">
+    <p class="work__label">Education</p>
+    <h2 class="work__title">Physics, data, AI, and cinematic perception</h2>
+  </div>
+  <div class="work__body">
+    <ol class="entries">
+      <li><span class="entries__when">2025 to 2026</span><div>
+        <h3>MRes Creative Computing, Creative Computing Institute, UAL</h3>
+        <p>Completed in 2026. Recipient of the £25,000 UAL International Postgraduate Scholarship. Research covered computational media, cinematic perception, narrative structure and multimodal AI.</p></div></li>
+      <li><span class="entries__when">2022 to 2024</span><div>
+        <h3>MTech Computer Science and Engineering, AI, Digital University Kerala</h3>
+        <p>Outstanding Student Award for the batch.</p></div></li>
+      <li><span class="entries__when">2021 to 2022</span><div>
+        <h3>PG Diploma, Data Science and Analytics, Kannur University</h3></div></li>
+      <li><span class="entries__when">2019 to 2021</span><div>
+        <h3>MSc Physics, Kannur University</h3></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="work" id="recognition">
+  <div class="work__head">
+    <p class="work__label">Talks and awards</p>
+    <h2 class="work__title">Recognition</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__kicker">Invited talks &amp; workshops</p>
+    <ol class="entries">
+      <li><span class="entries__when">2026</span><div>
+        <h3>The Mathematics of Cinema: Patterns, Structure, and Perception in Film</h3>
+        <p>Visiting Lecturer, Creative Computing Institute, University of the Arts London. Computational approaches to cinematic rhythm, audience attention, narrative structure and perceptual modelling.</p></div></li>
+      <li><span class="entries__when">2026</span><div>
+        <h3>DinoSynthesis: Generative Paleo-Acoustics via Phylogenetic VAE-GAN</h3>
+        <p>Research Presenter, UAL × CHEAD Generative AI Event, London.</p></div></li>
+      <li><span class="entries__when">2026</span><div>
+        <h3>AI and Industry 4.0 Tools for Innovators and Entrepreneurs</h3>
+        <p>Workshop Speaker, Digital University Kerala (online), February 2026.</p></div></li>
+      <li><span class="entries__when">Invited</span><div>
+        <h3>AI for Humans 101</h3>
+        <p>Invited Speaker, Skill Maaya, ISTE Student Chapter MBCET. AI and machine learning fundamentals for 150+ students from colleges across Kerala.</p></div></li>
+    </ol>
+
+    <p class="work__kicker">Awards &amp; recognition</p>
+    <ul class="prizes prizes--laurel">
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>UAL International Postgraduate Scholarship: £25,000 award supporting MRes Creative Computing (2025)</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Outstanding Student Award, Digital University Kerala (2022–2024 batch)</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Runner-Up, Makerversity Under 30s, Somerset House, London (2026)</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Second Place, UAL CES × Lovable Portfolio Showcase Gala</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>First Prize, Smart India Hackathon 2023 (university level)</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>First Prize, Sharktank Hackathon, Google DSC WoW Kerala</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Second Prize, Cisco ThingQbator National Level Quiz and Sustainability Hackathon</span></li>
+      <li><svg class="icon laurel" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-laurel"/></svg><span>Vidyadhan Scholarship: merit scholarship funded by Infosys co-founder S. D. Shibulal</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="work" id="expertise">
+  <div class="work__head">
+    <p class="work__label">Skills</p>
+    <h2 class="work__title">Technical expertise</h2>
+  </div>
+  <div class="work__body">
+    <ol class="entries entries--skills">
+      <li><div>
+        <h3>AI &amp; computational systems</h3>
+        <p>LLMs, vision-language models, computer vision, multi-agent systems, generative AI, narrative intelligence, RAG, OCR, automation pipelines, behavioural experimentation, saliency modelling, perception analytics</p></div></li>
+      <li><div>
+        <h3>Deep learning &amp; generative modelling</h3>
+        <p>PyTorch, TensorFlow, LangChain, CUDA, GANs, VAEs, audio synthesis, spectral analysis, latent-space modelling</p></div></li>
+      <li><div>
+        <h3>Data science &amp; analytics</h3>
+        <p>Pandas, NumPy, scikit-learn, statistical analysis, EDA, predictive modelling, ML pipelines, A/B testing, hypothesis testing, time-series analysis</p></div></li>
+      <li><div>
+        <h3>Creative AI &amp; media tools</h3>
+        <p>ComfyUI, Stable Diffusion, RunwayML, Midjourney, Kling AI, Pika Labs, Leonardo AI, Adobe Firefly, TouchDesigner, Blender, Three.js, Figma, Webflow, Cargo, Premiere Pro, After Effects</p></div></li>
+      <li><div>
+        <h3>Programming &amp; development</h3>
+        <p>Python, R, SQL, Git, Linux, API integration and workflow automation</p></div></li>
+      <li><div>
+        <h3>Visualisation &amp; research tools</h3>
+        <p>Matplotlib, Seaborn, Plotly, Tableau, Power BI, Jupyter, Google Colab, Excel</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="work" id="contact">
+  <div class="work__head">
+    <p class="work__label">Contact</p>
+    <h2 class="work__title">Say hello</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__lede">
+      I am glad to talk about computational perception, narrative structure,
+      AI mediated media, or anything sitting between them. Open to research
+      collaboration and PhD conversations.
+    </p>
+    <p class="mail"><a href="mailto:rahulrajpv.ai@gmail.com">rahulrajpv.ai@gmail.com</a></p>
+    <p class="elsewhere">
+      <a href="https://www.linkedin.com/in/rahulrajpvr7d/" rel="noopener" target="_blank">LinkedIn</a>
+      <a href="https://github.com/iamr7d" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://rahulrajpvr7d.medium.com/" rel="noopener" target="_blank">Medium</a>
+      <a href="https://www.instagram.com/rahulrajpvr7d/" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+      <a href="https://x.com/iam_r7d" rel="noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>X</a>
+      <a href="https://rahulrajpv26.vercel.app/" rel="noopener" target="_blank">Research portfolio</a>
+    </p>
+    <p class="colophon">London. Computational media and perception research.<br />Dinosaur model <a href="https://sketchfab.com/3d-models/baryonyx-indominus-rex-hybrid-thing-214d97300a074220b83c94784576ce44" target="_blank" rel="nofollow noopener">Baryonyx Indominus Rex hybrid thing</a> by <a href="https://sketchfab.com/evangenesis" target="_blank" rel="nofollow noopener">Absolute spino</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="nofollow noopener">CC BY 4.0</a>.</p>
+  </div>
+</section>
+
+
+<section class="work work--last" id="elsewhere">
+  <div class="work__head">
+    <p class="work__label">Elsewhere</p>
+    <h2 class="work__title">Three rooms</h2>
+  </div>
+  <div class="work__body">
+    <p class="work__lede">The work splits three ways, so the sites do too.</p>
+    <ul class="rooms">
+      <li class="rooms__here"><span>r7d.creative</span><span class="rooms__blurb">Film, radio, broadcast</span><span class="rooms__you">you are here</span></li>
+      <li><a href="https://r7d-research.vercel.app/"><span>r7d.research</span><span class="rooms__blurb">Perception, narrative, papers</span></a></li>
+      <li><a href="https://r7d-teach.vercel.app/"><span>r7d.teach</span><span class="rooms__blurb">Tutoring, workshops, talks</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<script src="js/pitute.js?v=180" defer></script>
+<script src="js/radio.js?v=180" defer></script>
+<script src="js/reveal.js?v=180" defer></script>
+<script src="js/tv.js?v=197" defer></script>
+<script src="js/windmill.js?v=192" defer></script>
+<script src="js/header.js?v=215" defer></script>
+<script src="js/labs.js?v=216" defer></script>
+<script src="js/agents.js?v=184" defer></script>
+<script src="js/pitfeat.js?v=191" defer></script>
+<script src="js/nightmap.js?v=282" defer></script>
+<script src="js/scrollcue.js?v=3" defer></script>
+<script src="js/wheel.js?v=1" defer></script>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module">
+import("./js/bloom.js?v=373")
+  .then(function (m) { m.initBloom(document.querySelector(".bloom")); })
+  .catch(function () {});
+nearby(document.getElementById("engagement"), function () { import("./js/engage.js?v=6").then(function (m) { m.initEngage(document.getElementById("engagement")); }).catch(function () {}); });
+function nearby(el, go) { if (!el) return; if (!("IntersectionObserver" in window)) return go(); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "120% 0px" }); io.observe(el); }
+nearby(document.getElementById("dino-stage"), function () { import("./js/dino.js?v=180").then(function (m) { m.initDino(document.getElementById("dino-stage")); }).catch(function () {}); });
+</script>
+<script>
+/* on touch screens, open each folder as it scrolls into the middle of the view */
+if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+  var fo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("is-open", e.isIntersecting); }); }, { rootMargin: "-35% 0px -35% 0px" });
+  [].forEach.call(document.querySelectorAll(".fold"), function (f) { fo.observe(f); });
+}
+</script>
+<script>
+/* equations of the work, surfacing and fading behind the map */
+(function () {
+  var f = document.querySelector(".eqfield"); if (!f) return;
+  var E = ["τ(λ) = −(1/m) ln(I/I₀)", "∂ρ/∂t + ∇·(ρv) = 0", "∇ × E = −∂B/∂t", "iħ ∂ψ/∂t = Ĥψ", "e^{iπ} + 1 = 0", "F = G m₁m₂ / r²", "S = k ln W", "ΔxΔp ≥ ħ/2", "R_μν − ½Rg_μν = 8πG T_μν", "σ(x) = 1 / (1 + e⁻ˣ)", "∇·E = ρ/ε₀", "L = −Σ y log ŷ", "z = (x − μ)/σ", "P(A|B) = P(B|A)P(A)/P(B)", "x̂ₜ = Fx̂ₜ₋₁ + Kₜ(zₜ − Hx̂ₜ₋₁)", "c = λν", "∮ B·dl = μ₀I", "∫ e^{−x²} dx = √π", "α = −ln(τ₁/τ₂) / ln(λ₁/λ₂)", "E = hc / λ", "softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ", "Attention(Q,K,V) = softmax(QKᵀ/√d)V",
+    "hₜ = σ(Wxₜ + Uhₜ₋₁ + b)", "∇θ L = Σ (ŷ − y) x", "p(y|x) = Π p(yₜ | y<ₜ, x)", "H(X) = −Σ p log p", "BLEU = BP · exp(Σ wₙ log pₙ)",
+    "KL(P‖Q) = Σ P log (P/Q)", "dI/ds = −κI + j", "x = 2πr / λ", "ω₀ = σₛ / (σₛ + σₐ)", "ŷ = argmax p(y|x)", "fixation = f(salience, task, time)"];
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function spawn() {
+    var s = document.createElement("span"); s.textContent = E[(Math.random() * E.length) | 0];
+    s.style.left = (4 + Math.random() * 86) + "%"; s.style.top = (8 + Math.random() * 84) + "%";
+    s.style.fontSize = (0.9 + Math.random() * 1.1).toFixed(2) + "rem"; s.style.setProperty("--d", (7 + Math.random() * 5).toFixed(1) + "s");
+    f.appendChild(s); setTimeout(function () { s.remove(); }, 13000);
+  }
+  if (!reduced) { for (var i = 0; i < 14; i++) setTimeout(spawn, i * 250); setInterval(function () { if (document.visibilityState === "visible") spawn(); }, 600); }
+})();
+</script>
+<!-- Vercel Web Analytics: the plain-HTML version of @vercel/analytics. It only answers where the site is served by Vercel, so it loads only there. -->
+<script>
+  if (/\.vercel\.app$/.test(location.hostname) || document.documentElement.dataset.host === "vercel") {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

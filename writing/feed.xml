@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>Rahulraj P V: Writing</title>
+<link>https://rahulrajpv.me/writing/</link>
+<atom:link href="https://rahulrajpv.me/writing/feed.xml" rel="self" type="application/rss+xml" />
+<description>Essays and notes on film, perception, AI and making things.</description>
+<language>en-gb</language>
+
+
+</channel>
+</rss>
