@@ -1774,3 +1774,12 @@ x-c, x-w { display: inline-block; white-space: pre; }
 .edu-next .cvl dt { padding-top: 20px !important; }
 .edu-next .awards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .edu-next .awards .award { margin: 0 !important; }
+/* education v2: one compact line per degree; award on the right */
+.edu-next .cvl { max-width: 1060px; gap: 0 !important; grid-template-columns: 96px minmax(0,1fr) !important; }
+.edu-next .cvl dt, .edu-next .cvl dd { padding: 15px 0 !important; border-top: 1px solid rgba(0,0,0,.09) !important; }
+.edu-next .cvl dt:first-of-type, .edu-next .cvl dd:first-of-type { border-top: 0 !important; }
+.edu-next .cvl dt { padding-top: 19px !important; }
+.edu-next .cvl dd { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; row-gap: 6px; font-size: 16px !important; }
+.edu-next .cvl dd b { display: inline !important; font-size: 18px !important; }
+.edu-next .awards { margin: 0 0 0 auto !important; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-self: center; }
+@media (max-width: 760px) { .edu-next .cvl { grid-template-columns: 70px minmax(0,1fr) !important; } .edu-next .awards { margin-left: 0 !important; justify-content: flex-start; flex-basis: 100%; } }
