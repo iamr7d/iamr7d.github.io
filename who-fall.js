@@ -38,7 +38,7 @@
     render();
   }
   function progress() {
-    var fr = fig.getBoundingClientRect(), start = fr.top + scrollY + fr.height * .45; // only once the photo is half past the top
+    var fr = fig.getBoundingClientRect(), start = fr.top + scrollY + fr.height * .2; // once a fifth of the photo has scrolled past the top
     return Math.max(0, Math.min(1, (scrollY + 80 - start) / DIST));
   }
   function render() {
@@ -49,7 +49,7 @@
     ctx.font = "700 7.5px ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var appear = Math.min(1, p / .14);
     // the pixels fade out before they reach the meme story below
-    var stop = document.querySelector("#education") || document.querySelector(".hstory"), floor = stop ? (stop.getBoundingClientRect().top - img.getBoundingClientRect().top) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) - 10 : h;
+    var stop = document.querySelector(".hstory"), floor = stop ? (stop.getBoundingClientRect().top - img.getBoundingClientRect().top) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) - 10 : h;
     for (var j = 0; j < cells.length; j++) {
       var c = cells[j], t = Math.max(0, Math.min(1, (p - c.d) / .32)), e = t * t;
       var a = appear * (1 - t); if (a <= .01) continue;
