@@ -1757,3 +1757,11 @@ x-c, x-w { display: inline-block; white-space: pre; }
 /* engagement: emotion card tucked into the top-right corner, clear of the head */
 #p-engage .eng__hud--tr { right: .5rem; top: .5rem; width: 8.6rem; padding: 8px 10px; }
 @media (max-width: 720px) { #p-engage .eng__hud--tr { width: 44%; } }
+
+/* Silhouette studio: macOS-style window with close / minimise / zoom lights */
+#p-silhouette .sil-win { border-radius: 14px; overflow: hidden; background: #1c1c1e; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.25); }
+#p-silhouette .sil-win__bar { height: 26px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: linear-gradient(#2c2c2e, #232325); border-bottom: 1px solid #111; }
+#p-silhouette .sil-win__bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
+#p-silhouette .sil-win__bar i:nth-child(2) { background: #febc2e; }
+#p-silhouette .sil-win__bar i:nth-child(3) { background: #28c840; }
+#p-silhouette .sil-win video { display: block; border-radius: 0 !important; box-shadow: none !important; }
