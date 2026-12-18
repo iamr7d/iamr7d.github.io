@@ -43,7 +43,7 @@
   var cv = document.createElement("canvas"); cv.className = "who__intro"; cv.setAttribute("aria-hidden", "true");
   var hud = document.createElement("div"); hud.className = "who__load"; hud.setAttribute("role", "status");
   hud.innerHTML = "<b>0%</b><span>loading frames</span>";
-  fig.appendChild(cv); document.body.appendChild(hud);
+  fig.appendChild(cv);
   var num = hud.querySelector("b"), lab = hud.querySelector("span"), ctx = cv.getContext("2d"), offY = 0;
 
   function Z() { return parseFloat(getComputedStyle(root).zoom) || 1; }
@@ -111,11 +111,17 @@
     if (v < 1) { requestAnimationFrame(frame); return; }
     ctx.clearRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H);                         // static, clean
     setTimeout(function () {
-      img.style.opacity = ""; cv.remove(); hud.classList.add("is-done"); play();
-      setTimeout(function () { hud.remove(); }, 700);
+      img.style.opacity = ""; cv.remove();
+      fig.style.transition = "translate .9s cubic-bezier(.65,0,.25,1)"; fig.style.translate = "";   // glide back to its place
+      setTimeout(function () { fig.style.transition = ""; play(); }, 700);
+      
     }, 250);
   }
-  function start() { size(); img.style.opacity = "0"; requestAnimationFrame(frame); }
+  function centre() {                                                                  // portrait sits in the middle of the screen while it loads
+    var z = Z(), f = fig.getBoundingClientRect();
+    fig.style.translate = ((innerWidth / 2 - (f.left + f.width / 2)) / z) + "px " + ((innerHeight / 2 - (f.top + f.height / 2)) / z) + "px";
+  }
+  function start() { centre(); size(); img.style.opacity = "0"; requestAnimationFrame(frame); }
   if (img.complete && img.naturalWidth) start();
   else { img.addEventListener("load", start, { once: true }); img.addEventListener("error", play, { once: true }); }
 })();
