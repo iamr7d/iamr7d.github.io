@@ -25,3 +25,15 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
 (() => { const h = document.querySelector(".hdr"); if (!h) return; const f = () => h.classList.toggle("is-scrolled", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();
+
+/* hide the header while scrolling; bring it back when scrolling pauses */
+(function () {
+  var h = document.querySelector("header.top3.hdr"); if (!h) return;
+  var t = 0, last = scrollY;
+  addEventListener("scroll", function () {
+    var y = scrollY, moved = Math.abs(y - last) > 4; last = y;
+    var open = h.querySelector(".hdr__nav.is-open, [aria-expanded='true']");
+    if (y > 120 && moved && !open && !h.matches(":focus-within")) h.classList.add("is-away");
+    clearTimeout(t); t = setTimeout(function () { h.classList.remove("is-away"); }, 260);
+  }, { passive: true });
+})();

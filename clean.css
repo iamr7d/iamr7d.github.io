@@ -1521,3 +1521,7 @@ html, body { overflow-x: clip; }
 .adam__tasks li { background: #fff; border-radius: 12px; padding: 9px 12px; box-shadow: 0 8px 18px -14px rgba(0,0,0,.35); }
 .adam__tasks b { display: block; font: 600 13px Inter, sans-serif; color: #15171f; }
 .adam__tasks span { font: 400 12px Inter, sans-serif; color: #5b5f6b; }
+main.wrap--pubs { padding-top: 40px; padding-bottom: 10px; }
+.pcard__a--req { margin-left: 12px; }
+header.top3.hdr { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease !important; }
+header.top3.hdr.is-away { transform: translateY(-130%) !important; opacity: 0 !important; pointer-events: none; }
