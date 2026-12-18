@@ -6,7 +6,7 @@
   const ICON = on => `<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5h4.5L16 7v18l-6.5-5.5H5z"/>` +
     (on ? `<path d="M20.5 11.5c1.6 1.3 2.4 2.8 2.4 4.5s-.8 3.2-2.4 4.5"/><path d="M23.8 8.4c2.6 2.2 3.9 4.7 3.9 7.6s-1.3 5.4-3.9 7.6"/>` : `<path d="M21 12l7 8M28 12l-7 8"/>`) + `</svg>`;
   let AC = null, playing = null;
-  const FILES = new Map(); btns.forEach(b => { if (b.dataset.src) { const a = new Audio(b.dataset.src); a.loop = true; a.volume = .8; FILES.set(b.dataset.w, a); } });
+  const FILES = new Map(); btns.forEach(b => { if (b.dataset.src) { const a = new Audio(); a.preload = "none"; a.src = b.dataset.src; a.loop = true; a.volume = .8; FILES.set(b.dataset.w, a); } });
   const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
 
   // Kannadi

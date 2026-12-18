@@ -37,8 +37,7 @@ export async function initEngage(root) {
   if (!root) return;
   const cv = root.querySelector(".eng__gl");
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { root.classList.add("is-flat"); return; }
-  renderer.setClearColor(0x000000, 0);
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.setClearColor(0x000000, 0); } catch (e) { renderer = null; root.classList.add("is-flat"); }
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.05, 50);
 
   /* the viewer, drawn as glass with light in its edges and a scan line moving over it */
@@ -57,7 +56,9 @@ export async function initEngage(root) {
       "}"].join("\n"),
     transparent: true, depthWrite: false, blending: THREE.NormalBlending, side: THREE.DoubleSide,
   });
-  const body = new THREE.Mesh(await loadMesh("media/human/human-body.bin?v=2"), mat);
+  let geo; try { geo = renderer ? await loadMesh("media/human/human-body.bin?v=2") : new THREE.BufferGeometry(); } catch (e) { geo = new THREE.BufferGeometry(); }
+  if (!geo.attributes.position) geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3));
+  const body = new THREE.Mesh(geo, mat);
   body.position.y = 0; scene.add(body);
   const pa = body.geometry.attributes.position;
 
@@ -99,7 +100,7 @@ export async function initEngage(root) {
 
   function size() {
     const w = cv.clientWidth, h = cv.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); renderer.setSize(w, h, false);
+    if (renderer) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); renderer.setSize(w, h, false); }
     camera.aspect = w / h; camera.updateProjectionMatrix();
     curve.width = curve.clientWidth * 2; curve.height = curve.clientHeight * 2;
   }
@@ -124,7 +125,7 @@ export async function initEngage(root) {
     mat.uniforms.uT.value = T; mat.uniforms.uE.value = eng; mat.uniforms.uScan.value = top - ((T * 0.18) % 1) * 0.32;
     eyeMats.forEach(({ m, l }) => { m.color.setHex(blink > 0.2 ? 0x111111 : 0xff3d00); l.scale.y = 1 - 0.9 * blink; });
     face.rotation.y = body.rotation.y; lmMat.opacity = 0.6 + 0.4 * eng; lineM.opacity = 0.25 + 0.3 * eng;
-    renderer.render(scene, camera);
+    if (renderer) renderer.render(scene, camera);
     /* the read-out */
     head.style.left = (ft / FILM * 100).toFixed(2) + "%";
     EMOS.forEach((e) => { bars[e].style.setProperty("--v", clamp(emo[e]).toFixed(3)); bars[e].classList.toggle("is-top", e === shot.emo); });
