@@ -1478,3 +1478,13 @@ header.top3.hdr > a.mid, header.top3.hdr .hdr__nav:not(.is-open), header.top3.hd
 }
 header.top3.hdr .hdr__ddbtn[aria-expanded="true"], header.top3.hdr .hdr__nav > a.on, header.top3.hdr .hdr__ddbtn.on { background: rgba(255,255,255,.7) !important; box-shadow: 0 2px 8px -3px rgba(20,24,40,.25), inset 0 1px 0 #fff !important; }
 .hdr__panel { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.45)) !important; -webkit-backdrop-filter: blur(24px) saturate(190%) !important; backdrop-filter: blur(24px) saturate(190%) !important; border: 1px solid rgba(255,255,255,.6) !important; }
+/* Silhouette: video at its true shape; a full wall of real figures */
+#p-silhouette .sil-vid video { height: auto !important; aspect-ratio: 1200 / 716; object-fit: contain !important; transform: none !important; }
+#p-silhouette .sil-vid { overflow: visible !important; }
+#p-silhouette .pups { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+#p-silhouette .pups figure { padding: 6px 4px 5px !important; }
+#p-silhouette .pups img { height: 70px !important; }
+#p-silhouette .pups figcaption { font: 600 11px/1.2 Inter, sans-serif !important; }
+#p-silhouette .pups figcaption small { display: block; font: 500 9px/1.2 Inter, sans-serif; color: #6b3a10; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#p-silhouette .pups { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; width: 100%; }
+#p-silhouette .pups figure { min-width: 0; }
