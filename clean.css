@@ -1822,3 +1822,9 @@ x-c, x-w { display: inline-block; white-space: pre; }
   .edu-next { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); column-gap: 56px; align-items: start; }
   .edu-next > div { margin: 0 0 30px !important; }
 }
+
+/* 18 Dec: calmer hover, the label slides out slowly beside its icon */
+@media (min-width: 901px) {
+  .hdr .hdr__nav .ntx { transition: max-width .7s cubic-bezier(.25,.8,.25,1), opacity .5s ease .1s, margin-left .7s cubic-bezier(.25,.8,.25,1) !important; }
+  .hdr .hdr__nav > a, .hdr .hdr__ddbtn { transition: background-color .5s ease, color .5s ease !important; }
+}
