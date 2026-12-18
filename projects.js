@@ -341,14 +341,15 @@
   const fit = () => st.forEach(s => {
     s.style.removeProperty("min-height");
     if (innerWidth < 1280) return;
+    const Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; // rects are zoomed, CSS px are not
     const top = s.getBoundingClientRect().top;
     let b = 0; s.querySelectorAll(".kinfo, .rcol, .trio__mid").forEach(e => { b = Math.max(b, e.getBoundingClientRect().bottom - top); });
-    s.style.setProperty("min-height", Math.ceil(b + 34) + "px", "important");
+    s.style.setProperty("min-height", Math.ceil((b + 34) / Z) + "px", "important");
     for (let k = 0; k < 4; k++) {
       const S = s.getBoundingClientRect(); let over = 0;
       s.querySelectorAll(".kinfo, .rcol, .trio__mid").forEach(e => { const r = e.getBoundingClientRect(); over = Math.max(over, r.bottom - (S.bottom - 30)); });
       if (over <= 0) break;
-      s.style.setProperty("min-height", Math.ceil(S.height + over) + "px", "important");
+      s.style.setProperty("min-height", Math.ceil((S.height + over) / Z) + "px", "important");
     }
   });
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.unobserve(e.target); setTimeout(fit, 1400); } }), { threshold: .2 }); st.forEach(x => io2.observe(x));

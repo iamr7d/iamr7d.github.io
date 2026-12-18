@@ -18,8 +18,9 @@
   }
   function build() {
     if (!src) return;
-    var r = img.getBoundingClientRect(), f = fig.getBoundingClientRect(); W = r.width; H = r.height;
-    cv.style.left = (r.left - f.left) + "px"; cv.style.top = (r.top - f.top) + "px";
+    var Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; // rects are zoomed, CSS px are not
+    var r = img.getBoundingClientRect(), f = fig.getBoundingClientRect(); W = r.width / Z; H = r.height / Z;
+    cv.style.left = (r.left - f.left) / Z + "px"; cv.style.top = (r.top - f.top) / Z + "px";
     cv.style.width = W + "px"; cv.style.height = (H + FALL) + "px";
     cv.width = Math.round(W * dpr); cv.height = Math.round((H + FALL) * dpr);
     cells = []; var i = 0, cx0 = W / 2, cy0 = H * .45, R = Math.max(W, H) * .6;
@@ -48,7 +49,7 @@
     ctx.font = "700 7.5px ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var appear = Math.min(1, p / .14);
     // the pixels fade out before they reach the meme story below
-    var stop = document.querySelector("#education") || document.querySelector(".hstory"), floor = stop ? stop.getBoundingClientRect().top - img.getBoundingClientRect().top - 10 : h;
+    var stop = document.querySelector("#education") || document.querySelector(".hstory"), floor = stop ? (stop.getBoundingClientRect().top - img.getBoundingClientRect().top) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) - 10 : h;
     for (var j = 0; j < cells.length; j++) {
       var c = cells[j], t = Math.max(0, Math.min(1, (p - c.d) / .32)), e = t * t;
       var a = appear * (1 - t); if (a <= .01) continue;

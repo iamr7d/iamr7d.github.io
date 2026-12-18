@@ -1525,3 +1525,9 @@ main.wrap--pubs { padding-top: 40px; padding-bottom: 10px; }
 .pcard__a--req { margin-left: 12px; }
 header.top3.hdr { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease !important; }
 header.top3.hdr.is-away { transform: translateY(-130%) !important; opacity: 0 !important; pointer-events: none; }
+/* wide screens: a calmer, more compact scale */
+@media (min-width: 1280px) { html { zoom: .86; } }
+@media (min-width: 1800px) { html { zoom: .92; } }
+/* the yarn is drawn in screen pixels, so undo the page zoom for it */
+@media (min-width: 1280px) { .yarn { zoom: 1.16279; } }
+@media (min-width: 1800px) { .yarn { zoom: 1.08696; } }
