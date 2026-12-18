@@ -79,7 +79,7 @@
      tube shows snow, then the colour-bar test card for a moment,
      then the bulletin and the JOY film after it, round and round. */
   var PROGRAMME = [
-    { src: "media/gradient-v2.mp4?v=1", poster: "media/gradient-poster.jpg?v=180", label: "Gradient, AI news broadcast" },
+    { src: "media/gradient-v2.mp4?v=1", poster: "media/gradient-poster.jpg?v=180", label: "PEN, AI news broadcast" },
     { src: "media/joy-film-v2.mp4?v=1", poster: "media/joy-film-poster.jpg?v=181", label: "JOY, theatre cards film" }
   ];
   /* a set can be tuned to one channel: data-programme="gradient" */

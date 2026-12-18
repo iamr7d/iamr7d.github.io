@@ -77,7 +77,7 @@ function yarnThread(ID, getGeom) {
     var by = +svg.dataset.by, end = +svg.dataset.end, reach = scrollY + innerHeight * .62;
     clipRect.setAttribute("height", Math.max(0, reach > end ? end + 110 : reach));
     var p = Math.max(0, Math.min(1, (reach - by) / (end - by)));
-    var ty = Math.max(by, Math.min(end, reach)), tx = ty <= by + 30 ? +svg.dataset.bx : xFn(ty);
+    var ty = Math.max(by, Math.min(end, reach)), tx = (ty <= by + 30 || !xFn) ? +svg.dataset.bx : xFn(ty);
     ball.setAttribute("transform", "translate(" + tx.toFixed(1) + "," + ty.toFixed(1) + ")");
     ball.style.opacity = reach > end + 60 ? 0 : 1;
     spin.setAttribute("transform", "rotate(" + (p * 2160) + ") scale(" + (1.1 - p * .3) + ")");

@@ -26,7 +26,7 @@
     <a href="#about">About</a>
     <div class="hdr__dd">
       <button type="button" class="hdr__ddbtn" aria-expanded="false" aria-controls="hdrProj">Projects <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
-      <div class="hdr__panel" id="hdrProj"><p class="hdr__grp">Research</p><a href="#p-joy"><b>JOY</b><span>An artificial viewer</span></a><a href="#p-adam"><b>ADAM</b><span>An artificial participant</span></a><a href="#p-track"><b>animtrack</b><span>Tracking animated characters</span></a><a href="#p-engage"><b>Viewer engagement</b><span>An audience read frame by frame</span></a><a href="#p-ndna"><b>Narrative DNA</b><span>Scripts read as a sequence</span></a><a href="#p-gradient"><b>Gradient</b><span>An AI newsroom</span></a><a href="#p-dino"><b>DinoSynthesis</b><span>What a dinosaur sounded like</span></a><p class="hdr__grp">Art</p><a href="#p-kannadi"><b>Kannadi</b><span>A mirror that dreams</span></a><a href="#p-mayilpeeli"><b>Mayilpeeli</b><span>How the feather is seen</span></a><a href="#p-silhouette"><b>Silhouette</b><span>Kerala&rsquo;s shadow puppetry, in code</span></a><p class="hdr__grp">Built tools</p><a href="#p-pitute"><b>pitute</b><span>Research opportunities, mapped</span></a><a href="#p-madhuri"><b>Madhuri</b><span>A campus radio run by AI</span></a><a href="#p-shoo"><b>shoo shoo</b><span>A private space for two</span></a><a href="#p-windmill"><b>windmill.ai</b><span>Decks from one line</span></a></div>
+      <div class="hdr__panel" id="hdrProj"><p class="hdr__grp">Research</p><a href="#p-joy"><b>JOY</b><span>An artificial viewer</span></a><a href="#p-adam"><b>ADAM</b><span>An artificial participant</span></a><a href="#p-track"><b>animtrack</b><span>Tracking animated characters</span></a><a href="#p-engage"><b>Viewer engagement</b><span>An audience read frame by frame</span></a><a href="#p-ndna"><b>Narrative DNA</b><span>Scripts read as a sequence</span></a><a href="#p-gradient"><b>PEN</b><span>An AI newsroom</span></a><a href="#p-dino"><b>DinoSynthesis</b><span>What a dinosaur sounded like</span></a><p class="hdr__grp">Art</p><a href="#p-kannadi"><b>Kannadi</b><span>A mirror that dreams</span></a><a href="#p-mayilpeeli"><b>Mayilpeeli</b><span>How the feather is seen</span></a><a href="#p-silhouette"><b>Silhouette.ai</b><span>Kerala&rsquo;s shadow puppetry, in code</span></a><p class="hdr__grp">Built tools</p><a href="#p-pitute"><b>pitute</b><span>Research opportunities, mapped</span></a><a href="#p-madhuri"><b>Madhuri</b><span>A campus radio run by AI</span></a><a href="#p-shoo"><b>shoo shoo</b><span>A private space for two</span></a><a href="#p-windmill"><b>windmill.ai</b><span>Decks from one line</span></a></div>
     </div>
     <a href="#research-projects">Research</a>
     <a href="#publications">Papers</a>
@@ -103,7 +103,7 @@
       <p class="kinfo__sub">An artificial viewer, 2026</p>
       <p class="kinfo__text">A closed-loop artificial observer that watches film. It receives only a foveated percept, weighs bottom-up salience against a vision-language model&rsquo;s reading of the scene, keeps a history of where it has just looked, selects its own fixation, and then perceives the world from wherever that choice left it.</p>
       <p class="kinfo__text">Getting better at predicting where people look did not make it better at looking.</p>
-      <dl class="kinfo__facts"><dt>Context</dt><dd>MRes thesis, Creative Computing Institute, University of the Arts London</dd><dt>Supervisor</dt><dd>Prof. Tim J. Smith</dd></dl>
+      <dl class="kinfo__facts"><dt>Context</dt><dd>MRes thesis, Creative Computing Institute, University of the Arts London</dd><dt>Supervisor</dt><dd>Prof. Tim J. Smith</dd><dt>Result</dt><dd>In my thesis, JOY predicted where real film viewers look at 2.468 bits above chance, against 1.164 bits for a fitted baseline that assumes people look near the centre.</dd></dl>
       <div class="cp-links"><a class="cp-btn cp-btn--main" href="mailto:rahulrajpv.ai@gmail.com?subject=Request%3A%20JOY%20MRes%20thesis">Request the thesis &rarr;</a><a class="cp-btn" href="mailto:rahulrajpv.ai@gmail.com?subject=Request%3A%20JOY%20code">Request the code &rarr;</a></div>
     </div>
     <div class="trio__mid trio__mid--plain trio__mid--joy"><iframe src="https://www.youtube-nocookie.com/embed/Nk46NSS_K64?rel=0&amp;modestbranding=1" title="JOY, the full video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -171,7 +171,7 @@
       <h1 class="kinfo__title">Narrative DNA</h1>
       <p class="kinfo__sub">2023 to 2026</p>
       <p class="kinfo__text">Reading a screenplay the way a biologist reads a sequence. Every scene is tagged with its sub genre, so a film becomes a strand: where the action sits, where romance or dread takes over, how the transitions fall across the acts.</p>
-      <p class="kinfo__text">A bidirectional LSTM reads the script forward and backward and predicts whether the film will succeed, at 82.6% accuracy from the script alone.</p>
+      <p class="kinfo__text">A bidirectional LSTM reads the script forward and backward and predicts whether the film will succeed, at 82.7% accuracy from the script alone.</p>
       <dl class="kinfo__facts"><dt>Built with</dt><dd>Scene level genre tagging, sequence analysis, BiLSTM, Python</dd></dl>
     </div>
     <div class="trio__mid trio__mid--live dna dna--helix" aria-label="A feature script as a strand of scenes, coloured by sub genre">
@@ -180,18 +180,18 @@
       <div class="dna__modelwrap"><div class="dna__model">
           <div class="dna__script"><p>INT. CINEMA, NIGHT</p><p>The projector hums. She does not look away.</p><p>CUT TO: the rooftop, rain.</p></div>
           <div class="dna__lstm"><p class="dna__dir">Forward</p><div class="dna__cells js-fwd"></div><div class="dna__cells js-bwd"></div><p class="dna__dir">Backward</p></div>
-          <div class="dna__out"><p class="dna__cap">BiLSTM on the script</p><p class="dna__verdict"><b class="js-verdict">Reading</b></p><p class="dna__score"><span class="js-prob">0.00</span> likely to succeed</p><p class="dna__acc"><b>82.6%</b> accuracy from scripts alone</p></div>
+          <div class="dna__out"><p class="dna__cap">BiLSTM on the script</p><p class="dna__verdict"><b class="js-verdict">Reading</b></p><p class="dna__score"><span class="js-prob">0.00</span> likely to succeed</p><p class="dna__acc"><b>82.7%</b> accuracy from scripts alone</p></div>
         </div>
       </div></div>
     </div>
-    <div class="rcol"><p class="cp-rhead">Sub genres in this script</p><ul class="dna__legend dna__boxes"></ul><div class="pstats"><div><b>82.6%</b><span>accuracy from scripts alone</span></div><div><b>60</b><span>scenes in the strand</span></div></div></div>
+    <div class="rcol"><p class="cp-rhead">Sub genres in this script</p><ul class="dna__legend dna__boxes"></ul><div class="pstats"><div><b>82.7%</b><span>accuracy from scripts alone</span></div><div><b>60</b><span>scenes in the strand</span></div></div></div>
   </div>
 </section>
 <section class="stage stage--cp" id="p-gradient" data-w="gradient" aria-label="gradient">
   <div class="trio">
     <div class="kinfo">
       <p class="kinfo__badge">In preparation &middot; ACM CHI 2027 Posters</p>
-      <h1 class="kinfo__title">Gradient</h1>
+      <h1 class="kinfo__title">Prime Earth News (PEN)</h1>
       <p class="kinfo__sub">An AI news channel, 2026</p>
       <p class="kinfo__text">An AI news channel that runs itself end to end. A team of agents pulls the stories, decides what matters, writes the script, finds the footage and puts the bulletin to air.</p>
       <p class="kinfo__text">It doubles as a study. I am testing whether showing people that working makes them trust the news more, or less.</p>
@@ -199,7 +199,7 @@
       <div class="cp-links"><a class="cp-btn cp-btn--main" href="https://github.com/iamr7d/gradient.ai" target="_blank" rel="noopener">Front end &rarr;</a><a class="cp-btn" href="https://github.com/iamr7d/GRAD0" target="_blank" rel="noopener">News director</a></div>
     </div>
     <div class="trio__mid trio__mid--live gtv"><div class="tv" data-programme="gradient"><img class="tv__body" src="media/tv.webp" alt="A wooden 1970s television set" loading="lazy" decoding="async"><div class="tvknob tvknob--power" title="On / off"><span class="tvknob__face"></span><span class="tvknob__mark"></span><span class="tvknob__state">on</span><input type="range" autocomplete="off" min="0" max="100" value="100" step="100" aria-label="Switch the set on or off"></div><div class="tvknob tvknob--vol" title="Volume"><span class="tvknob__face"></span><span class="tvknob__mark"></span><span class="tvknob__state">vol</span><input type="range" autocomplete="off" min="0" max="100" value="80" aria-label="Volume"></div><div class="tv__screen"></div></div></div>
-    <div class="rcol"><p class="cp-rhead">The newsroom, live</p><ol class="agents" id="gAgents"><li><b>Collector</b><span>pulls the stories</span></li><li><b>Validator</b><span>checks them</span></li><li><b>Score Predictor</b><span>weighs what matters</span></li><li><b>Editor</b><span>writes the script</span></li><li><b>Senior Editor</b><span>signs it off</span></li><li><b>Sequence Analyst</b><span>orders the bulletin</span></li><li><b>Publisher</b><span>puts it to air</span></li></ol><p class="cp-note" id="gLog">&nbsp;</p><p class="cp-rhead">The study</p><p class="cp-note">Does showing people how the bulletin was made make them trust the news more, or less? The live story meter shows the newsroom&rsquo;s working beside the picture.</p></div>
+    <div class="rcol"><p class="cp-rhead">The newsroom, live</p><ol class="agents" id="gAgents"><li><b>Collector</b><span>pulls the stories</span></li><li><b>Validator</b><span>checks them</span></li><li><b>Score Predictor</b><span>weighs what matters</span></li><li><b>Editor</b><span>writes the script</span></li><li><b>Senior Editor</b><span>signs it off</span></li><li><b>Sequence Analyst</b><span>orders the bulletin</span></li><li><b>Publisher</b><span>puts it to air</span></li></ol><p class="cp-note" id="gLog">&nbsp;</p><p class="cp-rhead">The study</p><p class="cp-note">Does showing people how the bulletin was made make them trust the news more, or less? The live story meter shows the newsroom&rsquo;s working beside the picture.</p><p class="cp-note">I tested this with 36 people on PEN, my AI news channel: an AI label alone lowered trust, and adding a live bias meter restored it.</p></div>
   </div>
 </section>
 <section class="stage stage--cp" id="p-dino" data-w="dino" aria-label="dino">
@@ -223,7 +223,7 @@
     <h2 class="bigh">Publications</h2>
     <ul class="pubs pubs--cards">
 <li class="pcard"><div class="pcard__top"><span class="pcard__y">2027</span><em class="pubs__st pubs__st--r">Abstract under review</em></div><b class="pcard__t">AI Film Cognition: The Promise, Progress and Pitfalls of Artificial Viewers</b><p class="pcard__m">Rahulraj P V, Tim J. Smith &middot; SCSMI 2027, Nashville</p><a class="pcard__a" href="#p-joy">See JOY &rarr;</a> <a class="pcard__a pcard__a--req" href="mailto:rahulrajpv.ai@gmail.com?subject=Request%3A%20AI%20Film%20Cognition%20abstract">Request the abstract &rarr;</a></li><li class="pcard"><div class="pcard__top"><span class="pcard__y">2027</span><em class="pubs__st pubs__st--r">Submitted</em></div><b class="pcard__t">pitute: Making the Hidden Curriculum of Research Opportunities Visible to Researchers Without a Network</b><p class="pcard__m">Rahulraj P V, Maharoof Koyakkat, Jayanth Nadheri &middot; ISLS 2027 Annual Meeting, IIT Bombay &middot; Interactive Tools &amp; Demos</p><a class="pcard__a" href="#p-pitute">See pitute &rarr;</a></li>
-<li class="pcard"><div class="pcard__top"><span class="pcard__y">2027</span><em class="pubs__st pubs__st--p">In preparation</em></div><b class="pcard__t">Beyond the Label: A Live Story Meter for AI-Generated Television News</b><p class="pcard__m">Rahulraj P V &middot; ACM CHI 2027, Posters</p><a class="pcard__a" href="#p-gradient">See Gradient &rarr;</a></li>
+<li class="pcard"><div class="pcard__top"><span class="pcard__y">2027</span><em class="pubs__st pubs__st--p">In preparation</em></div><b class="pcard__t">Beyond the Label: A Live Story Meter for AI-Generated Television News</b><p class="pcard__m">Rahulraj P V &middot; ACM CHI 2027, Posters</p><a class="pcard__a" href="#p-gradient">See PEN &rarr;</a></li>
 <li class="pcard"><div class="pcard__top"><span class="pcard__y">2023</span><em class="pubs__st pubs__st--o">Published</em></div><b class="pcard__t">Monetize the Dual: A Data Analytic Approach for Native Language and Prequel Movie Popularity Analysis</b><p class="pcard__m">Rahulraj P V, Sanil J, Anoop V S, Asharaf S &middot; ICDAI, Springer</p><a class="pcard__a" href="https://link.springer.com/chapter/10.1007/978-981-99-3878-0_16" target="_blank" rel="noopener">Read the paper &rarr;</a></li>
 <li class="pcard"><div class="pcard__top"><span class="pcard__y">2022</span><em class="pubs__st pubs__st--o">Published</em></div><b class="pcard__t">Changes in Atmospheric Air Quality in the Wake of a Lockdown Related to COVID 19 in Kerala</b><p class="pcard__m">Rahulraj P V, Antony E &middot; IJAES</p><a class="pcard__a" href="https://www.researchgate.net/publication/361218538_Changes_in_Atmospheric_Air_Quality_in_the_Wake_of_a_Lockdown_Related_to_Covid_-19_in_the_Capital_City_of_Southern_State_of_India_Kerala_-Thiruvananthapuram" target="_blank" rel="noopener">Read the paper &rarr;</a></li>
 <li class="pcard"><div class="pcard__top"><span class="pcard__y">2022</span><em class="pubs__st pubs__st--o">Published</em></div><b class="pcard__t">Influence of AI in Education System</b><p class="pcard__m">Rahulraj P V, Antony E &middot; TNOU</p><a class="pcard__a" href="https://www.researchgate.net/publication/361218292_Influence_of_AI_in_education_system" target="_blank" rel="noopener">Read the paper &rarr;</a></li>
@@ -312,7 +312,7 @@
     <div class="kinfo">
       <p class="kinfo__badge">Kerala&rsquo;s shadow puppetry, in code</p>
       <p class="kinfo__ml" lang="ml">തോൽപ്പാവക്കൂത്ത്</p>
-      <h1 class="kinfo__title">Silhouette</h1>
+      <h1 class="kinfo__title">Silhouette.ai</h1>
       <p class="kinfo__sub">A studio for shadow puppetry, 2025&ndash;26</p>
       <p class="kinfo__text">A studio for shadow puppetry, in the browser. It begins with Tholpavakoothu, the leather shadow puppetry of Kerala and Tamil Nadu.</p>
       <p class="kinfo__text">A show is staged the way it is performed: a long cotton cloth lit by a row of lamps, and leather figures held against it on sticks. Figures, lamps, story and sound sit on one timeline, keyframed like a film edit, and the same timeline can drive servos and lamps on an Arduino for real puppets.</p>
@@ -859,14 +859,14 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="who-matrix.js?v=3"></script>
 <script src="doodles.js?v=2"></script>
 <script>(function(){var e=document.querySelector(".spiral");if(!e)return;var p=e.querySelector("path"),n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=n;new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add("is-on");o.disconnect();}},{threshold:.6}).observe(e);})();</script>
-<script src="js/tv.js?v=3"></script>
+<script src="js/tv.js?v=4"></script>
 <script src="js/radio.js?v=3"></script>
 <script src="js/agents.js?v=1"></script>
 <script src="js/header.js?v=12" defer></script>
 <script src="projects.js?v=31"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=3").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 
-<script src="thread.js?v=11"></script>
+<script src="thread.js?v=12"></script>
 <script src="rating-graph.js?v=5"></script>
 <script src="meme-graphs.js?v=6"></script>
 <script src="js/more.js?v=3"></script>
