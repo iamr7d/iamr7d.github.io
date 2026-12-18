@@ -65,7 +65,7 @@ blockquote cite{display:block;font:400 15px "EB Garamond",serif;color:var(--dim)
 </style>
 </head>
 <body>
-<a href="../" style="position:fixed;top:14px;left:16px;z-index:50;font:500 14px/1 system-ui,sans-serif;color:#2b2620;background:rgba(255,253,248,.85);padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12)">&larr; Rahulraj P V</a>
+<a class="backhome" href="../" style="position:fixed;top:14px;left:16px;z-index:50;font:500 14px/1 system-ui,sans-serif;color:#2b2620;background:rgba(255,253,248,.85);padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12)">&larr; Rahulraj P V</a>
 
 <section class="film" aria-label="Documentation film">
   <video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="kannadi_film_web.mp4">The documentation film of Kannadi, 90 seconds with sound.</video>
@@ -184,5 +184,6 @@ blockquote cite{display:block;font:400 15px "EB Garamond",serif;color:var(--dim)
   document.getElementById("figs").innerHTML = figs.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
 }
 </script>
+<script>if(window.self!==window.top){var b=document.querySelector(".backhome");if(b)b.remove();}</script>
 </body>
 </html>
