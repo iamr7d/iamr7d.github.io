@@ -16,11 +16,13 @@
     var c = document.createElement("canvas"); sw = c.width = colour.naturalWidth; sh = c.height = colour.naturalHeight;
     var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(colour, 0, 0); src = x.getImageData(0, 0, sw, sh).data;
   };
+  // rects come back in zoomed screen pixels; CSS sizes inside the page are not zoomed
+  function Z() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
   function size() {
-    var r = img.getBoundingClientRect(), f = fig.getBoundingClientRect();
-    cv.style.left = (r.left - f.left) + "px"; cv.style.top = (r.top - f.top) + "px";
-    cv.style.width = r.width + "px"; cv.style.height = r.height + "px";
-    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    var z = Z(), r = img.getBoundingClientRect(), f = fig.getBoundingClientRect();
+    cv.style.left = (r.left - f.left) / z + "px"; cv.style.top = (r.top - f.top) / z + "px";
+    cv.style.width = r.width / z + "px"; cv.style.height = r.height / z + "px";
+    cv.width = Math.round(r.width / z * dpr); cv.height = Math.round(r.height / z * dpr);
   }
   // average the source pixels under one cell
   function sample(cx, cy, w, h) {
@@ -79,7 +81,7 @@
   }
   fig.addEventListener("pointermove", function (e) {
     if (!src) return;
-    var r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, now = performance.now();
+    var z = Z(), b = cv.getBoundingClientRect(), r = { width: b.width / z, height: b.height / z }, mx = (e.clientX - b.left) / z, my = (e.clientY - b.top) / z, now = performance.now();
     mouse.x = mx; mouse.y = my;
     for (var gy = Math.floor((my - R) / CELL) * CELL; gy <= my + R; gy += CELL)
       for (var gx = Math.floor((mx - R) / CELL) * CELL; gx <= mx + R; gx += CELL) {
