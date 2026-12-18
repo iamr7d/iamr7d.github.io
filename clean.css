@@ -1754,3 +1754,6 @@ x-c, x-w { display: inline-block; white-space: pre; }
 @keyframes wiLeft { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 @keyframes wiFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wiPop { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
+/* engagement: emotion card tucked into the top-right corner, clear of the head */
+#p-engage .eng__hud--tr { right: .5rem; top: .5rem; width: 8.6rem; padding: 8px 10px; }
+@media (max-width: 720px) { #p-engage .eng__hud--tr { width: 44%; } }
