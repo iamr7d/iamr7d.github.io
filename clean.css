@@ -1368,3 +1368,10 @@ main.wrap .sec > h2, main.wrap .sec > div > h2 { font: 600 40px/1 Fraunces, Geor
 #p-shoo .shoo2__p { width: auto; height: 86%; aspect-ratio: auto; }
 #p-shoo .shoo2__p img { height: 100%; width: auto; display: block; border-radius: 22px; }
 #p-shoo .shoo2__p--back { left: 16%; top: 4%; } #p-shoo .shoo2__p--front { right: 16%; top: 8%; }
+/* sub-genre cards: clean, with a bar filled to the share */
+#p-ndna ul.dna__boxes { gap: 10px !important; margin: 0 0 22px !important; }
+#p-ndna ul.dna__boxes li { position: relative; overflow: hidden; border: 1px solid rgba(20,24,40,.09) !important; border-left: 1px solid rgba(20,24,40,.09) !important; border-radius: 12px !important; background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.04) !important; padding: 12px 14px 16px !important; grid-template-columns: 10px 1fr auto !important; gap: 8px !important; }
+#p-ndna ul.dna__boxes i { width: 10px !important; height: 10px !important; border-radius: 50% !important; }
+#p-ndna ul.dna__boxes span { font: 600 13.5px Inter, sans-serif !important; color: #1b1d24 !important; }
+#p-ndna ul.dna__boxes b { font: 700 16px Inter, sans-serif !important; filter: none !important; }
+#p-ndna ul.dna__boxes li::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 4px; border-radius: 3px; background: linear-gradient(var(--c), var(--c)) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, rgba(20,24,40,.07); transition: background-size .5s ease; }

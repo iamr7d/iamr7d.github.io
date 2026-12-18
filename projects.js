@@ -273,7 +273,7 @@
   var count = function (upTo) {
     var n = [0, 0, 0, 0, 0, 0];
     for (var j = 0; j < upTo; j++) n[seq[j]]++;
-    GENRES.forEach(function (g, gi) { legend.querySelector('[data-g="' + g.k + '"]').textContent = Math.round(n[gi] / N * 100) + "%"; });
+    GENRES.forEach(function (g, gi) { var pc = Math.round(n[gi] / N * 100), b = legend.querySelector('[data-g="' + g.k + '"]'); b.textContent = pc + "%"; b.parentNode.style.setProperty("--p", pc / Math.max(1, Math.max.apply(null, n) / N * 100)); });
   };
 
   var dnaPlay = function () {
