@@ -1104,42 +1104,37 @@ let oilOn = false;
 for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++)
   mlag[y * MW + x] = Math.max(0, Math.min(1, 0.5 + 0.25 * Math.sin(x * 0.031 / K + y * 0.017 / K) + 0.15 * Math.sin(x * 0.07 / K - y * 0.043 / K + 1.3) + 0.1 * Math.sin(y * 0.11 / K + x * 0.013 / K + 2.1)));
 for (let x = 0; x < MW; x++) oilGloss[x] = Math.exp(-(((x - MW * 0.3) / (MW * 0.07)) ** 2)) + 0.5 * Math.exp(-(((x - MW * 0.42) / (MW * 0.025)) ** 2));
-// 18 Dec user: the new picture flows in as oil paint. Droplets start along the top of the glass and run down slowly, in
-// stops and starts; behind each one the new picture's paint spreads out soft and diffused, the streams merge, and the
-// whole glass fills from the top down. Then the soft paint settles into the exact picture. After that, beads of its own
-// paint keep gathering and sliding down, and the ones that reach the bottom fall into the pond, as before.
-const FLOW_FOR = 11000, FLOW_EVERY = 45, SETTLE_AT = 9000, SETTLE = 7000, PAINT_EVERY = 260;
-let flowDrops = [], flowN = 0, flowLast = 0, paintN = 0, flowDone = false;
-const mfrom = new Float32Array(MW * MH * 3), mblur = new Float32Array(MW * MH * 3), mmask = new Float32Array(MW * MH);
-function flowAt(x, y, R, a) {                                   // wet the glass with new paint around (x, y), mirror units
-  x *= K; y *= K; R *= K;
-  const x0 = Math.max(0, x - 2 * R | 0), x1 = Math.min(MW - 1, x + 2 * R | 0), y0 = Math.max(0, y - 2 * R | 0), y1 = Math.min(MH - 1, y + R | 0);
-  for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) { const p = yy * MW + xx;
-    mmask[p] = Math.min(1, mmask[p] + a * Math.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))); }
+// 18 Dec user: paint rain. The new picture arrives drop by drop: drops of oil paint hit the glass at random spots, one after
+// another like rain, and each one opens a round, sharp spot of the exact picture that spreads a little as it lands. The spots
+// pile up until the whole picture is there. Then beads of its paint slide down and fall into the pond, as before.
+const FLOW_FOR = 14000, FLOW_EVERY = 38, CLOSE = 2500, PAINT_EVERY = 260;
+let flowDrops = [], flowN = 0, paintN = 0, flowDone = false;
+const mfrom = new Float32Array(MW * MH * 3), mmask = new Float32Array(MW * MH);
+function spotAt(x, y, R) {                                      // a sharp round spot of the picture, soft only at its very edge
+  x *= K; y *= K; R *= K; const e = 1.2 * K;
+  const x0 = Math.max(0, x - R - e | 0), x1 = Math.min(MW - 1, x + R + e | 0), y0 = Math.max(0, y - R - e | 0), y1 = Math.min(MH - 1, y + R + e | 0);
+  for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
+    const d = Math.hypot(xx - x, yy - y), w = d < R - e ? 1 : d > R + e ? 0 : (R + e - d) / (2 * e), p = yy * MW + xx;
+    if (w > mmask[p]) mmask[p] = w;
+  }
 }
 function oilStep(now) {
-  const t = now - mShownAt, fs = Math.min(8, Math.max(0.2, (now - (flowLast || now - 16.7)) / 16.7)); flowLast = now;
+  const t = now - mShownAt;
   if (!flowDone) {
-    while (t < FLOW_FOR && flowN * FLOW_EVERY < t) {             // a new droplet at the top edge of the glass
-      const k = ++flowN, x = (0.02 + 0.96 * ((0.5 + k * A1) % 1)) * MW0, ex = (x - MW0 / 2) / (MW0 / 2);
-      const top = MH0 / 2 - MH0 / 2 * Math.sqrt(Math.max(0, 1 - ex * ex)) + 1, bot = MH0 - top;
-      const y = top + (bot - top) * 0.92 * ((0.5 + k * A2) % 1) ** 1.25;   // anywhere on the glass, a little more often high up
-      flowDrops.push({ x, y, r: 1.6 + 2.6 * ((0.5 + k * B1) % 1) ** 2, v: 0.05, wait: 10 * ((0.5 + k * B2) % 1) });
+    while (t < FLOW_FOR && flowN * FLOW_EVERY < t) {             // the next drop of paint, somewhere on the glass
+      const k = ++flowN, u = (0.5 + k * A1) % 1, v = (0.5 + k * A2) % 1, x = (0.03 + 0.94 * u) * MW0, ex = (x - MW0 / 2) / (MW0 / 2);
+      const h = MH0 / 2 * Math.sqrt(Math.max(0, 1 - ex * ex)), y = MH0 / 2 - h + 2 * h * v;
+      const big = 1 - 0.6 * (t / FLOW_FOR);                       // bigger drops first, smaller ones later fill the gaps
+      flowDrops.push({ x, y, R: (5 + 10 * ((0.5 + k * B1) % 1) ** 1.5) * big + 2.5, born: t });
     }
-    for (const d of flowDrops) {
-      flowAt(d.x, d.y, d.r * 2.2, 0.09 * fs);                     // the paint it leaves behind, soft and spreading
-      if (d.wait > 0) { d.wait -= fs; continue; }
-      d.v = Math.min(0.45 + 0.08 * d.r, d.v + 0.012 * fs);      // slow, stopping and starting
-      d.y += d.v * fs * (0.3 + 0.7 * Math.abs(Math.sin(d.y * 0.19 + d.x * 0.7))); d.x += 0.05 * Math.sin(d.y * 0.08 + d.x) * fs;
-      { const ey = (d.x - MW0 / 2) / (MW0 / 2); if (d.y > MH0 / 2 + MH0 / 2 * Math.sqrt(Math.max(0, 1 - ey * ey)) - 1) d.dead = true; }
-    }
-    flowDrops = flowDrops.filter(d => !d.dead);
-    const sh = Math.max(0, Math.min(1, (t - SETTLE_AT) / SETTLE)), se = sh * sh * (3 - 2 * sh);   // soft paint settles into the exact picture
+    for (const d of flowDrops) { const g = Math.min(1, (t - d.born) / 500); spotAt(d.x, d.y, d.R * (0.35 + 0.65 * (1 - (1 - g) ** 3))); }   // it lands, then spreads
+    flowDrops = flowDrops.filter(d => t - d.born < 700);
+    const close = t > FLOW_FOR ? Math.min(1, (t - FLOW_FOR) / CLOSE) : 0;   // the last tiny gaps close
     for (let p = 0, q = 0; p < MW * MH; p++, q += 3) {
-      const m = t > FLOW_FOR + 4000 ? Math.min(1, mmask[p] + (t - FLOW_FOR - 4000) / 2500) : mmask[p];   // the last gaps close
-      for (let c = 0; c < 3; c++) { const paint = mblur[q + c] * (1 - se) + mtar[q + c] * se; mcol[q + c] = mfrom[q + c] * (1 - m) + paint * m; }
+      const m = Math.max(mmask[p], close);
+      for (let c = 0; c < 3; c++) mcol[q + c] = mfrom[q + c] * (1 - m) + mtar[q + c] * m;
     }
-    if (t > Math.max(SETTLE_AT + SETTLE, FLOW_FOR + 6000)) { flowDone = true; mcol.set(mtar); }
+    if (close >= 1) { flowDone = true; mcol.set(mtar); }
     return;
   }
   if (mDrain) { oilOn = false; return; }
@@ -1156,13 +1151,12 @@ function mirrorLoad(im) {
   mTmpCtx.filter = "blur(14px)"; mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH); mTmpCtx.filter = "none";
   const b = mTmpCtx.getImageData(0, 0, MW, MH).data;             // the oil: dark warm amber, tinted by the new picture
   for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) moil[p * 3 + c] = 0.62 * (0.5 * b[p * 4 + c] + 0.5 * [70, 40, 12][c]);
-  for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) mblur[p * 3 + c] = b[p * 4 + c];   // the soft, diffused paint
   mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH);
   const d = mTmpCtx.getImageData(0, 0, MW, MH).data;
   // the rain never stops: the beads and wet streaks stay, and the old dream's last streaks show faintly under the new one
   const ghost = mHasTarget ? 0.14 : 0;
   for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) mtar[p * 3 + c] = d[p * 4 + c] * (1 - ghost) + mcol[p * 3 + c] * ghost;
-  mDrain = false; mShownAt = performance.now(); mHasTarget = true; oilOn = true; mfrom.set(mcol); mmask.fill(0); flowDrops = []; flowN = 0; flowLast = 0; flowDone = false; paintN = Math.ceil((FLOW_FOR + 6000) / PAINT_EVERY);
+  mDrain = false; mShownAt = performance.now(); mHasTarget = true; oilOn = true; mfrom.set(mcol); mmask.fill(0); flowDrops = []; flowN = 0; flowDone = false; paintN = Math.ceil((FLOW_FOR + CLOSE + 1000) / PAINT_EVERY);
 }
 function mirrorDrainStart() { mDrain = true; }
 function addWet(x, y, R, a) {
@@ -1213,7 +1207,7 @@ function mirrorStep() {
 function mirrorDraw() {
   const d = mimg.data;
   for (let p = 0; p < MW * MH; p++) { d[p * 4] = mcol[p * 3]; d[p * 4 + 1] = mcol[p * 3 + 1]; d[p * 4 + 2] = mcol[p * 3 + 2]; d[p * 4 + 3] = 255; }
-  const beads = oilOn ? mDrops.concat(flowDrops.map(p => ({ x: p.x, y: p.y, r: p.r, vy: p.v + 0.31 }))) : mDrops;   // the paint drops are glossy beads too
+  const beads = oilOn ? mDrops.concat(flowDrops.map(p => ({ x: p.x, y: p.y, r: Math.min(3.2, 1 + p.R * 0.22), vy: 0 }))) : mDrops;   // the paint drops are glossy beads too
   for (const d0 of beads) {                                        // each drop: a small upside down view of the painting behind it
     const q = { x: d0.x * K, y: d0.y * K, r: d0.r * K, vy: d0.vy };   // drawn on the finer grid
     const rx = q.r, ry = q.r * (q.vy > 0.3 ? 1.3 : 1), x0 = Math.max(0, q.x - rx - 1 | 0), x1 = Math.min(MW - 1, q.x + rx + 1 | 0), y0 = Math.max(0, q.y - ry - 1 | 0), y1 = Math.min(MH - 1, q.y + ry + 1 | 0);
