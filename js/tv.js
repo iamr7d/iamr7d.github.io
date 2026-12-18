@@ -109,7 +109,7 @@
 
   function post(func, args) {          /* same verbs the knobs already use */
     if (!video) return;
-    if (func === "playVideo") { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    if (func === "playVideo") { var v = video, p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function () {}); }); }
     else if (func === "pauseVideo") video.pause();
     else if (func === "unMute") video.muted = false;
     else if (func === "setVolume") video.volume = Math.max(0, Math.min(1, (args && args[0] || 0) / 100));

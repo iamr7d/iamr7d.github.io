@@ -2,6 +2,8 @@
    Each chapter is a new colour, tied to the last with a visible knot. */
 function yarnThread(ID, getGeom) {
   var COLS = ["#ff3d00", "#1877F2", "#f2b705", "#12a36b", "#8b3dd9", "#e0186c", "#00a6c8", "#ff8a00", "#5b6cff", "#ff3d00"];
+  /* festive season (set in index.html): red, green and gold yarn */
+  if (window.SEASON) COLS = ["#c62828", "#1b7a3e", "#d4a017", "#b71c1c", "#2e8b57", "#c9a227", "#d32f2f", "#18643a", "#e0b43a", "#c62828"];
   var NS = "http://www.w3.org/2000/svg";
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function shade(hex, f) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=252">
+<link rel="stylesheet" href="clean.css?v=254">
 <script>document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},9000);</script>
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
@@ -20,6 +20,8 @@
 
 <header class="top3 top3--glass hdr">
   <a class="mid" href="./">Rahulraj P V</a>
+  <span class="xmas" id="xmas" aria-label="Happy Christmas"><svg class="xmas__b" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 0v13" stroke="#b8a26a" stroke-width="1"/><rect x="9.5" y="12" width="5" height="4" rx="1" fill="#c9a94a"/><circle cx="12" cy="26" r="10" fill="#c0392b"/><path d="M4 24q8 5 16 0" stroke="#f3d27a" stroke-width="1.6" fill="none"/><circle cx="8.5" cy="21.5" r="2.2" fill="#fff" opacity=".55"/></svg><span class="xmas__t">Happy Christmas</span></span>
+  <script>(function(){var d=new Date(),m=d.getMonth(),t=d.getDate(),e=document.getElementById('xmas'),s='';if(m===11&&t<=26)s='xmas';else if((m===11&&t>=27)||(m===0&&t<=7))s='ny';if(!s){e&&e.remove();return;}document.documentElement.classList.add('season-'+s);window.SEASON=s;if(s==='ny'&&e){var y=m===0?d.getFullYear():d.getFullYear()+1;e.setAttribute('aria-label','Happy New Year '+y);e.querySelector('.xmas__t').textContent='Happy New Year '+y;}})();</script>
   <nav class="side side--r menu hdr__nav" id="hdrNav" aria-label="Pages">
     <a href="#about">About</a>
     <div class="hdr__dd">
@@ -857,14 +859,14 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="who-matrix.js?v=3"></script>
 <script src="doodles.js?v=2"></script>
 <script>(function(){var e=document.querySelector(".spiral");if(!e)return;var p=e.querySelector("path"),n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=n;new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add("is-on");o.disconnect();}},{threshold:.6}).observe(e);})();</script>
-<script src="js/tv.js?v=2"></script>
+<script src="js/tv.js?v=3"></script>
 <script src="js/radio.js?v=3"></script>
 <script src="js/agents.js?v=1"></script>
 <script src="js/header.js?v=12" defer></script>
 <script src="projects.js?v=31"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=3").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 
-<script src="thread.js?v=8"></script>
+<script src="thread.js?v=9"></script>
 <script src="rating-graph.js?v=5"></script>
 <script src="meme-graphs.js?v=6"></script>
 <script src="js/more.js?v=3"></script>

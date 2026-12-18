@@ -1783,3 +1783,14 @@ x-c, x-w { display: inline-block; white-space: pre; }
 .edu-next .cvl dd b { display: inline !important; font-size: 18px !important; }
 .edu-next .awards { margin: 0 0 0 auto !important; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-self: center; }
 @media (max-width: 760px) { .edu-next .cvl { grid-template-columns: 70px minmax(0,1fr) !important; } .edu-next .awards { margin-left: 0 !important; justify-content: flex-start; flex-basis: 100%; } }
+
+/* Season greeting, top centre: Happy Christmas 1-26 Dec, Happy New Year 27 Dec - 7 Jan, then gone */
+.top3--glass .xmas { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: flex-start; gap: 8px; pointer-events: none; transition: opacity .35s ease; }
+@media (max-width: 720px) { .top3--glass .mid:not(.mid--hide) ~ .xmas { opacity: 0; } }
+.xmas__b { width: 24px; height: 42px; transform-origin: 12px 0; animation: xmasSwing 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.xmas__t { font: italic 500 17px/1 "Newsreader", Georgia, serif; color: #b02a1f; letter-spacing: .01em; padding-top: 24px; }
+@keyframes xmasSwing { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@media (prefers-reduced-motion: reduce) { .xmas__b { animation: none; } }
+@media (max-width: 720px) { .top3--glass .xmas { left: 50%; top: 0; } .xmas__t { font-size: 15px; } }
+.js-intro .xmas { visibility: hidden; }
+.season-ny .xmas__b circle:first-of-type { fill: #c9a94a; } .season-ny .xmas__b path:nth-of-type(2) { stroke: #fff6d8; } .season-ny .xmas__t { color: #9a7b1c; }
