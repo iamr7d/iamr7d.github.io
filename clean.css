@@ -1458,3 +1458,23 @@ main.wrap--end { padding-top: 20px; }
 #research-projects { margin-top: 50px !important; }
 .cp-sub h3 { font-size: 40px !important; }
 @media (max-width: 720px) { .cp-sub h3 { font-size: 28px !important; } }
+/* no empty bands: columns top-aligned, project as tall as its tallest column */
+@media (min-width: 1280px) {
+  .stage--cp { align-content: start !important; justify-items: center !important; align-items: start !important; }
+  .stage--cp .kinfo, .stage--cp .rcol { top: 0 !important; transform: none !important; }
+  .stage--cp .rcol { justify-content: flex-start !important; gap: 10px; }
+}
+/* Silhouette: the studio, large */
+#p-silhouette .sil-vid { display: flex; flex-direction: column; justify-content: center; background: none !important; box-shadow: none !important; }
+#p-silhouette .sil-vid video { width: 100%; border-radius: 14px; background: #111; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+#p-silhouette .sil-vid__cap { margin: 10px 0 0; font: italic 14px Newsreader, Georgia, serif; color: #6a6e7a; text-align: center; }
+@media (min-width: 1280px) { .stage--cp > .trio { margin-top: 28px; } }
+/* header: real glass */
+header.top3.hdr > a.mid, header.top3.hdr .hdr__nav:not(.is-open), header.top3.hdr .hdr__burger {
+  background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,.14)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06) !important; backdrop-filter: blur(22px) saturate(190%) brightness(1.06) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(20,24,40,.06), 0 10px 30px -12px rgba(20,24,40,.25), 0 2px 6px -2px rgba(20,24,40,.08) !important;
+}
+header.top3.hdr .hdr__ddbtn[aria-expanded="true"], header.top3.hdr .hdr__nav > a.on, header.top3.hdr .hdr__ddbtn.on { background: rgba(255,255,255,.7) !important; box-shadow: 0 2px 8px -3px rgba(20,24,40,.25), inset 0 1px 0 #fff !important; }
+.hdr__panel { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.45)) !important; -webkit-backdrop-filter: blur(24px) saturate(190%) !important; backdrop-filter: blur(24px) saturate(190%) !important; border: 1px solid rgba(255,255,255,.6) !important; }

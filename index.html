@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=198">
+<link rel="stylesheet" href="clean.css?v=200">
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tv.css?v=1">
@@ -284,8 +284,8 @@
       <dl class="kinfo__facts"><dt>Year</dt><dd>2025&ndash;26</dd></dl>
       <div class="pbtns"><button class="gbtn gbtn--snd" type="button" data-w="silhouette" data-src="media/pavakkoothu.mp3" aria-pressed="false" aria-label="Sound off, press to play" title="Sound"></button></div><div class="cp-links"><a class="cp-btn cp-btn--main" href="https://github.com/iamr7d/silhouette-ai" target="_blank" rel="noopener">Code &rarr;</a></div>
     </div>
-    <div class="trio__mid trio__mid--live cloth" aria-label="Tholpavakoothu: leather figures as shadows on a lamp-lit cloth. Move over it to bring Rama nearer the lamps."><div class="cloth__glow"></div><div class="cloth__lamps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="cloth__pup cloth__pup--rama" src="media/puppets/rama.webp" alt="Rama" draggable="false"><img class="cloth__pup cloth__pup--sita" src="media/puppets/sita.webp" alt="Sita" draggable="false"><img class="cloth__pup cloth__pup--ravana" src="media/puppets/ravana.webp" alt="Ravana" draggable="false"></div>
-    <div class="rcol"><p class="cp-rhead">The lamps, live</p><canvas id="sLamps" width="296" height="70"></canvas><p class="cp-note">Each line is one clay lamp on the vilakku madam. A figure drawn back towards the lamps casts a larger, softer shadow.</p><figure class="cp-shot cp-shot--vid"><video src="media/video/silhouette-studio.mp4" poster="media/video/silhouette-studio.jpg" muted loop playsinline autoplay preload="none" aria-label="The Silhouette studio playing its sample show"></video><figcaption>The studio: figures, lamps and story on one timeline</figcaption></figure>
+    <div class="trio__mid trio__mid--live sil-vid"><video src="media/video/silhouette-studio.mp4" poster="media/video/silhouette-studio.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Silhouette studio playing its sample show"></video><p class="sil-vid__cap">The studio: figures, lamps and story on one timeline</p></div>
+    <div class="rcol">
 <p class="cp-rhead">Real figures</p><div class="pups"><figure><img src="media/puppets/rama.webp" alt="Rama, Tholpavakoothu leather figure" loading="lazy"><figcaption>Rama</figcaption></figure><figure><img src="media/puppets/sita.webp" alt="Sita, Tholpavakoothu leather figure" loading="lazy"><figcaption>Sita</figcaption></figure><figure><img src="media/puppets/ravana.webp" alt="Ravana, Tholpavakoothu leather figure" loading="lazy"><figcaption>Ravana</figcaption></figure><figure><img src="media/puppets/ganesh.webp" alt="Ganesh, Tholpavakoothu leather figure" loading="lazy"><figcaption>Ganesh</figcaption></figure></div><p class="cp-note cp-note--s">Tholpavakoothu leather figures, Museu do Oriente, Lisbon. Photographs on Wikimedia Commons, CC0.</p><p class="cp-rhead">Traditions</p><p class="cp-tags"><span>Tholpavakoothu</span><span>Wayang kulit</span><span>Piying</span><span>Karag&ouml;z</span><span>Tholu bommalata</span><span>Togalu gombeyaata</span><span>Ravanachhaya</span></p></div>
   </div>
 </section>
@@ -826,7 +826,7 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="js/radio.js?v=2"></script>
 <script src="js/agents.js?v=1"></script>
 <script src="js/header.js?v=2" defer></script>
-<script src="projects.js?v=22"></script>
+<script src="projects.js?v=24"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=2").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 <script src="thread.js?v=8"></script>
 <script src="rating-graph.js?v=5"></script>
