@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=255">
+<link rel="stylesheet" href="clean.css?v=257">
 <script>document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},9000);</script>
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
@@ -20,8 +20,8 @@
 
 <header class="top3 top3--glass hdr">
   <a class="mid" href="./">Rahulraj P V</a>
-  <span class="xmas" id="xmas" aria-label="Happy Christmas"><svg class="xmas__b xmas__b--1" viewBox="0 0 24 52" aria-hidden="true"><path d="M12 0v25" stroke="#b8a26a" stroke-width="1"/><rect x="9.5" y="24" width="5" height="4" rx="1" fill="#c9a94a"/><circle cx="12" cy="38" r="10" fill="#c0392b"/><path d="M4 36q8 5 16 0" stroke="#f3d27a" stroke-width="1.6" fill="none"/><circle cx="8.5" cy="33.5" r="2.2" fill="#fff" opacity=".55"/></svg><svg class="xmas__b xmas__b--2" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 0v13" stroke="#b8a26a" stroke-width="1"/><rect x="9.5" y="12" width="5" height="4" rx="1" fill="#c9a94a"/><circle cx="12" cy="26" r="9" fill="#1b6e3c"/><path d="M5 24q7 4 14 0" stroke="#f3d27a" stroke-width="1.4" fill="none"/><circle cx="9" cy="22" r="2" fill="#fff" opacity=".5"/></svg><span class="xmas__t">Happy Christmas<i aria-hidden="true">✦</i></span></span>
-  <script>(function(){var d=new Date(),m=d.getMonth(),t=d.getDate(),e=document.getElementById('xmas'),s='';if(m===11&&t<=26)s='xmas';else if((m===11&&t>=27)||(m===0&&t<=7))s='ny';if(!s){e&&e.remove();return;}document.documentElement.classList.add('season-'+s);window.SEASON=s;if(s==='ny'&&e){var y=m===0?d.getFullYear():d.getFullYear()+1;e.setAttribute('aria-label','Happy New Year '+y);e.querySelector('.xmas__t').textContent='Happy New Year '+y;}})();</script>
+  <span class="xmas" id="xmas"></span>
+  <script src="js/season.js?v=3"></script>
   <nav class="side side--r menu hdr__nav" id="hdrNav" aria-label="Pages">
     <a href="#about">About</a>
     <div class="hdr__dd">
@@ -866,7 +866,7 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="projects.js?v=31"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=3").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 
-<script src="thread.js?v=10"></script>
+<script src="thread.js?v=11"></script>
 <script src="rating-graph.js?v=5"></script>
 <script src="meme-graphs.js?v=6"></script>
 <script src="js/more.js?v=3"></script>

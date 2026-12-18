@@ -54,7 +54,7 @@ function yarnThread(ID, getGeom) {
     svg.setAttribute("width", W); svg.setAttribute("height", docH); svg.style.height = docH + "px";
     while (lines.firstChild) lines.removeChild(lines.firstChild);
     while (knots.firstChild) knots.removeChild(knots.firstChild);
-    var G = getGeom(); if (!G) return;
+    var G = getGeom(); svg.style.display = G ? "" : "none"; if (!G) return;
     var xA = G.xA, xB = G.xB, bx = G.bx, by = G.by, bounds = G.bounds;
     ball.setAttribute("transform", "translate(" + bx + "," + by + ")");
     segs = [];
@@ -98,12 +98,13 @@ function yarnThread(ID, getGeom) {
   var story = document.querySelector(".hstory"), chap = document.querySelector(".hchap");
   if (!story || !chap) return;
   yarnThread("S", function () {
+    if (!chap.getBoundingClientRect().height || !story.getBoundingClientRect().height) return null;   /* section hidden on this screen */
     var sy = scrollY, head = story.querySelector(".fbh__t") || story;
     var hr = head.getBoundingClientRect(), row = story.querySelector(".hstory__row") || story;
     var rowL = row.getBoundingClientRect().left, ol = chap.querySelector("ol").getBoundingClientRect();
     var xA = Math.max(30, rowL - 34), xB = Math.max(30, ol.left - 64);
     var bx = Math.max(44, xA + 4), by = hr.top + sy + hr.height / 2;
-    var bounds = [by + 30].concat([].map.call(chap.querySelectorAll(":scope > ol > li"), function (li) { return li.getBoundingClientRect().top + sy + 6; }));
+    var bounds = [by + 30].concat([].filter.call(chap.querySelectorAll(":scope > ol > li"), function (li) { return li.getBoundingClientRect().height > 0; }).map(function (li) { return li.getBoundingClientRect().top + sy + 6; }));
     bounds.push(chap.getBoundingClientRect().bottom + sy - 30);
     return { xA: xA, xB: xB, bx: bx, by: by, bounds: bounds };
   });
