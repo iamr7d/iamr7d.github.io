@@ -92,3 +92,15 @@
     [...el.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) { const s = document.createElement("span"); s.className = "ntx"; s.textContent = n.textContent.trim(); n.replaceWith(s); if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", s.textContent); } });
   });
 })();
+
+/* keep the collapsed icon bar centred, but let hover labels grow to the right only */
+(() => {
+  const h = document.querySelector("header.hdr"), n = document.getElementById("hdrNav"); if (!h || !n) return;
+  const place = () => {
+    if (innerWidth <= 900) { h.classList.remove("hdr--anch"); n.style.marginLeft = ""; return; }
+    h.classList.remove("hdr--anch"); n.style.marginLeft = "";
+    const w = n.offsetWidth, hw = h.clientWidth;
+    h.classList.add("hdr--anch"); n.style.marginLeft = Math.max(0, (hw - w) / 2 - (parseFloat(getComputedStyle(h).paddingLeft) || 0)) + "px";
+  };
+  addEventListener("resize", place); addEventListener("load", place); place();
+})();

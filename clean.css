@@ -1672,3 +1672,16 @@ header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: n
   .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx { opacity: 1; transform: translate(-50%, 0); }
   .hdr .hdr__ddbtn[aria-expanded="true"] .ntx { opacity: 0 !important; }
 }
+
+/* slide-out labels again: smooth, inline, bar anchored on its left edge */
+@media (min-width: 901px) {
+  header.top3.hdr.hdr--anch { justify-content: flex-start !important; }
+  .hdr .ntx, .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx, .hdr .hdr__ddbtn[aria-expanded="true"] .ntx, .hdr .hdr__nav > a.on .ntx, .hdr .hdr__ddbtn.on .ntx {
+    position: static; display: inline-block; vertical-align: middle; overflow: hidden; white-space: nowrap; padding: 0; border-radius: 0;
+    background: none; color: inherit !important; font: inherit; transform: none; pointer-events: none;
+    max-width: 0; opacity: 0; margin-left: 0 !important;
+    transition: max-width .45s cubic-bezier(.22,1,.36,1), opacity .3s ease .05s, margin-left .45s cubic-bezier(.22,1,.36,1); }
+  .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx, .hdr .hdr__ddbtn[aria-expanded="true"] .ntx {
+    max-width: 120px; opacity: 1 !important; margin-left: 7px !important; }
+  .hdr .hdr__nav > a, .hdr .hdr__ddbtn { transition: background-color .3s ease, color .3s ease !important; }
+}
