@@ -157,10 +157,10 @@
   const M = [["HOTA", .456, .395], ["IDF1", .528, .461], ["AssA", .514, .404], ["DetA", .406, .388]];
   const row = (k, o, x, mx, fmt, note) => `<div class="tk-row"><b>${k}${note ? `<small>${note}</small>` : ""}</b><div class="tk-pair"><span class="o" style="--v:${o / mx}"><em>${fmt(o)}</em></span><span class="x" style="--v:${x / mx}"><em>${fmt(x)}</em></span></div></div>`;
   bars.innerHTML = `<p class="tk-legend"><i class="o"></i>animtrack <i class="x"></i>Oxford (Gui et al. 2025)</p>` +
-    M.map(([k, o, x]) => row(k, o, x, 1, v => v.toFixed(3), "higher is better")).join("") +
-    row("ID switches", 107, 152, 200, v => v, "lower is better");
+    M.map(([k, o, x]) => row(k, o, x, .56, v => v.toFixed(3), "higher is better")).join("") +
+    row("ID switches", 107, 152, 160, v => v, "lower is better");
   const C = [["Sing", 1, .401, .452], ["Sing", 2, .509, .485], ["Sing", 3, .797, .589], ["Sing", 4, .419, .546], ["Sing", 5, .534, .421], ["Pets", 1, .667, .497], ["Pets", 2, .478, .359], ["Pets", 3, .906, .661], ["Pets", 4, .523, .306], ["Pets", 5, .283, .309]];
-  const W = 296, rh = 25, top = 4, H = top + C.length * rh + 30, x0 = 62, sx = v => x0 + v * (W - x0 - 10);
+  const W = 296, rh = 31, top = 4, H = top + C.length * rh + 30, x0 = 56, lo = .2, sx = v => x0 + (v - lo) / (1 - lo) * (W - x0 - 12);
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="IDF1 per held-out clip, animtrack against Oxford">`;
   [0, .25, .5, .75, 1].forEach(t => g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${H - 30}" stroke="rgba(0,0,0,${t % .5 ? .05 : .12})"/><text x="${sx(t)}" y="${H - 16}" font-size="11" text-anchor="middle" fill="#777">${t}</text>`);
   g += `<text x="${sx(.5)}" y="${H - 1}" font-size="11" text-anchor="middle" fill="#777">IDF1 (higher is better)</text>`;
