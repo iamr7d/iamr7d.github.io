@@ -19,7 +19,7 @@
     -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%); mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%); }
   #about::before { display:none; }                  /* the white page needs no mist behind the text, and it paled the feathers on phones */
   #about > * { position:relative; }
-  #about h1 { margin:0 0 2px; font:400 clamp(40px, 3.4vw, 60px)/1 "Instrument Serif", Georgia, serif; letter-spacing:-.01em; color:var(--gold2); }
+  #about h1 { margin:0 0 2px; font:400 clamp(34px, 2.5vw, 46px)/1.02 "Cormorant Garamond", Georgia, serif; letter-spacing:0; white-space:nowrap; color:var(--gold2); }
   #about p { margin:6px 0 0; font-size:clamp(14px, 1vw, 16.5px); line-height:1.5; }
   #about p.en { margin:0 0 0 2px; font:italic 600 clamp(22px, 1.7vw, 28px)/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:var(--gold); }
   #about .ph { font:italic 400 .62em/1 "EB Garamond", Georgia, serif; letter-spacing:0; color:#8a7a52; margin-left:.25em; }
@@ -55,6 +55,7 @@
   @media (max-aspect-ratio: 1/1) { .camlab { font-size:10.5px; letter-spacing:.02em; } }
   #legend .bar { height:7px; border-radius:4px; margin:4px 0 2px; box-shadow:inset 0 0 0 1px rgba(58,44,10,.12); }
   #legend .ticks { display:flex; justify-content:space-between; font-style:normal; font-size:12.5px; color:rgba(58,44,10,.66); }
+  #how .pchart { display:block; width:100%; max-width:640px; height:auto; margin:6px 0 16px; }
   #you { position:fixed; left:-4px; top:0; width:8px; height:8px; border-radius:50%; background:var(--gold); z-index:6; pointer-events:none; }
   /* the eye and the sound buttons: Kannadi's glass circles */
   #sndbtn { right:86px !important; }
@@ -75,7 +76,7 @@
   @keyframes howin { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
   #how::backdrop { background:rgba(251,250,247,.35); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
   #how .hhead { grid-row:1; grid-column:1; display:flex; flex-direction:column; gap:14px; padding:26px 14px 20px 18px; margin:0; border-right:1px solid var(--rule); background:rgba(255,255,255,.22); }
-  #how .hhead h1 { font:400 30px/1.05 "Instrument Serif", Georgia, serif; margin:0 6px 4px; }
+  #how .hhead h1 { font:700 22px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; letter-spacing:-.02em; margin:0 6px 4px; }
   #how .hhead h1 span { display:block; font:italic 600 18px/1.2 "Cormorant Garamond", Georgia, serif; color:var(--accent); margin-top:2px; }
   #how .seg { position:relative; display:flex; flex-direction:column; padding:6px; gap:2px; border-radius:16px; }
   #how .seg button { position:relative; z-index:1; display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:10px 12px; border:0; border-radius:11px; background:none;
@@ -117,7 +118,7 @@
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="Three peacock feathers in a row above a strip of eight small ones. The left one is the feather in real light and follows you. The right one is a 3D model learning the feather from the camera views you give it. Between them a smaller feather, the error map, is coloured where the model is wrong. The eight small ones below are those camera views, and a gold dot under them shows where you stand."></canvas>
+<canvas id="gl" aria-label="Two peacock feathers side by side above eight small ones in two rows of four. The left one is the feather in real light and follows you. The right one is a 3D model learning the feather from the camera views you give it. Between them a smaller feather, the error map, is coloured where the model is wrong. The eight small ones below are those camera views, and a gold dot under them shows where you stand."></canvas>
 
 <aside id="about" aria-label="About this artwork">
   <h1>Nowhere in One Place</h1>
@@ -125,20 +126,18 @@
   <p class="sub">Alas, nowhere is your likeness all in one place. <span class="src">Kalidasa, Meghaduta 101</span></p>
   <p>In Kalidasa's poem a lover finds his beloved's hair in peacock plumes, her glance in a deer, her face in the moon, but never all of her in one place.</p>
   <p class="lab">The mayilpeeli</p>
-  <p>Mayilpeeli (<span lang="ml" style="font-family:Manjari,sans-serif;font-size:.9em">മയിൽപ്പീലി</span>) is Malayalam for a peacock's tail feather, a long stalk ending in a shining eye of blue, turquoise and bronze. Children in Kerala hide one in a school book and wait for it to give birth.</p>
+  <p>Mayilpeeli (<span lang="ml" style="font-family:Manjari,sans-serif;font-size:.9em">മയിൽപ്പീലി</span>) is Malayalam for a peacock's tail feather, a long stalk ending in a shining eye of blue, turquoise and bronze.</p>
   <p>Tilt it and the colours slide, blue to green, bronze to gold. There is no blue or green pigment in it. The colour comes from light bouncing between tiny rods of melanin, so it lives only between the light, the feather and where you stand.</p>
-  <p class="lab">Where computer vision comes in</p>
-  <p>Systems that rebuild a 3D object from photographs, such as 3D Gaussian Splatting, learn each point's colour from a few camera views and guess the rest. A colour that changes with every step is their hardest case.</p>
-  <p class="lab">What you see</p>
-  <p>On the left, the feather, computed from its physics. On the right, a model of that kind learning it only from the views you give it, from the eight cameras below. Between your views it invents colours that were never there, and the middle feather marks each error in gold and red until the model learns.</p>
+    <p class="lab">What you see</p>
+  <p>On the left, the feather, computed from its physics. On the right, a model of that kind learning it only from the views you give it, from the eight cameras below. Between your views it invents colours that were never there.</p>
   <p class="touch">Move to see the colours change. Stand still where a camera stood to teach it.</p>
   <p class="brief">A mayilpeeli, a peacock feather from Kerala, has no blue pigment. Its colour lives only where you stand. Beside it, a 3D vision model learns it from the views you give it. Stand still where a camera stood to teach it.</p>
   <p class="by">Rahulraj Pulikkodan Valappil, 2026</p>
 </aside>
 
-<div id="cap" aria-live="polite"><p class="lr">Left, the feather. Right, a 3D model learning it. Between them, colour marks where the model is wrong.</p><p><span class="k"></span> · <span class="e"></span></p></div>
+<div id="cap" aria-live="polite"><p class="lr">Left, the feather. Right, a 3D model learning it.</p><p><span class="k"></span> · <span class="e"></span></p></div>
 <div id="you" aria-hidden="true"></div>
-<div id="legend" aria-hidden="true"><div>error map, ΔE (CIE76) at each point</div><div class="bar"></div><div class="ticks"><span>0</span><span>10</span><span>20</span><span>30+</span></div></div>
+<div id="legend" aria-hidden="true" style="display:none"><div>error map, ΔE (CIE76) at each point</div><div class="bar"></div><div class="ticks"><span>0</span><span>10</span><span>20</span><span>30+</span></div></div>
 <button id="sndbtn" aria-label="Sound" aria-pressed="false" title="Sound (M)"></button>
 <button id="eyebtn" aria-label="How the feather is seen: the live numbers, the physics and the maths" aria-haspopup="dialog" title="How it works (E)">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2.5 16c3.4-5.6 8-8.4 13.5-8.4S26.1 10.4 29.5 16c-3.4 5.6-8 8.4-13.5 8.4S5.9 21.6 2.5 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="16" cy="16" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".8"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="18.3" cy="13.6" r=".9" fill="#fff" opacity=".9"/></svg>
@@ -165,8 +164,7 @@
   <section class="panel" role="tabpanel" id="p-over" aria-labelledby="t-over">
     <h2>A feather, and a model learning it</h2>
     <p class="lede">A peacock feather has no blue or green pigment. Its colour is made by light reflecting from ordered rods of melanin, set in keratin with small air holes, inside each barbule, so it changes with where you stand. On the left is the feather, computed from that physics. On the right is a 3D model that knows the feather only through the camera views you give it.</p>
-    <p>The eight small feathers below are what eight cameras recorded, in order from left to right. The gold dot under them is where you stand. Stand still where a camera stood for about a second, and the model is given that view. It learns again at once, and that copy stops being faint.</p>
-    <p>The middle feather is an error map, as in computer vision papers: nearly invisible where the model is right, gold where it is off, deep red where it is far off. With one or two views the model invents colours between the cameras. With all eight it is almost exact and the map fades. After half a minute with nobody moving, it forgets and starts again for the next person.</p>
+    <p>The eight small feathers below are what eight cameras recorded, in order, four to a row. The gold dot under them is where you stand. Stand still where a camera stood for about a second, and the model is given that view. It learns again at once, and that copy stops being faint.</p>
     <h3>What you hear</h3>
     <p>Almost nothing while you stand still, on purpose. Moving makes a soft rattle of quill clicks, about 26 a second, the rate at which a peacock shakes its train when it displays (Dakin and colleagues, 2016).</p>
     <p>When you give the model a view, a small bell rings. Its pitch is the turquoise ring's light, which vibrates about 600 million million times a second, taken forty octaves down to where we can hear it and rounded to a note of raga Mohanam. It changes as the colour changes with where you stand. When all eight views are given, the five notes of Mohanam rise once, because the feather is whole.</p>
@@ -201,22 +199,55 @@ fitted per point to the views seen so far</p>
     <p>It is trained the way Gaussian Splatting is trained: one plain colour first, then degrees 1, 2 and 3 switched on in turn, each starting from where the last one ended. With one view it can only repeat that view everywhere. With a few views it matches them exactly and invents colour between them.</p>
     <h3>How close it gets (measured)</h3>
     <p class="muted small">Mean colour error ΔE (CIE76) over 6000 points of the feather and every angle from −60° to +60°, cameras visited from the centre outwards, trained coarse to fine. From sh_test.py, rerun 16 Dec on the feather drawn here (measured eye outlines and graded colours); the page's own live numbers agree within about 1.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Views given</th><th>Degree 3 model</th><th>Worst angle</th><th>One colour per point</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>14.3</td><td>28.7</td><td>14.3</td></tr>
-        <tr><td>2</td><td>10.2</td><td>28.5</td><td>13.8</td></tr>
-        <tr><td>3</td><td>5.3</td><td>17.8</td><td>13.4</td></tr>
-        <tr><td>4</td><td>3.4</td><td>16.7</td><td>12.8</td></tr>
-        <tr><td>5</td><td>1.4</td><td>11.2</td><td>12.5</td></tr>
-        <tr><td>6</td><td>0.6</td><td>5.6</td><td>12.2</td></tr>
-        <tr><td>7</td><td>0.3</td><td>4.8</td><td>12.3</td></tr>
-        <tr><td>8</td><td class="ok">0.1</td><td>0.5</td><td class="no">12.3</td></tr>
-      </tbody>
-    </table></div>
-    <h3>The error map between them</h3>
-    <p>The middle feather is the error map. At every point it shows the colour difference ΔE (CIE76) between the feather and the model at your angle, computed on the graphics card each frame: 0 is nearly invisible, 10 gold, 20 vermilion, 30 or more deep red.</p>
-    <p>The caption gives two means of these differences. The first is at your angle, which may be a view the model was given. The second is at the views it has never seen, so it is the honest test. Once all eight are given, the second is taken halfway between neighbouring cameras.</p>
+    <svg class="pchart" viewBox="0 0 600 230" role="img" aria-label="Mean colour error against the number of views given, for the degree 3 model, its worst angle, and one colour per point" style="font-family:'EB Garamond',Georgia,serif">
+<line x1="44" x2="530" y1="196.0" y2="196.0" stroke="rgba(0,0,0,.08)"/><text x="36" y="200.0" text-anchor="end" font-size="12" fill="#8a8a90">0</text>
+<line x1="44" x2="530" y1="135.3" y2="135.3" stroke="rgba(0,0,0,.08)"/><text x="36" y="139.3" text-anchor="end" font-size="12" fill="#8a8a90">10</text>
+<line x1="44" x2="530" y1="74.7" y2="74.7" stroke="rgba(0,0,0,.08)"/><text x="36" y="78.7" text-anchor="end" font-size="12" fill="#8a8a90">20</text>
+<line x1="44" x2="530" y1="14.0" y2="14.0" stroke="rgba(0,0,0,.08)"/><text x="36" y="18.0" text-anchor="end" font-size="12" fill="#8a8a90">30</text>
+<text x="44.0" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">1</text>
+<text x="113.4" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">2</text>
+<text x="182.9" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">3</text>
+<text x="252.3" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">4</text>
+<text x="321.7" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">5</text>
+<text x="391.1" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">6</text>
+<text x="460.6" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">7</text>
+<text x="530.0" y="216" text-anchor="middle" font-size="12" fill="#8a8a90">8</text>
+<text x="287" y="229" text-anchor="middle" font-size="12" fill="#8a8a90">views given</text><text x="8" y="16" font-size="12" fill="#8a8a90">ΔE</text>
+<polygon points="44.0,196.0 44.0,109.2 113.4,134.1 182.9,163.8 252.3,175.4 321.7,187.5 391.1,192.4 460.6,194.2 530.0,195.4 530.0,196.0" fill="#7a5a12" opacity=".07"/>
+<polyline points="44.0,109.2 113.4,134.1 182.9,163.8 252.3,175.4 321.7,187.5 391.1,192.4 460.6,194.2 530.0,195.4" fill="none" stroke="#7a5a12" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.0" cy="109.2" r="2.4" fill="#7a5a12"/>
+<circle cx="113.4" cy="134.1" r="2.4" fill="#7a5a12"/>
+<circle cx="182.9" cy="163.8" r="2.4" fill="#7a5a12"/>
+<circle cx="252.3" cy="175.4" r="2.4" fill="#7a5a12"/>
+<circle cx="321.7" cy="187.5" r="2.4" fill="#7a5a12"/>
+<circle cx="391.1" cy="192.4" r="2.4" fill="#7a5a12"/>
+<circle cx="460.6" cy="194.2" r="2.4" fill="#7a5a12"/>
+<circle cx="530.0" cy="195.4" r="2.4" fill="#7a5a12"/>
+<polyline points="44.0,21.9 113.4,23.1 182.9,88.0 252.3,94.7 321.7,128.1 391.1,162.0 460.6,166.9 530.0,193.0" fill="none" stroke="#c0502a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="44.0" cy="21.9" r="2.4" fill="#c0502a"/>
+<circle cx="113.4" cy="23.1" r="2.4" fill="#c0502a"/>
+<circle cx="182.9" cy="88.0" r="2.4" fill="#c0502a"/>
+<circle cx="252.3" cy="94.7" r="2.4" fill="#c0502a"/>
+<circle cx="321.7" cy="128.1" r="2.4" fill="#c0502a"/>
+<circle cx="391.1" cy="162.0" r="2.4" fill="#c0502a"/>
+<circle cx="460.6" cy="166.9" r="2.4" fill="#c0502a"/>
+<circle cx="530.0" cy="193.0" r="2.4" fill="#c0502a"/>
+<polygon points="44.0,196.0 44.0,109.2 113.4,112.3 182.9,114.7 252.3,118.3 321.7,120.2 391.1,122.0 460.6,121.4 530.0,121.4 530.0,196.0" fill="#8a8a90" opacity=".07"/>
+<polyline points="44.0,109.2 113.4,112.3 182.9,114.7 252.3,118.3 321.7,120.2 391.1,122.0 460.6,121.4 530.0,121.4" fill="none" stroke="#8a8a90" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="44.0" cy="109.2" r="2.4" fill="#8a8a90"/>
+<circle cx="113.4" cy="112.3" r="2.4" fill="#8a8a90"/>
+<circle cx="182.9" cy="114.7" r="2.4" fill="#8a8a90"/>
+<circle cx="252.3" cy="118.3" r="2.4" fill="#8a8a90"/>
+<circle cx="321.7" cy="120.2" r="2.4" fill="#8a8a90"/>
+<circle cx="391.1" cy="122.0" r="2.4" fill="#8a8a90"/>
+<circle cx="460.6" cy="121.4" r="2.4" fill="#8a8a90"/>
+<circle cx="530.0" cy="121.4" r="2.4" fill="#8a8a90"/>
+<text x="538.0" y="125.4" font-size="12" fill="#6b6b70">one colour</text>
+<text x="54.0" y="17.9" font-size="12" fill="#c0502a">worst angle</text>
+<text x="190.9" y="157.8" font-size="12" fill="#7a5a12">degree 3 model</text>
+</svg>
+    <h3>What the caption measures</h3>
+    <p>The caption gives two means of the colour difference ΔE (CIE76) between the feather and the model. The first is at your angle, which may be a view the model was given. The second is at the views it has never seen, so it is the honest test. Once all eight are given, the second is taken halfway between neighbouring cameras.</p>
     <p>So the honest result is twofold. A model with one colour per point, like a plain texture, never learns this feather (error near 12 however many views). A degree 3 model does learn it, but only with enough views. With one view it is no better than one colour, with four its worst angle is still clearly wrong (16.7), and only from six or seven views does the worst angle come close (5.6, then 4.8). All eight bring it within 0.1 on average.</p>
   </section>
 
@@ -239,15 +270,25 @@ fitted per point to the views seen so far</p>
     </table></div>
     <h3>Photograph against render</h3>
     <p class="muted small">Lightness, chroma and hue (CIELAB), each the mean along rays through that part, over the tip, the sides and the base. Photographs: the median of 21 eyes in 15 freely licensed photographs (Wikimedia Commons, kept private). Render: this feather drawn by the same physics in Python and measured by the same program (measure_radial_colour.py). ΔE is the mean difference position by position.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Part</th><th>Photographs</th><th>Render</th><th>ΔE now</th><th>ΔE with flat rings</th></tr></thead>
-      <tbody>
-        <tr><td>dark blue core</td><td>24 · 31 · 289°</td><td>21 · 32 · 293°</td><td>10.8</td><td>17.4</td></tr>
-        <tr><td>turquoise ring</td><td>54 · 23 · 202°</td><td>51 · 25 · 197°</td><td>15.1</td><td>29.5</td></tr>
-        <tr><td>bronze</td><td>46 · 21 · 90°</td><td>44 · 22 · 86°</td><td>5.9</td><td>22.9</td></tr>
-        <tr><td>green past the bronze</td><td>48 · 21 · 121°</td><td>45 · 22 · 121°</td><td>9.1</td><td>23.5</td></tr>
-      </tbody>
-    </table></div>
+    <svg class="pchart" viewBox="0 0 600 182" role="img" aria-label="Colour error between photographs and the render for each part, now and with flat rings" style="font-family:'EB Garamond',Georgia,serif">
+<line x1="150.0" x2="150.0" y1="16" y2="160" stroke="rgba(0,0,0,.08)"/><text x="150.0" y="176" text-anchor="middle" font-size="12" fill="#8a8a90">0</text>
+<line x1="286.7" x2="286.7" y1="16" y2="160" stroke="rgba(0,0,0,.08)"/><text x="286.7" y="176" text-anchor="middle" font-size="12" fill="#8a8a90">10</text>
+<line x1="423.3" x2="423.3" y1="16" y2="160" stroke="rgba(0,0,0,.08)"/><text x="423.3" y="176" text-anchor="middle" font-size="12" fill="#8a8a90">20</text>
+<line x1="560.0" x2="560.0" y1="16" y2="160" stroke="rgba(0,0,0,.08)"/><text x="560.0" y="176" text-anchor="middle" font-size="12" fill="#8a8a90">30</text>
+<rect x="150" y="2" width="10" height="7" rx="2" fill="#7a5a12"/><text x="165" y="10" font-size="12" fill="#8a8a90">ΔE now</text><rect x="230" y="2" width="10" height="7" rx="2" fill="#c9c4b8"/><text x="245" y="10" font-size="12" fill="#8a8a90">ΔE with flat rings</text>
+<text x="140" y="38" text-anchor="end" font-size="13" fill="#3a2c0a">dark blue core</text>
+<rect x="150" y="24" width="237.8" height="9" rx="3" fill="#c9c4b8"/><text x="392.8" y="32" font-size="11" fill="#8a8a90">17.4</text>
+<rect x="150" y="36" width="147.6" height="9" rx="3" fill="#7a5a12"/><text x="302.6" y="44" font-size="11" fill="#7a5a12">10.8</text>
+<text x="140" y="72" text-anchor="end" font-size="13" fill="#3a2c0a">turquoise ring</text>
+<rect x="150" y="58" width="403.2" height="9" rx="3" fill="#c9c4b8"/><text x="558.2" y="66" font-size="11" fill="#8a8a90">29.5</text>
+<rect x="150" y="70" width="206.4" height="9" rx="3" fill="#7a5a12"/><text x="361.4" y="78" font-size="11" fill="#7a5a12">15.1</text>
+<text x="140" y="106" text-anchor="end" font-size="13" fill="#3a2c0a">bronze</text>
+<rect x="150" y="92" width="313.0" height="9" rx="3" fill="#c9c4b8"/><text x="468.0" y="100" font-size="11" fill="#8a8a90">22.9</text>
+<rect x="150" y="104" width="80.6" height="9" rx="3" fill="#7a5a12"/><text x="235.6" y="112" font-size="11" fill="#7a5a12">5.9</text>
+<text x="140" y="140" text-anchor="end" font-size="13" fill="#3a2c0a">green past the bronze</text>
+<rect x="150" y="126" width="321.2" height="9" rx="3" fill="#c9c4b8"/><text x="476.2" y="134" font-size="11" fill="#8a8a90">23.5</text>
+<rect x="150" y="138" width="124.4" height="9" rx="3" fill="#7a5a12"/><text x="279.4" y="146" font-size="11" fill="#7a5a12">9.1</text>
+</svg>
     <h3>Why no two barbs are the same</h3>
     <p>Along a ray from the middle, the photographs show the core bright in its centre and nearly black at its edge, the ring turning from blue to green, the bronze darker towards the base, then a thin bright green band, after which the barbs come apart into loose dark olive strands. The feather here follows those measurements.</p>
     <p>Each barb also starts its next colour a little earlier or later than its neighbours, so the edges between colours are ragged, never drawn lines, and each barb has its own small tilt.</p>
@@ -560,27 +601,26 @@ function layout() {
   DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   const a = UPRIGHT.aspect, E = 0.72;                  // the error map is drawn smaller than the two it compares
-  const capH = W < H ? 0.23 * H : 100, stripH = (W < H ? 0.11 : 0.17) * H;   // 16 Dec: 74 -> 100, room for the seen / held out labels
+  const capH = W < H ? 0.23 * H : 100, stripH = (W < H ? 0.2 : 0.3) * H;   // two rows of four camera views, with their labels
   const wide = W >= 1280 && H > 700;                    // same test as the CSS that shows the full text column
   const left = wide ? Math.min(430, 0.34 * W) : 0.03 * W;
-  const aboutB = wide ? 0 : document.getElementById("about").getBoundingClientRect().bottom + 10;   // 16 Dec: small screens, start below the short text
+  const aboutB = wide ? 0 : document.getElementById("about").getBoundingClientRect().bottom + 10;
   const top = wide ? 0.04 * H : Math.max((W < H ? 0.15 : 0.2) * H, aboutB);
   const right = W - 0.03 * W, bottom = H - capH - stripH - 0.03 * H, rw = right - left, rh = bottom - top;
-  if (W >= H) {                                         // one row: feather, error map, model
-    const g = 0.03 * W, h = Math.min(rh, (rw - 2 * g) / (a * (2 + E)));
-    const used = a * h * (2 + E) + 2 * g, x = left + (rw - used) / 2;
-    BOX.feather = box(x + a * h / 2, bottom, h);
-    BOX.error = box(x + a * h + g + a * E * h / 2, bottom - (1 - E) * h * 0.5, E * h);
-    BOX.model = box(x + a * h * (1 + E) + 2 * g + a * h / 2, bottom, h);
-  } else {                                              // phone: the two side by side, the error map small between them, on top
-    const h = Math.min(rh * 0.62, (1.04 * W) / (2 * a));
+  if (W >= H) {                                         // one row: the feather and the model
+    const g = 0.06 * W, h = Math.min(rh, (rw - g) / (2 * a)), used = 2 * a * h + g, x = left + (rw - used) / 2;
+    BOX.feather = box(x + a * h / 2, bottom, h); BOX.model = box(x + a * h + g + a * h / 2, bottom, h);
+  } else {
+    const h = Math.min(rh * 0.9, (1.04 * W) / (2 * a));
     BOX.feather = box(W / 2 - 0.49 * a * h, bottom, h); BOX.model = box(W / 2 + 0.49 * a * h, bottom, h);
-    BOX.error = box(W / 2, bottom - 0.9 * h, Math.min(0.62 * h, rh - 0.9 * h));
   }
-  const sw = Math.min(W * 0.94, (W >= H ? rw : W) * 0.98), sh = stripH * 0.86, cw = sw / CAMS.length;
-  STRIP.x0 = (W >= H ? left + (rw - sw) / 2 : (W - sw) / 2); STRIP.x1 = STRIP.x0 + sw; STRIP.y = H - capH - 0.02 * H;
-  FAN.forEach((f, i) => { f.box = box(STRIP.x0 + cw * (i + 0.5), STRIP.y - 10, Math.min(sh, 0.92 * cw / a)); });
-  FAN.forEach(f => { if (f.lab) f.lab.style.transform = `translate(calc(${f.box.cx}px - 50%), ${STRIP.y + 14}px)`; });
+  BOX.error = BOX.model;
+  const COLS = 4, LAB = 26, rowH = stripH / 2, sw = Math.min(W * 0.94, (W >= H ? Math.min(rw, COLS * a * (rowH - LAB) / 0.75) : W) * 0.98);
+  const cw = sw / COLS, fh = Math.min(rowH - LAB - 4, 0.9 * cw / a);
+  STRIP.x0 = (W >= H ? left + (rw - sw) / 2 : (W - sw) / 2); STRIP.x1 = STRIP.x0 + sw; STRIP.y = H - capH - 0.02 * H; STRIP.cw = cw; STRIP.rowH = rowH;
+  FAN.forEach((f, i) => { const row = Math.floor(i / COLS), col = i % COLS, by = STRIP.y - (1 - row) * rowH - LAB;
+    f.box = box(STRIP.x0 + cw * (col + 0.5), by, fh); f.laby = by + 8; });
+  FAN.forEach(f => { if (f.lab) f.lab.style.transform = `translate(calc(${f.box.cx}px - 50%), ${f.laby}px)`; });
   const lg = document.getElementById("legend"), phone = W < H, lw = phone ? 132 : Math.max(150, Math.min(240, a * BOX.error.h * 0.9));
   lg.style.width = lw + "px";
   lg.style.transform = phone ? `translate(${Math.min(W - lw - 8, BOX.error.cx + a * BOX.error.h * 0.55)}px, ${BOX.error.by - BOX.error.h * 0.6}px)`   // phone: beside the error map
@@ -588,7 +628,8 @@ function layout() {
   lg.classList.toggle("phone", phone);
 }
 addEventListener("resize", layout); layout(); document.fonts.ready.then(layout);   // text height can change once fonts arrive
-const stripX = th => STRIP.x0 + (STRIP.x1 - STRIP.x0) * (th - CAMS[0] + 8) / (CAMS.at(-1) - CAMS[0] + 16);   // cameras sit 16 deg apart, centred in their cells
+const stripPos = th => { const fi = Math.max(-0.5, Math.min(CAMS.length - 0.5, (th - CAMS[0]) / 16)), row = fi < 3.5 ? 0 : 1, col = Math.max(-0.5, Math.min(3.5, fi - 4 * row));   // where you stand, under the camera row it falls in
+  return [STRIP.x0 + STRIP.cw * (col + 0.5), FAN[row * 4].laby + 16]; };
 
 const dlg = document.getElementById("how");
 let thTarget = 2, thLive = 2, lastInput = -1e9, prevTh = 2, speed = 0;
@@ -634,9 +675,8 @@ function frame(now) {
     drawOne(f.box, f.cam, 1 + 0.35 * f.flash, false, 0.22 + 0.78 * Math.max(f.seen, f.flash));   // a camera the model has not seen stays faint
   }
   drawOne(BOX.feather, thLive, 1.0, false, 1, thLive * 0.05);              // the feather, left
-  drawOne(BOX.error, thLive, 1.0, 2, 1, thLive * 0.05);                     // the error map, between: coloured where the model is wrong
   drawOne(BOX.model, thLive, 1.0, true, 1, thLive * 0.05);                  // what the 3D model has learned, right
-  you.style.transform = `translate(${stripX(thLive)}px, ${STRIP.y + 4}px)`;
+  { const [yx, yy] = stripPos(thLive); you.style.transform = `translate(${yx}px, ${yy}px)`; }
   if ((allSeenAt && now - allSeenAt > 40000) || (!frozen && now - lastInput > FORGET && SEEN.join() !== START.join())) {   // the model forgets, for the next visitor
     SEEN.length = 0; SEEN.push(...START); allSeenAt = 0; refit(); errDirty = true; }
   if (now - errAt > 350) { errAt = now; errNow = modelError(thLive); caption(); }
