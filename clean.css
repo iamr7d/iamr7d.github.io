@@ -1554,3 +1554,6 @@ a.tcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff3d00}
 .more-body[hidden]{display:none!important}
 @media (max-width:900px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.tcards{grid-template-columns:1fr}.tcard__img{height:150px}}
+
+/* show the whole news picture (channel logo was cropped) */
+.gtv .tv__screen video.tv__frame { object-fit: contain !important; }
