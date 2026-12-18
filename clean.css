@@ -1784,13 +1784,16 @@ x-c, x-w { display: inline-block; white-space: pre; }
 .edu-next .awards { margin: 0 0 0 auto !important; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-self: center; }
 @media (max-width: 760px) { .edu-next .cvl { grid-template-columns: 70px minmax(0,1fr) !important; } .edu-next .awards { margin-left: 0 !important; justify-content: flex-start; flex-basis: 100%; } }
 
-/* Season greeting, top centre: Happy Christmas 1-26 Dec, Happy New Year 27 Dec - 7 Jan, then gone */
-.top3--glass .xmas { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: flex-start; gap: 8px; pointer-events: none; transition: opacity .35s ease; }
-@media (max-width: 720px) { .top3--glass .mid:not(.mid--hide) ~ .xmas { opacity: 0; } }
-.xmas__b { width: 24px; height: 42px; transform-origin: 12px 0; animation: xmasSwing 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
-.xmas__t { font: italic 500 17px/1 "Newsreader", Georgia, serif; color: #b02a1f; letter-spacing: .01em; padding-top: 24px; }
-@keyframes xmasSwing { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
-@media (prefers-reduced-motion: reduce) { .xmas__b { animation: none; } }
-@media (max-width: 720px) { .top3--glass .xmas { left: 50%; top: 0; } .xmas__t { font-size: 15px; } }
+/* Season greeting, top-right corner: Happy Christmas 1-26 Dec, Happy New Year 27 Dec - 7 Jan, then gone */
+.top3--glass .xmas { position: absolute; top: 0; right: 30px; display: inline-flex; align-items: flex-start; gap: 2px; pointer-events: none; transition: opacity .35s ease; }
+.xmas__b { transform-origin: 12px 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.16)); animation: xmasSwing 3.4s ease-in-out infinite; }
+.xmas__b--1 { width: 22px; height: 48px; }
+.xmas__b--2 { width: 20px; height: 34px; animation-duration: 2.9s; animation-delay: -1.2s; }
+.xmas__t { order: -1; margin: 22px 10px 0 0; font: italic 500 18px/1 "Newsreader", Georgia, serif; color: #a8231a; letter-spacing: .01em; white-space: nowrap; }
+.xmas__t i { font-style: normal; font-size: 11px; color: #d4a017; margin-left: 5px; vertical-align: 6px; display: inline-block; animation: xmasTwinkle 2.4s ease-in-out infinite; }
+@keyframes xmasSwing { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(-6deg); } }
+@keyframes xmasTwinkle { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .xmas__b, .xmas__t i { animation: none; } }
+@media (max-width: 1000px) { .top3--glass .xmas { right: auto; left: 16px; } .xmas__t { order: 0; margin: 20px 0 0 8px; font-size: 16px; } .top3--glass .mid:not(.mid--hide) ~ .xmas { opacity: 0; } }
+.season-ny .xmas__b--1 circle:first-of-type { fill: #c9a94a; } .season-ny .xmas__t { color: #9a7b1c; }
 .js-intro .xmas { visibility: hidden; }
-.season-ny .xmas__b circle:first-of-type { fill: #c9a94a; } .season-ny .xmas__b path:nth-of-type(2) { stroke: #fff6d8; } .season-ny .xmas__t { color: #9a7b1c; }
