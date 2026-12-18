@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=240">
-<script>document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},7000);</script>
+<link rel="stylesheet" href="clean.css?v=244">
+<script>document.documentElement.classList.add("js-intro");setTimeout(function(){document.documentElement.classList.remove("js-intro")},9000);</script>
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tv.css?v=1">
@@ -792,6 +792,14 @@ B = rows of [1, cos θ, sin θ, cos 2θ, sin 2θ, cos 3θ, sin 3θ] at the camer
 <footer class="foot">&copy; Rahulraj P V &middot; <a href="mailto:rahulrajpv.ai@gmail.com">rahulrajpv.ai@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/rahulrajpvr7d/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://www.instagram.com/rahulrajpvr7d/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://github.com/iamr7d" target="_blank" rel="noopener">GitHub</a></footer>
 
 
+<script>
+// videos play only while on screen
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
+document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+// heavy videos further down load only when they come near
+const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target; near.unobserve(v); v.src = v.dataset.src; v.load(); v.play().catch(() => {}); }), { rootMargin: '900px 0px' });
+document.querySelectorAll('video[data-src]').forEach(v => near.observe(v));
+</script>
 <script src="kannadi-lab.js"></script>
 
 <script src="kannadi/live/joy_sound.js?v=3"></script>
@@ -844,7 +852,7 @@ B = rows of [1, cos θ, sin θ, cos 2θ, sin 2θ, cos 3θ, sin 3θ] at the camer
 (function(){var n=document.querySelector(".top3 .mid"),h=document.querySelector(".who__hi");if(!n||!h)return;
 n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.toggle("mid--hide",e[0].isIntersecting)}).observe(h);})();
 </script>
-<script src="who-intro.js?v=1"></script>
+<script src="who-intro.js?v=4"></script>
 <script src="who-fall.js?v=6"></script>
 <script src="who-matrix.js?v=3"></script>
 <script src="doodles.js?v=2"></script>
