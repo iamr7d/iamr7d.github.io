@@ -153,7 +153,7 @@
 
 /* ── animtrack: held-out comparison with Oxford (docs/RESULTS.md) ── */
 (() => {
-  const bars = document.getElementById("tkBars"), clips = document.getElementById("tkClips"); if (!bars) return;
+  const bars = document.getElementById("tkBars"), clips = document.getElementById("tkClips") || document.createElement("div"); if (!bars) return;
   const M = [["HOTA", .456, .395], ["IDF1", .528, .461], ["AssA", .514, .404], ["DetA", .406, .388]];
   const row = (k, o, x, mx, fmt, note) => `<div class="tk-row"><b>${k}${note ? `<small>${note}</small>` : ""}</b><div class="tk-pair"><span class="o" style="--v:${o / mx}"><em>${fmt(o)}</em></span><span class="x" style="--v:${x / mx}"><em>${fmt(x)}</em></span></div></div>`;
   bars.innerHTML = `<p class="tk-legend"><i class="o"></i>animtrack <i class="x"></i>Oxford (Gui et al. 2025)</p>` +
@@ -358,3 +358,48 @@
 
 /* group headings: the underline draws in */
 (() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); } }), { threshold: .6 }); document.querySelectorAll(".cp-sub").forEach(d => io.observe(d)); })();
+
+/* ── animtrack: illustrated scene, original characters, names kept across cuts ── */
+(() => {
+  const box = document.getElementById("tkScene"); if (!box) return;
+  const W = 320, H = 240, NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Illustration: three cartoon characters move and cross; each keeps its tracking box and name across shot cuts");
+  const C = [
+    { id: "Pip", col: "#ff3d00", draw: '<ellipse cx="0" cy="6" rx="22" ry="20" fill="#ffb27a"/><path d="M-16-8l-6-16 14 8zM16-8l6-16-14 8z" fill="#ff9a52"/><circle cx="-7" cy="2" r="3.2" fill="#222"/><circle cx="7" cy="2" r="3.2" fill="#222"/><path d="M-4 11q4 4 8 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { id: "Bo", col: "#1877F2", draw: '<rect x="-15" y="-26" width="30" height="54" rx="15" fill="#8fc1ff"/><circle cx="-6" cy="-10" r="3" fill="#222"/><circle cx="6" cy="-10" r="3" fill="#222"/><path d="M-3-2h6l-3 5z" fill="#ffb020"/><path d="M-15 6l-9 6M15 6l9 6" stroke="#5c9ee8" stroke-width="4" stroke-linecap="round"/>' },
+    { id: "Moss", col: "#12a150", draw: '<ellipse cx="0" cy="10" rx="20" ry="13" fill="#8ad99f"/><circle cx="-9" cy="-3" r="7" fill="#8ad99f"/><circle cx="9" cy="-3" r="7" fill="#8ad99f"/><circle cx="-9" cy="-3" r="3" fill="#222"/><circle cx="9" cy="-3" r="3" fill="#222"/><path d="M-6 13q6 4 12 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>' }
+  ];
+  const BG = [["#e9f3ff", "#cfe3f7"], ["#fff2e2", "#f6dcc0"], ["#eef8ea", "#d3ebc9"]];
+  const sky = document.createElementNS(NS, "rect"), ground = document.createElementNS(NS, "rect");
+  sky.setAttribute("width", W); sky.setAttribute("height", H); ground.setAttribute("y", 170); ground.setAttribute("width", W); ground.setAttribute("height", 70);
+  svg.append(sky, ground);
+  const G = C.map(c => { const g = document.createElementNS(NS, "g"), ch = document.createElementNS(NS, "g"), r = document.createElementNS(NS, "rect"), t = document.createElementNS(NS, "g");
+    ch.innerHTML = c.draw; r.setAttribute("fill", "none"); r.setAttribute("stroke", c.col); r.setAttribute("stroke-width", "2"); r.setAttribute("rx", "4");
+    t.innerHTML = `<rect height="15" rx="3" fill="${c.col}"/><text x="5" y="11" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="#fff">${c.id}</text>`;
+    t.firstChild.setAttribute("width", c.id.length * 6.6 + 10); g.append(ch, r, t); svg.append(g); return { g, ch, r, t }; });
+  box.prepend(svg);
+  const lab = box.querySelector(".tkscene__cut");
+  // each shot: start/end x and y and scale per character (shots reframe the scene)
+  const SH = [
+    [[40, 300, 150, 1], [280, 30, 140, 1], [160, 160, 175, .9]],
+    [[60, 250, 120, 1.4], [250, 70, 135, 1.3], [-40, -40, 180, 1]],
+    [[300, 120, 150, .8], [20, 200, 155, .8], [140, 40, 170, .8]]
+  ];
+  const DUR = 4200; let t0 = performance.now(), shot = -1, run = false, raf = 0;
+  const frame = now => {
+    const k = Math.floor((now - t0) / DUR) % SH.length, p = ((now - t0) % DUR) / DUR, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    if (k !== shot) { shot = k; sky.setAttribute("fill", BG[k][0]); ground.setAttribute("fill", BG[k][1]); lab.textContent = "Shot " + (k + 1); }
+    SH[k].forEach(([a, b, y, s], i) => { const o = G[i], x = a + (b - a) * e, bob = Math.sin(now / 160 + i * 2) * 3;
+      const vis = x > -30 && x < W + 30; o.g.style.display = vis ? "" : "none";
+      o.ch.setAttribute("transform", `translate(${x} ${y + bob}) scale(${s})`);
+      const hw = 26 * s, hh = 32 * s; o.r.setAttribute("x", x - hw); o.r.setAttribute("y", y + bob - hh); o.r.setAttribute("width", hw * 2); o.r.setAttribute("height", hh * 2);
+      o.t.setAttribute("transform", `translate(${x - hw} ${y + bob - hh - 17})`); });
+    // whoever is lower on screen is drawn in front
+    G.map((o, i) => [o, SH[k][i][2]]).sort((a, b) => a[1] - b[1]).forEach(([o]) => svg.append(o.g));
+    if (run) raf = requestAnimationFrame(frame);
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new IntersectionObserver(es => { const on = es[0].isIntersecting && !reduce; if (on && !run) { run = true; raf = requestAnimationFrame(frame); } else if (!on) { run = false; cancelAnimationFrame(raf); } }).observe(box);
+  frame(performance.now() + DUR * .1);
+})();

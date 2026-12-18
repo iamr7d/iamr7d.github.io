@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=231">
+<link rel="stylesheet" href="clean.css?v=238">
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tv.css?v=1">
@@ -137,8 +137,8 @@
       <p class="kinfo__text">On the held-out test, ten clips from two films never used during development and run once, it scored higher than Oxford on HOTA and IDF1, with fewer identity switches.</p>
       <dl class="kinfo__facts"><dt>Benchmark</dt><dd>CMD-AM, answer frames, box IoU &ge; 0.5</dd><dt>Held out</dt><dd>10 clips: <i>Sing</i>, <i>The Secret Life of Pets</i></dd><dt>Scoring</dt><dd>Official TrackEval code, same code for both</dd></dl>
     </div>
-    <div class="trio__mid trio__mid--live tkmid"><h3 class="tkmid__h">animtrack vs Oxford</h3><div class="tk-bars" id="tkBars"></div></div>
-    <div class="rcol"><p class="cp-rhead">IDF1 on each held-out clip</p><div class="tk-clips" id="tkClips"></div><p class="cp-note">animtrack is higher on 7 of 10 clips. Sing: clips 1&ndash;5; Pets: <i>The Secret Life of Pets</i>, clips 1&ndash;5.</p></div>
+    <div class="trio__mid trio__mid--live tkmid"><h3 class="tkmid__h">animtrack vs Oxford</h3><div class="tk-bars" id="tkBars"></div></div><div class="rcol"><p class="cp-rhead">Who is who, across cuts</p><div class="tkscene" id="tkScene"><span class="tkscene__cut">Shot 1</span></div><p class="cp-note">Illustration with made-up characters, not real output. animtrack keeps each name on the same character when they cross and when the shot cuts.</p></div>
+    
   </div>
 </section>
 <section class="stage stage--cp" id="p-engage" data-w="engage" aria-label="Multimodal viewer engagement analysis">
@@ -790,25 +790,7 @@ B = rows of [1, cos θ, sin θ, cos 2θ, sin 2θ, cos 3θ, sin 3θ] at the camer
 
 <footer class="foot">&copy; Rahulraj P V &middot; <a href="mailto:rahulrajpv.ai@gmail.com">rahulrajpv.ai@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/rahulrajpvr7d/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://www.instagram.com/rahulrajpvr7d/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://github.com/iamr7d" target="_blank" rel="noopener">GitHub</a></footer>
 
-<script>
-// videos play only while on screen
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
-document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
-// heavy videos further down load only when they come near
-const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target; near.unobserve(v); v.src = v.dataset.src; v.load(); v.play().catch(() => {}); }), { rootMargin: '900px 0px' });
-document.querySelectorAll('video[data-src]').forEach(v => near.observe(v));
-// one glass lens slides to the menu item under the pointer; the others stay dim
-(() => {
-  const nav = document.querySelector('.menu'), lens = nav.querySelector('.lens'), items = [...nav.querySelectorAll('a')];
-  function moveTo(a) {
-    items.forEach(i => i.classList.toggle('on', i === a));
-    if (!a) { lens.style.opacity = 0; return; }
-    lens.style.opacity = 1; lens.style.width = a.offsetWidth + 'px'; lens.style.transform = `translateX(${a.offsetLeft}px)`;
-  }
-  items.forEach(a => { a.addEventListener('pointerenter', () => moveTo(a)); a.addEventListener('focus', () => moveTo(a)); });
-  nav.addEventListener('pointerleave', () => moveTo(null));
-})();
-</script>
+
 <script src="kannadi-lab.js"></script>
 
 <script src="kannadi/live/joy_sound.js?v=3"></script>
@@ -868,8 +850,8 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="js/tv.js?v=2"></script>
 <script src="js/radio.js?v=3"></script>
 <script src="js/agents.js?v=1"></script>
-<script src="js/header.js?v=11" defer></script>
-<script src="projects.js?v=28"></script>
+<script src="js/header.js?v=12" defer></script>
+<script src="projects.js?v=31"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=3").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 <script src="thread.js?v=8"></script>
 <script src="rating-graph.js?v=5"></script>

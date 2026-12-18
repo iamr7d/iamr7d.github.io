@@ -119,3 +119,12 @@
   addEventListener("load", () => setTimeout(fix, 50)); addEventListener("resize", () => setTimeout(fix, 50)); setTimeout(fix, 300); n.addEventListener("mouseleave", () => setTimeout(fix, 600));
   if (document.fonts) document.fonts.ready.then(() => setTimeout(fix, 50));
 })();
+
+/* active section caption under its icon (does not change the bar width) */
+(() => {
+  const n = document.getElementById("hdrNav"); if (!n) return;
+  [...n.querySelectorAll(":scope > a"), n.querySelector(".hdr__ddbtn")].forEach(el => {
+    const t = el && el.querySelector(".ntx"); if (!t || el.querySelector(".ncap")) return;
+    const c = document.createElement("span"); c.className = "ncap"; c.setAttribute("aria-hidden", "true"); c.textContent = t.textContent; el.append(c);
+  });
+})();

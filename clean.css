@@ -1711,3 +1711,20 @@ header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: n
 .tkmid .tk-pair span { height: 20px !important; }
 .tkmid .tk-pair em { font-size: 14.5px !important; }
 .tkmid .tk-legend { font-size: 14px !important; margin-bottom: 10px !important; }
+
+/* no width change while scrolling: active label becomes a caption under the icon */
+@media (min-width: 901px) {
+  .hdr .hdr__nav > a.on:not(:hover) .ntx, .hdr .hdr__nav .hdr__ddbtn.on:not(:hover):not([aria-expanded="true"]) .ntx { max-width: 0 !important; opacity: 0 !important; margin-left: 0 !important; }
+  .hdr .hdr__nav > a, .hdr .hdr__ddbtn { position: relative; }
+  .hdr .ncap { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); font: 600 10.5px Inter, sans-serif; letter-spacing: .02em; color: #ff3d00; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+  .hdr .hdr__nav > a.on:not(:hover) .ncap, .hdr .hdr__ddbtn.on:not(:hover):not([aria-expanded="true"]) .ncap { opacity: 1; }
+}
+.hdr .ncap { display: none; } @media (min-width: 901px) { .hdr .ncap { display: block; } }
+@media (min-width: 901px) { .hdr .ncap { padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); } }
+
+/* animtrack: right chart removed, comparison card takes the space */
+
+/* animtrack: illustrated tracking scene */
+.tkscene { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.tkscene svg { display: block; width: 100%; height: auto; }
+.tkscene__cut { position: absolute; left: 10px; top: 8px; font: 600 10.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(17,17,17,.7); padding: 3px 7px; border-radius: 5px; }
