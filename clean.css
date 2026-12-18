@@ -1533,3 +1533,24 @@ header.top3.hdr.is-away { transform: translateY(-130%) !important; opacity: 0 !i
 @media (min-width: 1800px) { .yarn { zoom: 1.08696; } }
 .cp-head--journey { text-align: center !important; display: flex; justify-content: center; }
 .cp-head--journey h2 { margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+
+/* compact Built tools cards + fold-outs */
+.tcards{max-width:1180px;margin:10px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;background:#fff;border:1.5px solid #1a1a1a;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:4px 4px 0 #1a1a1a;transition:transform .2s,box-shadow .2s}
+a.tcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff3d00}
+.tcard__img{display:block;height:170px;background:#f3efe6;border-bottom:1.5px solid #1a1a1a;overflow:hidden}
+.tcard__img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tcard__img--word{display:flex;align-items:center;justify-content:center;padding:0 22px}
+.tcard__img--word img{height:auto;object-fit:contain}
+.tcard__b{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;font-size:14px;line-height:1.45}
+.tcard__b b{font-size:20px;font-family:Newsreader,Georgia,serif}
+.tcard__b small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ff3d00;font-weight:700}
+.more-wrap{text-align:center;margin:26px auto 10px}
+.more-btn{font:600 15px/1 inherit;font-family:inherit;padding:12px 22px;border-radius:999px;border:1.5px solid #1a1a1a;background:#fff;cursor:pointer;box-shadow:3px 3px 0 #1a1a1a}
+.more-btn:hover{background:#ff3d00;color:#fff}
+.more-years{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 18px;font-size:14px;color:#555}
+.more-years span{border:1px solid #bbb;border-radius:999px;padding:4px 10px;background:#fff}
+.more-years i{font-style:normal;color:#ff3d00}
+.more-body[hidden]{display:none!important}
+@media (max-width:900px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tcards{grid-template-columns:1fr}.tcard__img{height:150px}}
