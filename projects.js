@@ -160,14 +160,14 @@
     M.map(([k, o, x]) => row(k, o, x, 1, v => v.toFixed(3), "higher is better")).join("") +
     row("ID switches", 107, 152, 200, v => v, "lower is better");
   const C = [["Sing", 1, .401, .452], ["Sing", 2, .509, .485], ["Sing", 3, .797, .589], ["Sing", 4, .419, .546], ["Sing", 5, .534, .421], ["Pets", 1, .667, .497], ["Pets", 2, .478, .359], ["Pets", 3, .906, .661], ["Pets", 4, .523, .306], ["Pets", 5, .283, .309]];
-  const W = 296, rh = 19, top = 4, H = top + C.length * rh + 26, x0 = 58, sx = v => x0 + v * (W - x0 - 10);
+  const W = 296, rh = 25, top = 4, H = top + C.length * rh + 30, x0 = 62, sx = v => x0 + v * (W - x0 - 10);
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="IDF1 per held-out clip, animtrack against Oxford">`;
-  [0, .25, .5, .75, 1].forEach(t => g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${H - 24}" stroke="rgba(0,0,0,${t % .5 ? .05 : .12})"/><text x="${sx(t)}" y="${H - 12}" font-size="9.5" text-anchor="middle" fill="#777">${t}</text>`);
-  g += `<text x="${sx(.5)}" y="${H - 1}" font-size="9.5" text-anchor="middle" fill="#777">IDF1 (higher is better)</text>`;
+  [0, .25, .5, .75, 1].forEach(t => g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${H - 30}" stroke="rgba(0,0,0,${t % .5 ? .05 : .12})"/><text x="${sx(t)}" y="${H - 16}" font-size="11" text-anchor="middle" fill="#777">${t}</text>`);
+  g += `<text x="${sx(.5)}" y="${H - 1}" font-size="11" text-anchor="middle" fill="#777">IDF1 (higher is better)</text>`;
   C.forEach(([f, n, o, x], i) => { const y = top + i * rh + rh / 2, win = o > x;
     if (i === 5) g += `<line x1="0" x2="${W}" y1="${y - rh / 2}" y2="${y - rh / 2}" stroke="rgba(0,0,0,.12)" stroke-dasharray="3 3"/>`;
-    g += `<text x="0" y="${y + 3.5}" font-size="10.5" fill="#444">${f} ${n}</text><line x1="${sx(Math.min(o, x))}" x2="${sx(Math.max(o, x))}" y1="${y}" y2="${y}" stroke="${win ? "#ff3d00" : "#1877F2"}" stroke-opacity=".45" stroke-width="3"/><circle cx="${sx(x)}" cy="${y}" r="4.5" fill="#1877F2"/><circle cx="${sx(o)}" cy="${y}" r="4.5" fill="#ff3d00"/>`; });
-  clips.innerHTML = g + "</svg>";
+    g += `<text x="0" y="${y + 3.5}" font-size="12.5" fill="#333">${f} ${n}</text><line x1="${sx(Math.min(o, x))}" x2="${sx(Math.max(o, x))}" y1="${y}" y2="${y}" stroke="${win ? "#ff3d00" : "#1877F2"}" stroke-opacity=".45" stroke-width="3"/><circle cx="${sx(x)}" cy="${y}" r="5.5" fill="#1877F2"/><circle cx="${sx(o)}" cy="${y}" r="5.5" fill="#ff3d00"/>`; });
+  clips.innerHTML = `<p class="tk-legend tk-legend--sm"><i class="o"></i>animtrack <i class="x"></i>Oxford</p>` + g + "</svg>";
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { bars.parentElement.classList.add("tk-on"); io.disconnect(); } }, { threshold: .3 }).observe(bars);
 })();
 

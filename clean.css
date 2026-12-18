@@ -1559,3 +1559,8 @@ a.tcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #ff3d00}
 .gtv .tv__screen video.tv__frame { object-fit: contain !important; }
 
 .khow__film { display:block; width:100%; margin-top:16px; border-radius:12px; background:#000; aspect-ratio:16/9; }
+
+/* animtrack: centred bars, readable per-clip chart */
+.tkmid { display: flex !important; flex-direction: column; justify-content: center; }
+.tk-legend--sm { font-size: 12px; margin: 0 0 6px; }
+.rcol .tk-clips svg { width: 100%; height: auto; }
