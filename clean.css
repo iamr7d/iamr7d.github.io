@@ -1531,3 +1531,5 @@ header.top3.hdr.is-away { transform: translateY(-130%) !important; opacity: 0 !i
 /* the yarn is drawn in screen pixels, so undo the page zoom for it */
 @media (min-width: 1280px) { .yarn { zoom: 1.16279; } }
 @media (min-width: 1800px) { .yarn { zoom: 1.08696; } }
+.cp-head--journey { text-align: center !important; display: flex; justify-content: center; }
+.cp-head--journey h2 { margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
