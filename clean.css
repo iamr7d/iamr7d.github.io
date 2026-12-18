@@ -1728,3 +1728,27 @@ header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: n
 .tkscene { position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 .tkscene svg { display: block; width: 100%; height: auto; }
 .tkscene__cut { position: absolute; left: 10px; top: 8px; font: 600 10.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(17,17,17,.7); padding: 3px 7px; border-radius: 5px; }
+
+/* ---- first-load intro: glitch fill on the portrait, loading %, then the text comes in ---- */
+.js-intro .who__photo--cut img { opacity: 0; }
+.js-intro .who__text > * { opacity: 0; }
+.who__intro { position: absolute; z-index: 2; pointer-events: none; }
+.who__load { position: absolute; z-index: 4; left: 50%; top: auto; bottom: calc(100% + 14px); transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; pointer-events: none; transition: opacity .6s ease, transform .6s ease; }
+.who__load b { font: 600 64px/1 "Fraunces", Georgia, serif; color: #111; font-variant-numeric: tabular-nums; letter-spacing: -.02em; min-width: 3.2ch; text-align: center; }
+.who__load span { font: 600 11px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: #ff3d00; }
+.who__load i { display: block; width: 160px; height: 3px; background: rgba(17,17,17,.12); border-radius: 3px; overflow: hidden; }
+.who__load s { display: block; height: 100%; width: 0; background: #ff3d00; text-decoration: none; }
+.who__load.is-done { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+@media (max-width: 900px) { .who__load b { font-size: 46px; } }
+
+x-c, x-w { display: inline-block; white-space: pre; }
+.intro-play .who__hi x-c { animation: wiChar .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 32ms); }
+.intro-play .who__lead x-w { animation: wiWord .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.55s + var(--i) * 45ms); }
+.intro-play .who__facts li { animation: wiLeft .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(1.35s + var(--i) * 110ms); }
+.intro-play .who__facts .who__rule { animation: wiFade .6s ease both; animation-delay: 1.3s; }
+.intro-play .who__links a { animation: wiPop .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay: calc(1.85s + var(--i) * 70ms); }
+@keyframes wiChar { from { opacity: 0; transform: translateY(.45em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes wiWord { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes wiLeft { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes wiFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wiPop { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: none; } }
