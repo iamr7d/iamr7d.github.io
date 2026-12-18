@@ -5,105 +5,177 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Tracker</title>
+<title>Tracker · Rahulraj P V</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
-:root{--bg:#f6f4ef;--ink:#1d1b18;--mute:#6f6a61;--line:#e2ddd2;--card:#fff;--star:#b3261e;--ok:#2f6b3a;--warn:#a15c00;--bad:#8a8579;--blue:#2b4c8c}
+:root{--ink:#111;--text:#2a2a2e;--dim:#8a8a90;--line:#e4e2dc;--glass:rgba(255,255,255,.62);--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Newsreader",Georgia,serif;
+  --red:#e2412b;--violet:#6a2bff;--green:#1f8a4c;--amber:#b86e00;--blue:#2b55c8}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
-h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;margin:0}
-h1{font-size:30px}h2{font-size:22px;margin-bottom:12px}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;background-color:#f4f3ef;
+  background-image:linear-gradient(to right,rgba(0,0,0,.085) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.085) 1px,transparent 1px),linear-gradient(to right,rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.04) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,30px 30px,30px 30px;background-position:-1px -1px;background-attachment:fixed}
+a{color:inherit}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(30,30,50,.06)}
+.name{font:800 21px/1 "Archivo",var(--sans);font-stretch:122%;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;background:linear-gradient(90deg,#ff3a1f 0%,#ff1fb4 28%,#6a2bff 58%,#18c9e6 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button,select,input{font:inherit;color:inherit}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:999px;padding:8px 15px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pill:hover{background:#fff}
+.pill.dark,.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select.pill{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+input.pill{cursor:text;min-width:0;flex:1 1 220px;max-width:340px}
+.pill:focus-visible,.tick:focus-visible,select.st:focus-visible{outline:2px solid rgba(106,43,255,.45);outline-offset:2px}
+
 #lock{min-height:100vh;display:grid;place-items:center;padding:20px}
-#lock form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;width:min(360px,100%);display:grid;gap:12px}
-input,select,button{font:inherit}
-input[type=password],input[type=search]{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;width:100%}
-button{border:0;border-radius:9px;padding:10px 14px;background:var(--ink);color:#fff;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.err{color:var(--star);font-size:13px;min-height:18px;margin:0}
-header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.sub{color:var(--mute);font-size:13px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:120px}
-.stat b{display:block;font-size:24px;font-weight:600}
-.stat span{color:var(--mute);font-size:12px}
-section{margin-bottom:34px}
-.dl{display:grid;gap:8px}
-.d{display:grid;grid-template-columns:84px 70px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.d.star{border-color:#e7b3ae;box-shadow:inset 3px 0 0 var(--star)}
-.d.past{opacity:.45}
-.d .when{font-weight:600}
-.d .left{font-size:12px;color:var(--mute)}
-.d .left.soon{color:var(--star);font-weight:600}
-.d .note{color:var(--mute);font-size:13px}
-.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#efebe2;color:var(--mute);white-space:nowrap}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.tools input{max-width:320px}
-.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:99px;font-size:13px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--mute);font-weight:500;background:#faf8f3;position:sticky;top:0}
-td.org{font-weight:600}td:first-child{white-space:nowrap}
-td .s{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;margin-bottom:3px;font-weight:600}
-.s.applied{background:#e3eefc;color:var(--blue)}.s.interview{background:#e5f3e7;color:var(--ok)}.s.offer{background:#d6f0db;color:var(--ok)}
-.s.closed{background:#f1eee7;color:var(--bad)}.s.rejected{background:#efede8;color:var(--bad)}.s.draft{background:#fdf0dc;color:var(--warn)}.s.other{background:#f1eee7;color:var(--mute)}
-td .raw{color:var(--mute);font-size:12.5px}
-.tw{overflow:auto;max-height:75vh;border-radius:12px}
-@media(max-width:700px){.d{grid-template-columns:70px 1fr}.d .tag,.d .left{grid-column:1}.hide-s{display:none}}
+#lock form{border-radius:22px;padding:30px;width:min(380px,100%);display:grid;gap:14px}
+#lock h1{font:400 40px/1.05 var(--serif);margin:6px 0 2px}
+#lock input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+#lock button{border:0;border-radius:12px;padding:12px;background:var(--ink);color:#fff;cursor:pointer}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:0}
+
+.bar{position:sticky;top:12px;z-index:20;max-width:1180px;margin:12px auto 0;padding:0 20px}
+.bar__in{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:999px;padding:9px 10px 9px 20px}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px}
+.nav a:hover{background:rgba(0,0,0,.05)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 20px 90px}
+.hero h1{font:400 clamp(42px,6vw,66px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+.hero h1 i{color:var(--dim)}
+.hero p{color:var(--dim);margin:12px 0 0;font-size:14px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:30px 0 50px}
+.stat{border-radius:18px;padding:14px 16px;cursor:pointer;text-align:left;transition:transform .15s}
+.stat b{display:block;font:600 30px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.stat span{color:var(--dim);font-size:12.5px}
+.stat i{display:block;height:3px;border-radius:3px;margin-top:10px;background:var(--c)}
+.stat:hover{transform:translateY(-2px)}
+
+section{scroll-margin-top:90px;margin-bottom:60px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font:400 36px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
+.sh small{color:var(--dim)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;border-radius:24px;padding:10px}
+.month{font:italic 400 20px/1 var(--serif);color:var(--dim);margin:26px 6px 10px}
+
+.it{border-radius:16px;margin-bottom:8px;overflow:hidden;transition:opacity .2s}
+.row{display:grid;grid-template-columns:24px 80px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer}
+.it.open .row{border-bottom:1px solid var(--line)}
+.it.star{box-shadow:inset 3px 0 0 var(--red),0 10px 30px rgba(30,30,50,.06)}
+.it.done{opacity:.55}.it.done .ttl b{text-decoration:line-through}
+.it.past{opacity:.45}
+.when b{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;color:var(--ink)}
+.when span{font-size:12px;color:var(--dim)}
+.when span.soon{color:var(--red);font-weight:600}
+.ttl b{font-weight:500;color:var(--ink)}
+.ttl small{display:block;color:var(--dim);font-size:13px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.05);color:#555;white-space:nowrap}
+.tag.sc{background:#e6ecfc;color:var(--blue)}
+.chev{width:9px;height:9px;border-right:1.5px solid #888;border-bottom:1.5px solid #888;transform:rotate(45deg);margin:0 4px 4px 8px;transition:transform .2s;flex:none}
+.it.open .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.body{padding:14px 18px 16px 70px;display:grid;gap:12px;font-size:14px}
+.kv{display:grid;grid-template-columns:100px 1fr;gap:6px 14px;margin:0}
+.kv dt{color:var(--dim);font-size:12.5px;padding-top:2px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.kv a{color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .pill{font-size:13px;padding:6px 12px}
+
+.tick{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #b9b6ae;background:#fff;cursor:pointer;display:grid;place-items:center;margin:0}
+.tick:hover{border-color:var(--green)}
+.tick:checked{background:var(--green);border-color:var(--green)}
+.tick:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+
+select.st{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:4px 24px 4px 11px;font-size:12px;font-weight:600;cursor:pointer;background-repeat:no-repeat;background-position:right 9px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23555' stroke-width='1.3'/%3E%3C/svg%3E")}
+.st.applied{background-color:#e4ebfd;color:var(--blue)}.st.interview{background-color:#e3f4e9;color:var(--green)}.st.offer{background-color:#cfeedb;color:#0f6a36}
+.st.rejected{background-color:#efede8;color:#888}.st.draft{background-color:#fdf0dc;color:var(--amber)}.st.closed{background-color:#efede8;color:#999}.st.other{background-color:#f1eee7;color:#777}
+.st.edited{box-shadow:0 0 0 1.5px currentColor}
+.empty{color:var(--dim);padding:20px 6px}
+.more{display:flex;justify-content:center;margin-top:14px}
+.note{font-size:12.5px;color:var(--dim);margin:10px 6px 0}
+@media(max-width:760px){
+  .bar__in{border-radius:22px;flex-wrap:wrap}.nav{order:3;width:100%;justify-content:center}
+  .row{grid-template-columns:24px minmax(0,1fr) auto;gap:6px 12px}
+  .row .ttl{grid-column:2/4;grid-row:2}
+  .body{padding:12px 16px}.kv{grid-template-columns:1fr}.kv dt{padding-top:6px}
+  .ttl small{white-space:normal}
+}
 </style>
 </head>
 <body>
 <div id="lock">
-  <form id="f" autocomplete="off">
+  <form id="f" class="glass" autocomplete="off">
+    <a class="name" href="/">Rahulraj P V</a>
     <h1>Tracker</h1>
     <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
     <button>Open</button>
     <p class="err" id="err"></p>
   </form>
 </div>
-<div class="wrap" id="app" hidden>
-  <header>
-    <div><h1>Applications</h1><div class="sub" id="built"></div></div>
-    <button class="ghost" id="out">Lock</button>
-  </header>
-  <div class="stats" id="stats"></div>
-  <section>
-    <h2>Upcoming deadlines</h2>
-    <div class="tools"><button class="chip" id="showPast">Show past</button></div>
-    <div class="dl" id="dl"></div>
-  </section>
-  <section>
-    <h2>Applied tracker</h2>
-    <div class="tools">
-      <input type="search" id="q" placeholder="Search organisation, role, status…">
-      <span id="chips"></span>
-    </div>
-    <div class="tw"><table>
-      <thead><tr><th>Date</th><th>Organisation</th><th>Role / contact</th><th>Status</th><th class="hide-s">Route</th><th class="hide-s">Next step</th></tr></thead>
-      <tbody id="tb"></tbody>
-    </table></div>
-  </section>
+
+<div id="app" hidden>
+  <div class="bar"><div class="bar__in glass">
+    <a class="name" href="/">Rahulraj P V</a>
+    <nav class="nav"><a href="#deadlines">Deadlines</a><a href="#apps">Applications</a></nav>
+    <button class="pill dark" id="out">Lock</button>
+  </div></div>
+
+  <div class="wrap">
+    <div class="hero"><h1>Tracker <i>&amp; deadlines</i></h1><p id="built"></p></div>
+    <div class="stats" id="stats"></div>
+
+    <section id="deadlines">
+      <div class="sh"><h2>Deadlines</h2><small id="dcount"></small></div>
+      <div class="tools glass">
+        <input class="pill" type="search" id="dq" placeholder="Search deadlines…">
+        <select class="pill" id="dtype" aria-label="Type"></select>
+        <select class="pill" id="dregion" aria-label="Where"><option value="">Anywhere</option><option value="Scotland">Scotland only</option></select>
+        <select class="pill" id="dshow" aria-label="Show"><option value="open">Not done yet</option><option value="all">Everything</option><option value="done">Ticked off</option><option value="past">Passed</option></select>
+        <button class="pill" id="dstar">★ Top picks</button>
+      </div>
+      <div id="dl"></div>
+      <p class="note">Tick a deadline when it's done. Ticks and status changes are saved in this browser only.</p>
+    </section>
+
+    <section id="apps">
+      <div class="sh"><h2>Applications</h2><small id="acount"></small></div>
+      <div class="tools glass">
+        <input class="pill" type="search" id="q" placeholder="Search organisation, role, status…">
+        <select class="pill" id="acat" aria-label="Status"></select>
+        <select class="pill" id="amonth" aria-label="Month"></select>
+        <select class="pill" id="asort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="org">A–Z</option></select>
+        <select class="pill" id="afollow" aria-label="Ticked"><option value="">All rows</option><option value="todo">Not ticked</option><option value="done">Ticked</option></select>
+      </div>
+      <div id="al"></div>
+      <div class="more"><button class="pill" id="moreBtn" hidden>Show more</button></div>
+    </section>
+  </div>
 </div>
+
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let DATA = null, filter = "All", showPast = false;
+const LS = { get: k => { try { return JSON.parse(localStorage.getItem("trk:" + k)) } catch { return null } }, set: (k, v) => localStorage.setItem("trk:" + k, JSON.stringify(v)) };
+const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+let DATA = null, ticks = {}, stOver = {}, starOnly = false, limit = 60;
+const openSet = new Set();
 
 async function decrypt(pw) {
   const r = await fetch("data.enc.json?" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error("No data yet");
+  if (!r.ok) throw new Error("nodata");
   const e = await r.json();
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(e.salt), iterations: e.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(e.iv) }, key, b64(e.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(e.iv) }, key, b64(e.ct))));
 }
 
+const LABEL = { applied: "Applied", interview: "Interview", offer: "Offer / accepted", rejected: "Rejected", draft: "To do", closed: "Skipped / closed", other: "Other" };
+const COLOR = { applied: "var(--blue)", interview: "var(--green)", offer: "#0f6a36", rejected: "#aaa", draft: "var(--amber)" };
 function cat(status) {
   const s = (status || "").toLowerCase();
   if (/offer|accepted|onboarding/.test(s)) return "offer";
@@ -114,46 +186,139 @@ function cat(status) {
   if (/draft|ready|todo|to do|to apply|pending|prep|needs you|retry|waiting for rahul|in progress|on hold/.test(s)) return "draft";
   return "other";
 }
-const LABEL = { applied: "Applied", interview: "Interview", offer: "Offer / accepted", rejected: "Rejected", draft: "To do", closed: "Skipped / closed", other: "Other" };
+const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d })();
+const fmtDay = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const monthKey = d => d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+const parseDate = s => { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]*\w/g;
+const linkify = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).replace(EMAIL, m => `<a href="mailto:${m}">${m}</a>`);
+const ext = (href, label, cls = "pill") => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const gmail = q => `https://mail.google.com/mail/u/0/#search/${encodeURIComponent('"' + q + '"')}`;
+const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+const gcal = d => { const n = new Date(d.dt); n.setDate(n.getDate() + 1);
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("DEADLINE: " + d.name)}&dates=${ymd(d.dt)}/${ymd(n)}&details=${encodeURIComponent((d.note || "") + (d.url ? "\n" + d.url : ""))}`; };
+const short = s => s.split(/[(,:]/)[0].trim();
 
-function render() {
-  const t = DATA.tracker.map(r => ({ ...r, c: cat(r.status) }));
-  const n = k => t.filter(r => r.c === k).length;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const upcoming = DATA.deadlines.filter(d => new Date(d.date) >= today);
-  $("built").textContent = "Updated " + new Date(DATA.built).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-  $("stats").innerHTML = [["Tracked", t.length], ["Applied", n("applied")], ["Interviews", n("interview")], ["Rejected", n("rejected")], ["To do", n("draft")], ["Deadlines ahead", upcoming.length]]
-    .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
-
-  const dl = [...DATA.deadlines].sort((a, b) => a.date.localeCompare(b.date)).filter(d => showPast || new Date(d.date) >= today);
-  $("dl").innerHTML = dl.map(d => {
-    const dt = new Date(d.date), days = Math.round((dt - today) / 864e5);
-    const left = days < 0 ? "passed" : days === 0 ? "today" : days === 1 ? "tomorrow" : days + " days";
-    const name = d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.name)}</a>` : esc(d.name);
-    return `<div class="d${d.star ? " star" : ""}${days < 0 ? " past" : ""}">
-      <div><div class="when">${dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</div><div class="left${days >= 0 && days <= 7 ? " soon" : ""}">${left}</div></div>
-      <span class="tag">${esc(d.type || "")}</span>
-      <div>${d.star ? "★ " : ""}${name}${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}</div><span></span></div>`;
-  }).join("") || '<p class="sub">Nothing coming up.</p>';
-
-  const cats = ["All", "applied", "interview", "offer", "rejected", "draft", "closed", "other"];
-  $("chips").innerHTML = cats.map(c => `<button class="chip${filter === c ? " on" : ""}" data-c="${c}">${c === "All" ? "All" : LABEL[c]} (${c === "All" ? t.length : n(c)})</button>`).join(" ");
-  const q = $("q").value.trim().toLowerCase();
-  const rows = t.slice().reverse().filter(r => (filter === "All" || r.c === filter) && (!q || Object.values(r).join(" ").toLowerCase().includes(q)));
-  $("tb").innerHTML = rows.map(r => `<tr><td>${esc(r.date)}</td><td class="org">${esc(r.org)}</td><td>${esc(r.role)}</td>
-    <td><span class="s ${r.c}">${LABEL[r.c]}</span><div class="raw">${esc(r.status)}</div></td>
-    <td class="hide-s raw">${esc(r.route)}</td><td class="hide-s raw">${esc(r.next)}</td></tr>`).join("");
+function prep() {
+  ticks = LS.get("ticks") || {}; stOver = LS.get("status") || {};
+  DATA.deadlines.forEach(d => { d.id = "d" + hash(d.date + d.name); d.dt = parseDate(d.date); });
+  DATA.tracker.forEach((r, i) => { r.id = "a" + hash(r.date + r.org + r.role + i); r.dt = parseDate(r.date); r.auto = cat(r.status); });
+  const types = [...new Set(DATA.deadlines.map(d => d.type).filter(Boolean))].sort();
+  $("dtype").innerHTML = `<option value="">All types</option>` + types.map(t => `<option>${esc(t)}</option>`).join("");
+  const months = [...new Set(DATA.tracker.filter(r => r.dt).sort((a, b) => b.dt - a.dt).map(r => monthKey(r.dt)))];
+  $("amonth").innerHTML = `<option value="">Any month</option>` + months.map(m => `<option>${m}</option>`).join("");
+  $("built").textContent = "Data from " + new Date(DATA.built).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 }
+const stOf = r => stOver[r.id] || r.auto;
+
+function renderStats() {
+  const t = DATA.tracker, n = k => t.filter(r => stOf(r) === k).length;
+  const live = DATA.deadlines.filter(d => d.dt >= today && !ticks[d.id]);
+  const S = [["Tracked", t.length, "#111", ""], ["Applied", n("applied"), COLOR.applied, "applied"], ["Interviews", n("interview"), COLOR.interview, "interview"], ["Offers", n("offer"), COLOR.offer, "offer"],
+    ["Rejected", n("rejected"), COLOR.rejected, "rejected"], ["To do", n("draft"), COLOR.draft, "draft"], ["Deadlines ahead", live.length, "var(--violet)", "#d"],
+    ["Due in 7 days", live.filter(d => (d.dt - today) / 864e5 <= 7).length, "var(--red)", "#d"]];
+  $("stats").innerHTML = S.map(([k, v, c, f]) => `<button class="stat glass" data-f="${f}" style="--c:${c}"><b>${v}</b><span>${k}</span><i></i></button>`).join("");
+}
+
+function item({ id, cls, tickTitle, when, title, sub, tags, body }) {
+  const open = openSet.has(id), done = !!ticks[id];
+  return `<div class="it glass${cls}${done ? " done" : ""}${open ? " open" : ""}" data-id="${id}">
+    <div class="row" data-toggle="${id}"><input type="checkbox" class="tick" data-tick="${id}" ${done ? "checked" : ""} title="${tickTitle}" aria-label="${tickTitle}">
+      <div class="when">${when}</div><div class="ttl"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</div>
+      <div class="tags">${tags}<span class="chev"></span></div></div>
+    <div class="body"${open ? "" : " hidden"}>${body}</div></div>`;
+}
+
+function renderDeadlines() {
+  const q = $("dq").value.trim().toLowerCase(), ty = $("dtype").value, rg = $("dregion").value, show = $("dshow").value;
+  const L = DATA.deadlines.slice().sort((a, b) => a.date.localeCompare(b.date)).filter(d => {
+    const past = d.dt < today, done = !!ticks[d.id];
+    if (show === "open" && (done || past)) return false;
+    if (show === "done" && !done) return false;
+    if (show === "past" && !past) return false;
+    if ((ty && d.type !== ty) || (rg && d.region !== rg) || (starOnly && !d.star)) return false;
+    return !q || [d.name, d.note, d.type, d.region].join(" ").toLowerCase().includes(q);
+  });
+  $("dcount").textContent = `${L.length} shown`;
+  let last = "", html = "";
+  for (const d of L) {
+    const mk = monthKey(d.dt); if (mk !== last) { html += `<div class="month">${mk}</div>`; last = mk; }
+    const days = Math.round((d.dt - today) / 864e5);
+    const left = days < 0 ? "passed" : days === 0 ? "today" : days === 1 ? "tomorrow" : days + " days";
+    html += item({ id: d.id, cls: (d.star ? " star" : "") + (days < 0 ? " past" : ""), tickTitle: "Mark as done",
+      when: `<b>${fmtDay(d.dt)}</b><span class="${days >= 0 && days <= 7 ? "soon" : ""}">${left}</span>`,
+      title: (d.star ? "★ " : "") + esc(d.name), sub: esc(d.note || ""),
+      tags: (d.region ? `<span class="tag sc">${esc(d.region)}</span>` : "") + `<span class="tag">${esc(d.type || "")}</span>`,
+      body: `<dl class="kv"><dt>Deadline</dt><dd>${d.dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</dd>
+        ${d.note ? `<dt>Notes</dt><dd>${esc(d.note)}</dd>` : ""}${d.url ? `<dt>Link</dt><dd>${linkify(d.url)}</dd>` : ""}</dl>
+        <div class="acts">${d.url ? ext(d.url, "Open page ↗", "pill dark") : ext("https://www.google.com/search?q=" + encodeURIComponent(d.name), "Find the page ↗", "pill dark")}
+          ${ext(gcal(d), "Add to Google Calendar")}${ext(gmail(short(d.name)), "Search Gmail")}</div>` });
+  }
+  $("dl").innerHTML = html || `<p class="empty">Nothing here.</p>`;
+}
+
+function renderApps() {
+  const q = $("q").value.trim().toLowerCase(), c = $("acat").value, m = $("amonth").value, so = $("asort").value, fo = $("afollow").value, t = DATA.tracker;
+  const n = k => t.filter(r => stOf(r) === k).length;
+  $("acat").innerHTML = `<option value="">All statuses (${t.length})</option>` + Object.keys(LABEL).map(k => `<option value="${k}">${LABEL[k]} (${n(k)})</option>`).join("");
+  $("acat").value = c;
+  let L = t.filter(r => (!c || stOf(r) === c) && (!m || (r.dt && monthKey(r.dt) === m)) && (!fo || (fo === "done") === !!ticks[r.id])
+    && (!q || [r.date, r.org, r.role, r.route, r.status, r.next].join(" ").toLowerCase().includes(q)));
+  if (so === "new") L = L.slice().reverse(); else if (so === "org") L = L.slice().sort((a, b) => a.org.localeCompare(b.org));
+  $("acount").textContent = `${L.length} shown`;
+  $("al").innerHTML = L.slice(0, limit).map(r => {
+    const st = stOf(r), emails = [...new Set((r.route + " " + r.next + " " + r.status).match(EMAIL) || [])];
+    const opts = Object.keys(LABEL).map(k => `<option value="${k}"${k === st ? " selected" : ""}>${LABEL[k]}</option>`).join("");
+    return item({ id: r.id, cls: "", tickTitle: "Tick when followed up or finished",
+      when: `<b>${r.dt ? fmtDay(r.dt) : esc(r.date)}</b><span>${r.dt ? r.dt.getFullYear() : ""}</span>`,
+      title: esc(r.org), sub: esc(r.role),
+      tags: `<select class="st ${st}${stOver[r.id] ? " edited" : ""}" data-st="${r.id}" aria-label="Status">${opts}</select>`,
+      body: `<dl class="kv"><dt>Role</dt><dd>${linkify(r.role)}</dd><dt>Status</dt><dd>${linkify(r.status)}</dd><dt>Route</dt><dd>${linkify(r.route)}</dd>
+        ${r.next ? `<dt>Next step</dt><dd>${linkify(r.next)}</dd>` : ""}${emails.length ? `<dt>Contacts</dt><dd>${emails.map(e => `<a href="mailto:${e}">${e}</a>`).join(", ")}</dd>` : ""}</dl>
+        <div class="acts">${ext(gmail(short(r.org)), "Emails with " + esc(short(r.org)), "pill dark")}
+          ${ext("https://www.google.com/search?q=" + encodeURIComponent(short(r.org) + " " + r.role.replace(/\(.*?\)/g, "")), "Find the posting ↗")}
+          ${ext("https://www.linkedin.com/search/results/all/?keywords=" + encodeURIComponent(short(r.org)), "LinkedIn")}
+          ${stOver[r.id] ? `<button class="pill" data-reset="${r.id}">Reset status</button>` : ""}</div>` });
+  }).join("") || `<p class="empty">Nothing matches.</p>`;
+  $("moreBtn").hidden = L.length <= limit;
+  $("moreBtn").textContent = `Show more (${L.length - limit} left)`;
+}
+const renderAll = () => { renderStats(); renderDeadlines(); renderApps(); };
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest(".tick, select.st, a, button")) {
+    const rs = t.closest("[data-reset]");
+    if (rs) { delete stOver[rs.dataset.reset]; LS.set("status", stOver); renderStats(); renderApps(); }
+    return;
+  }
+  const row = t.closest("[data-toggle]");
+  if (row) { const id = row.dataset.toggle, it = row.parentElement, b = it.querySelector(".body");
+    if (openSet.has(id)) openSet.delete(id); else openSet.add(id);
+    it.classList.toggle("open"); b.hidden = !b.hidden; }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.tick) { if (t.checked) ticks[t.dataset.tick] = Date.now(); else delete ticks[t.dataset.tick]; LS.set("ticks", ticks);
+    t.closest(".it").classList.toggle("done", t.checked); renderStats(); }
+  if (t.dataset.st) { const r = DATA.tracker.find(x => x.id === t.dataset.st); if (t.value === r.auto) delete stOver[r.id]; else stOver[r.id] = t.value;
+    LS.set("status", stOver); renderStats(); renderApps(); }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-toggle]")) { e.preventDefault(); e.target.click(); } });
+$("stats").addEventListener("click", e => { const s = e.target.closest(".stat"); if (!s) return; const f = s.dataset.f;
+  if (f === "#d") { $("dshow").value = "open"; renderDeadlines(); $("deadlines").scrollIntoView(); return; }
+  $("acat").value = f; limit = 60; renderApps(); $("apps").scrollIntoView(); });
+["dq", "dtype", "dregion", "dshow"].forEach(id => $(id).addEventListener("input", renderDeadlines));
+["q", "acat", "amonth", "asort", "afollow"].forEach(id => $(id).addEventListener("input", () => { limit = 60; renderApps(); }));
+$("dstar").onclick = () => { starOnly = !starOnly; $("dstar").classList.toggle("on", starOnly); renderDeadlines(); };
+$("moreBtn").onclick = () => { limit += 80; renderApps(); };
 
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); $("err").textContent = "Opening…";
-  try { DATA = await decrypt($("pw").value); $("pw").value = ""; $("lock").hidden = true; $("app").hidden = false; render(); }
-  catch (x) { $("err").textContent = x.message === "No data yet" ? "No data uploaded yet." : "Wrong password."; $("pw").value = ""; $("pw").focus(); }
+  try { DATA = await decrypt($("pw").value); $("pw").value = ""; prep(); $("lock").hidden = true; $("app").hidden = false; renderAll(); }
+  catch (x) { $("err").textContent = x.message === "nodata" ? "No data uploaded yet." : "Wrong password."; $("pw").value = ""; $("pw").focus(); }
 });
-$("out").onclick = () => { DATA = null; $("tb").innerHTML = $("dl").innerHTML = ""; $("app").hidden = true; $("lock").hidden = false; $("err").textContent = ""; };
-$("q").oninput = render;
-$("chips").onclick = e => { const c = e.target.dataset.c; if (c) { filter = c; render(); } };
-$("showPast").onclick = () => { showPast = !showPast; $("showPast").classList.toggle("on", showPast); render(); };
+$("out").onclick = () => { DATA = null; openSet.clear(); $("dl").innerHTML = $("al").innerHTML = ""; $("app").hidden = true; $("lock").hidden = false; $("err").textContent = ""; scrollTo(0, 0); };
 })();
 </script>
 </body>
