@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* Web copy for the portfolio. The water, rain, sound and mirror run here as in the gallery. This page has no picture server,
+   so each dream is one the live piece made earlier on Rahul's laptop from these same three prompts (4 dreams each, 2 runs). */
+(function(){ const P=["a lighthouse on a cliff above a stormy sea, oil painting","a portrait of an old fisherman, soft window light, photograph","a quiet forest path in autumn, watercolour"];
+  let turn=0; const real=window.fetch.bind(window);
+  window.fetch=async function(u,o){ u=String(u);
+    if(u.endsWith("/generate")){ const box=document.getElementById("prompt"); let p=P.indexOf(box.value); if(p<0)p=0;
+      const n=(p+3*(Math.floor(Math.random()*2)))*4+Math.floor(Math.random()*4);   // file order: A0 A1 A2 B0 B1 B2, 4 each
+      await new Promise(r=>setTimeout(r,2500)); const res=await real("dreams/d"+String(n).padStart(2,"0")+".jpg");
+      setTimeout(()=>{ turn=(p+1)%3; box.value=P[turn]; },500); return res; }
+    if(u.endsWith("/describe")) return new Response("",{status:503});
+    return real(u,o); };
+  addEventListener("DOMContentLoaded",()=>{ const s=document.getElementById("status"); if(!s) return;
+    new MutationObserver(()=>{ if(s.textContent.includes("same water and words")) s.textContent="web copy: a dream the live piece made earlier from these words"; }).observe(s,{childList:true,characterData:true,subtree:true}); });
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>കണ്ണാടി · Kannadi</title>
+<link href="fonts/fonts.css" rel="stylesheet"><!-- Manjari (Malayalam title), Cormorant Garamond and EB Garamond (English), local copies, SIL Open Font License (fonts/OFL_*.txt) -->
+<style>
+  :root { color-scheme:dark; --bg:#06090c; --ink:#cfd8dc; --dim:#6b7a82; --line:#1a242b; --accent:#9fd3e0; }
+  * { box-sizing:border-box; min-width:0; }
+  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+    font:14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { display:flex; flex-direction:column; align-items:center; gap:20px; padding:24px 16px; }
+  .stage { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; justify-content:center; }
+  figure { margin:0; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  figcaption { color:var(--dim); font-size:13px; }
+  #water { width:min(92vw, 78vh, 760px); height:min(92vw, 78vh, 760px); border-radius:50%; display:block; background:#0b1116;
+    cursor:crosshair; touch-action:none; box-shadow:0 0 0 1px #0f171c, 0 30px 120px -40px #0b2a33; }
+  #picture { display:none; }
+  html { background:#cfc8bd; } body { background:transparent; }
+  #water { display:none !important; }
+  .mirror { position:relative; height:min(58vh, 660px); aspect-ratio:440/600; }
+  .glass { position:absolute; left:15.91%; top:20.33%; width:68.18%; height:65.33%; border-radius:50%; overflow:hidden;
+    background:radial-gradient(ellipse at 40% 30%, #2a3134 0%, #14191b 55%, #0a0d0e 100%); box-shadow:inset 0 0 40px rgba(0,0,0,.8); }
+  #mirrorcv { position:absolute; inset:0; width:100%; height:100%; }
+  #falls { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:5; }
+  .sheen { position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(118deg, transparent 28%, rgba(255,255,255,.10) 36%, transparent 44%, transparent 52%, rgba(255,255,255,.06) 58%, transparent 63%),
+      radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%); }
+  #frame { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; filter:drop-shadow(0 16px 22px rgba(0,0,0,.65)); }
+  #side { height:min(41vh, calc(98vw * 700 / 1200)); aspect-ratio:1200/700;
+    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+ width:auto; display:block; margin-top:-3vh; cursor:crosshair; touch-action:none; }
+  html, body { height:100%; overflow:hidden; }
+  body:not(.dev) main { height:100vh; padding:1.5vh 0 0; gap:0; justify-content:flex-start; }
+  body:not(.dev) #line, body:not(.dev) #memory, body:not(.dev) main > .controls, body:not(.dev) main > details { display:none !important; }
+  body.dev { overflow:auto; }
+  .frame { position:relative; }
+  #line { color:var(--ink); font-size:15px; letter-spacing:.02em; text-align:center; min-height:1.5em; max-width:640px; opacity:.85; }
+  #memory { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; min-height:56px; }
+  #memory img { width:56px; height:56px; border-radius:50%; object-fit:cover; opacity:.55; transition:opacity .6s; }
+  #memory img:first-child { opacity:.9; }
+  details { width:min(92vw, 760px); color:var(--dim); }
+  details summary { cursor:pointer; text-align:center; font-size:13px; letter-spacing:.06em; list-style:none; min-height:44px; display:flex; align-items:center; justify-content:center; }
+  details summary::-webkit-details-marker { display:none; }
+  details[open] summary { color:var(--ink); }
+  .inner { display:flex; flex-direction:column; align-items:center; gap:16px; padding-top:8px; }
+  #wait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px;
+    color:var(--dim); font-size:14px; line-height:1.5; pointer-events:none; }
+  #wait[hidden] { display:none; }
+  .tiles { display:flex; gap:6px; }
+  .tiles canvas { width:64px; height:64px; image-rendering:pixelated; border-radius:3px; }
+  .stats { color:var(--dim); font-size:13px; font-variant-numeric:tabular-nums; text-align:center; min-height:2.8em; max-width:640px; }
+  .stats b { color:var(--ink); font-weight:500; }
+  .controls { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .seg button, .btn { background:transparent; color:var(--dim); border:0; padding:0 14px; min-height:44px; min-width:44px; font:inherit; font-size:13px; cursor:pointer; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button[aria-pressed="true"], .btn[aria-pressed="true"] { color:var(--bg); background:var(--accent); }
+  .btn { border:1px solid var(--line); border-radius:999px; }
+  .label { color:var(--dim); font-size:13px; margin-right:8px; }
+  .controls > span { display:flex; align-items:center; }
+  input[type=text] { background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:999px; min-height:44px; padding:0 16px; font:inherit; font-size:16px; width:min(90vw, 460px); }
+  button:focus-visible, input:focus-visible { outline:1px solid var(--accent); outline-offset:2px; }
+  /* the eye and its modal: the tracker architecture page's look, dark */
+  #sndbtn { right:86px !important; }
+  #eyebtn, #sndbtn { position:fixed; right:20px; bottom:20px; z-index:10; width:54px; height:54px; border-radius:50%; cursor:pointer; color:#fff;
+    display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.38);
+    background:linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,255,255,.10)); -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.08); transition:transform .25s cubic-bezier(.2,.8,.2,1), background .2s; }
+  #eyebtn:hover, #sndbtn:hover { background:linear-gradient(160deg, rgba(255,255,255,.44), rgba(255,255,255,.16)); }
+  #eyebtn:active, #sndbtn:active { transform:scale(.92); }
+  #eyebtn:focus-visible, #sndbtn:focus-visible { outline:2px solid rgba(255,255,255,.9); outline-offset:3px; }
+  /* light iOS glass; one fixed size for every tab (the body scrolls inside, the header stays) */
+  #how { --ink:#1c1c1e; --muted:rgba(60,60,67,.66); --rule:rgba(60,60,67,.13); --panel:rgba(255,255,255,.5);
+    --frozen:#2c5aa8; --frozen-bg:rgba(44,90,168,.09); --own:#0b7560; --own-bg:rgba(11,117,96,.09); --plain-bg:rgba(118,118,128,.08);
+    width:min(980px, 94vw); height:min(720px, 86vh); max-height:none; overflow:hidden; padding:0; border-radius:30px; color:var(--ink);
+    border:1px solid rgba(255,255,255,.6); background:linear-gradient(160deg, rgba(255,255,255,.46), rgba(255,255,255,.22) 55%, rgba(255,255,255,.30));
+    -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.06); backdrop-filter:blur(28px) saturate(190%) brightness(1.06);
+    box-shadow:0 30px 80px rgba(40,35,25,.22), 0 2px 6px rgba(40,35,25,.08), inset 0 1px 0 rgba(255,255,255,.9); font:16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "IBM Plex Sans", system-ui, sans-serif; }
+  #how[open] { display:flex; flex-direction:column; }
+  /* only the inside scrolls, with a thin pale bar inside the glass, so the rounded glass edge is never cut */
+  #how .panel { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:10px 30px 32px;
+    scrollbar-width:thin; scrollbar-color:rgba(60,60,67,.28) transparent; }
+  #how .panel::-webkit-scrollbar { width:8px; } #how .panel::-webkit-scrollbar-track { background:transparent; }
+  #how .panel::-webkit-scrollbar-thumb { background:rgba(60,60,67,.28); border-radius:8px; border:2px solid transparent; background-clip:padding-box; }
+  #how .panel > * { max-width:760px; } #how .panel#p-over > * { max-width:none; } #how .panel#p-over > p { max-width:700px; }
+  #how .chart { margin:14px 0 18px; padding:12px 14px 8px; background:var(--panel); border:1px solid var(--rule); border-radius:16px; }
+  #how .chart figcaption { font-size:14px; color:var(--muted); margin:0 0 6px; } #how .chart figcaption b { color:var(--ink); font-weight:600; }
+  #how .chart svg { display:block; width:100%; height:auto; } #how .chart svg text { font-size:12px; fill:var(--muted); font-family:inherit; }
+  #how .chart .ax { stroke:var(--rule); } #how .chart .band { fill:rgba(11,117,96,.10); } #how .chart .lim { stroke:#0b7560; stroke-dasharray:5 4; }
+  #how .pics { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin:8px 0 6px; }
+  #how .pics figure { margin:0; } #how .pics canvas { display:block; width:100%; aspect-ratio:1; object-fit:contain; border-radius:14px; background:#10161a; border:1px solid var(--rule); }
+  #how .pics figcaption { font-size:13px; color:var(--muted); margin-top:5px; }
+  #how[open] { animation:howin .38s cubic-bezier(.2,.9,.25,1); }
+  @keyframes howin { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #how[open] { animation:none; } #how .seg .thumb { transition:none; } }
+  #how::backdrop { background:rgba(245,242,236,.22); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  #how .hhead { flex:none; position:relative; z-index:2; margin:0; padding:24px 30px 16px; display:grid; grid-template-columns:1fr auto; gap:14px 12px; align-items:center;
+    background:transparent; border-bottom:1px solid var(--rule); }
+  #how .hhead h1 { margin:0; }
+  #how .x { position:static; width:34px; height:34px; border-radius:50%; border:0; color:var(--ink); background:rgba(118,118,128,.14); color:rgba(60,60,67,.8); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  #how .x:hover { background:rgba(118,118,128,.24); } #how .x:focus-visible { outline:2px solid #007aff; outline-offset:2px; }
+  #how .seg { grid-column:1 / -1; position:relative; display:flex; padding:3px; border:0; border-radius:12px; background:rgba(118,118,128,.12); width:max-content; max-width:100%; }
+  #how .seg button { position:relative; z-index:1; border:0; background:none; color:var(--ink); font:600 14px/1 inherit; font-family:inherit; padding:9px 18px; border-radius:9px; cursor:pointer; opacity:.7; }
+  #how .seg button[aria-selected="true"] { opacity:1; }
+  #how .seg button:focus-visible { outline:2px solid #007aff; outline-offset:-2px; }
+  #how .seg .thumb { position:absolute; top:3px; bottom:3px; left:3px; width:0; border-radius:9px; background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04), 0 0 0 .5px rgba(0,0,0,.04);
+    transition:transform .32s cubic-bezier(.2,.9,.25,1), width .32s cubic-bezier(.2,.9,.25,1); }
+  #how .hcol { max-width:700px; }
+  #how h1 { font:700 clamp(24px,3.4vw,32px)/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "IBM Plex Sans", sans-serif; letter-spacing:-.02em; margin:0 0 14px; }
+  #how h2 { font:700 20px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Display", "IBM Plex Sans", sans-serif; margin:28px 0 10px; }
+  #how h3 { font-size:16px; font-weight:600; margin:0 0 4px; }
+  #how p { margin:0 0 10px; } #how .lede { font-size:18px; line-height:1.5; } #how .muted { color:var(--muted); } #how .small { font-size:14px; }
+  #how .hfig { margin:22px 0 6px; background:var(--panel); border:1px solid var(--rule); border-radius:18px; padding:14px 12px 10px; overflow-x:auto; }
+  #how .hfig svg { display:block; min-width:900px; width:100%; height:auto; }
+  #how svg text { font-family:"IBM Plex Sans", system-ui, sans-serif; fill:var(--ink); }
+  #how svg .t { font-size:15px; font-weight:600; } #how svg .s { font-size:12.5px; fill:var(--muted); }
+  #how svg .bf { fill:var(--frozen-bg); stroke:var(--frozen); } #how svg .bo { fill:var(--own-bg); stroke:var(--own); } #how svg .bp { fill:var(--plain-bg); stroke:var(--muted); }
+  #how svg .ar { stroke:var(--muted); stroke-width:1.5; fill:none; } #how svg .ah { fill:var(--muted); }
+  #how .hleg { display:flex; flex-wrap:wrap; gap:8px 22px; margin:10px 0 0; font-size:14px; color:var(--muted); }
+  #how .key { display:inline-flex; align-items:center; gap:8px; } #how .sw { width:14px; height:14px; border-radius:3px; border:1px solid; }
+  #how .sw.f { background:var(--frozen-bg); border-color:var(--frozen); } #how .sw.o { background:var(--own-bg); border-color:var(--own); } #how .sw.p { background:var(--plain-bg); border-color:var(--muted); }
+  #how .tablewrap { overflow-x:auto; } #how table { border-collapse:collapse; width:100%; font-size:14.5px; }
+  #how th, #how td { text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+  #how th { font-weight:500; color:var(--muted); white-space:nowrap; width:34%; } #how td { font-variant-numeric:tabular-nums; }
+  #how .ok { color:var(--own); } #how .no { color:#b4441c; }
+  #how .chip { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; border:1px solid var(--rule); }
+  #how .hnoise { margin:16px 0 0; } #how .tiles { display:flex; gap:8px; } #how .tiles canvas { width:96px; height:96px; image-rendering:pixelated; border-radius:4px; }
+  #how .steps { list-style:none; margin:6px 0 0; padding:0; } #how .steps li { display:grid; grid-template-columns:36px 1fr; gap:4px 12px; padding:16px 0; border-top:1px solid var(--rule); }
+  #how .steps li:last-child { border-bottom:1px solid var(--rule); } #how .n { font-family:"IBM Plex Mono", monospace; color:var(--muted); }
+  #how .eq { font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:14px; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:6px 10px; overflow-x:auto; }
+  #how .tag { display:inline-block; font-size:12.5px; line-height:1; padding:5px 8px; border-radius:4px; border:1px solid; margin:4px 6px 0 0; }
+  #how .tag.f { color:var(--frozen); background:var(--frozen-bg); border-color:var(--frozen); } #how .tag.o { color:var(--own); background:var(--own-bg); border-color:var(--own); }
+  #how .tag.p { color:var(--muted); background:var(--plain-bg); border-color:var(--muted); }
+  #how ul.plain { padding-left:20px; }
+  @media (max-width:560px) { #how { border-radius:24px; } #how .panel { padding:8px 16px 24px; } #how .hhead { padding:16px 16px 12px; } #how .seg { width:100%; } #how .seg button { flex:1; padding:9px 4px; font-size:13px; } #how th { white-space:normal; width:40%; } #how .tiles canvas { width:64px; height:64px; } } #how ul.plain li { margin-bottom:6px; }
+  #bg { position:fixed; inset:0; z-index:-1; display:block; }
+  /* the stage: one painting (joy_scene.png, widened by joy_scene_widen.py) covers the screen; the glass and the water sit where
+     joy_scene_geometry.json found them (shifted by the pad); on narrow screens the centre stays whole and the blurred copy fills above and below */
+  #stage { position:fixed; left:50%; top:50%; width:max(100vw, min(100vh * 1488 / 672, 100vw * 1.9)); aspect-ratio:1488/672; transform:translate(-50%, -50%); z-index:1; }
+  #scene { position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-drag:none; }
+  #stage .mirror { position:absolute; left:40.340%; top:0.926%; width:19.320%; height:60.590%; aspect-ratio:auto; }  /* the old gilded frame, laid over the painted one so its glass is the measured glass */
+  #stage .glass { border-radius:50%; box-shadow:inset 0 0 5px rgba(40,25,5,.45); }
+  #stage .sheen { background:linear-gradient(118deg, transparent 28%, rgba(255,255,255,.10) 36%, transparent 44%, transparent 52%, rgba(255,255,255,.06) 58%, transparent 63%),
+      radial-gradient(closest-side, transparent 88%, rgba(40,25,5,.22) 100%); }
+  #stage #frame { filter:drop-shadow(0 10px 16px rgba(70,50,20,.32)); }
+  #stage #side { position:absolute; left:37.634%; top:62.500%; width:24.798%; height:20.685%; margin:0; aspect-ratio:auto; border-radius:50%;
+    -webkit-mask-image:radial-gradient(closest-side, #000 90%, transparent 100%); mask-image:radial-gradient(closest-side, #000 90%, transparent 100%); }
+  #falls { z-index:6; }
+  /* the title: കണ്ണാടി in Manjari, first inside the mirror, then in the top left corner with a few lines about the piece */
+  #wait { flex-direction:column; gap:14px; }
+  #stage .mirror { container-type:inline-size; }       /* text in the glass scales with the mirror, not the screen */
+  #wait { padding:8% 12%; gap:5cqw; }
+  #wait .ml-title { font:700 13.5cqw/1.15 "Manjari", sans-serif; white-space:nowrap; color:#f3e2a9; text-shadow:0 0 22px rgba(243,226,169,.35); }
+  #wait .en-title { margin-top:-3.5cqw; font:italic 600 8cqw/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:#e9d590; }
+  #wait .wait-sub { font:italic 500 5.2cqw/1.35 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:rgba(243,226,169,.72); }
+  #about { position:fixed; left:clamp(14px, 2vw, 34px); top:clamp(12px, 2vh, 30px); z-index:7; width:min(380px, 40vw); padding:18px 22px 16px; color:#1d1b17;
+    font-family:"EB Garamond", Georgia, serif; pointer-events:none; }
+  /* no box: a soft mist rises from the left edge behind the words (blurred painting + pale wash, fading out), so they stay readable */
+  #about::before { content:""; position:fixed; left:0; top:0; bottom:0; width:min(640px, 52vw); z-index:-1; pointer-events:none;
+    background:linear-gradient(90deg, rgba(240,236,228,.84) 0%, rgba(240,236,228,.74) 55%, rgba(240,236,228,0) 100%);
+    -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+    -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%); mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+    opacity:0; transition:opacity 1.2s ease .6s; }
+  #about.shown::before { opacity:1; }
+  #about > * { position:relative; }
+  #about h1 { margin:0; font:700 clamp(30px, 2.6vw, 46px)/1.15 "Manjari", sans-serif; color:#3a2e14; visibility:hidden; }
+  #about p { margin:6px 0 0; font-size:clamp(14px, 1vw, 16.5px); line-height:1.5; opacity:0; transition:opacity 1s ease 1.3s; }
+  #about p.en { margin:0 0 0 2px; font:italic 600 clamp(22px, 1.7vw, 28px)/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:#5a4518; }
+  #about .ph { font:italic 400 .62em/1 "EB Garamond", Georgia, serif; letter-spacing:0; color:#5a4a2c; margin-left:.25em; }
+  #about .pos { font:italic 400 .58em/1 "EB Garamond", Georgia, serif; letter-spacing:0; color:#5a4a2c; text-decoration:none; border:0; }
+  #about .sub span { font:600 .82em/1 "EB Garamond", Georgia, serif; font-variant-numeric:lining-nums; color:rgba(120,88,30,.85); }
+  #about .sub { margin-top:0; font:italic 600 clamp(16px, 1.2vw, 19px)/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:#3e3220; }
+  #about .by { font:italic 500 15px/1.3 "Cormorant Garamond", Georgia, serif; color:#4a4339; white-space:nowrap; }
+  #about .lab { margin-top:12px; font:italic 600 16px/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing:.01em; color:#6a4810; }
+  #about .lab + p { margin-top:1px; } #about .touch { margin-top:12px; font:italic 600 clamp(16px, 1.15vw, 19px)/1.3 "Cormorant Garamond", Georgia, serif; color:#3a2e14; }
+  #about { max-height:calc(100vh - 2 * clamp(12px, 2vh, 30px)); overflow-y:auto; scrollbar-width:none; }
+  #about.shown p { opacity:1; } #about.shown h1 { visibility:visible; }
+  @media (prefers-reduced-motion: reduce) { #about p { transition:none; } }
+  /* smaller screens: the card keeps the title, the subtitle and the name; the full text lives in the eye's Inspiration tab */
+  @media (max-width:1279px), (max-height:700px) { #about { width:auto; max-width:none; padding:12px 18px 10px; }
+    #about p:not(.sub):not(.by):not(.en) { display:none; } #about .by { margin-top:2px; } }
+  /* ---- the eye modal as a sidebar sheet: tabs with icons on the left, content uses the full width ---- */
+  #how[open] { display:grid; grid-template-columns:212px minmax(0, 1fr); grid-template-rows:minmax(0, 1fr); }
+  #how .hhead { grid-row:1; grid-column:1; display:flex; flex-direction:column; gap:14px; padding:26px 14px 20px 18px; margin:0; border-bottom:0;
+    border-right:1px solid var(--rule); background:rgba(255,255,255,.16); }
+  #how .hhead h1 { font-size:22px; line-height:1.15; margin:0 6px 4px; }
+  #how .seg { flex-direction:column; width:auto; max-width:none; padding:6px; gap:2px; border-radius:16px; background:transparent; grid-column:auto; }
+  #how .seg button { display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:10px 12px; border-radius:11px; font:500 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "IBM Plex Sans", system-ui, sans-serif; opacity:.78; }
+  #how .seg button:hover { opacity:1; }
+  #how .seg button .ic { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  #how .seg button[aria-selected="true"] { opacity:1; color:#7a5a12; }
+  #how .seg .thumb { left:6px; right:6px; top:0; width:auto; border-radius:11px; transition:transform .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1); }
+  #how .side-note { margin:auto 6px 0; font-size:12.5px; line-height:1.45; color:var(--muted); }
+  #how > .x { position:absolute; top:16px; right:18px; z-index:3; }
+  #how .panel { grid-row:1; grid-column:2; padding:30px 34px 34px; }
+  #how .panel > * { max-width:none; } #how .panel p, #how .panel ul { max-width:72ch; }
+  #how figcaption { text-transform:none; letter-spacing:0; }
+  #how .hfig { overflow:hidden; } #how .hfig svg { min-width:0; }
+  #how .steps li > div { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); column-gap:26px; grid-auto-flow:row dense; align-items:start; }
+  #how .steps li > div > h3, #how .steps li > div > p:not(.eq) { grid-column:1; }
+  #how .steps li > div > .eq, #how .steps li > div > .tag, #how .steps li > div > figure { grid-column:2; }
+  #how .steps li > div > .tag { justify-self:start; }
+  #how .dreams { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:16px; }
+  #how .dreams figure { margin:0; } #how .dreams img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; border:1px solid var(--rule); }
+  #how .dreams figcaption { font-size:13.5px; line-height:1.4; margin-top:6px; color:var(--ink); } #how .dreams figcaption span { display:block; color:var(--muted); font-size:12.5px; }
+  #how .making { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:22px; }
+  #how .making li { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:22px; align-items:center; }
+  #how .making img { display:block; width:100%; border-radius:14px; border:1px solid var(--rule); }
+  #how .crops { display:grid; grid-template-columns:.75fr 1.05fr 1.3fr; gap:14px; align-items:end; margin-bottom:6px; }
+  #how .crops figure { margin:0; } #how .crops canvas { display:block; width:100%; height:auto; border-radius:14px; border:1px solid var(--rule); }
+  #how .crops figcaption { font-size:13px; color:var(--muted); margin-top:5px; }
+  #how .insp { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; } #how .insp h2 { margin-top:18px; }
+  #how .thoughts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:6px 0 14px; }
+  #how blockquote { margin:0; padding:16px 18px; border-radius:16px; background:var(--panel); border:1px solid var(--rule); }
+  #how blockquote p { font:italic 500 19px/1.35 "Cormorant Garamond", Georgia, serif; margin:0 0 8px; color:var(--ink); }
+  #how blockquote cite { font-style:normal; font-size:12.5px; color:var(--muted); }
+  @media (max-width:760px) {
+    #how[open] { display:flex; flex-direction:column; }
+    #how .hhead { border-right:0; border-bottom:1px solid var(--rule); padding:16px 16px 10px; }
+    #how .seg { flex-direction:row; overflow-x:auto; scrollbar-width:none; }
+    #how .seg button { width:auto; flex:none; padding:9px 12px; } #how .seg button span { white-space:nowrap; }
+    #how .seg .thumb { left:0; right:auto; top:6px; bottom:6px; height:auto !important; }
+    #how .side-note { display:none; } #how .panel { padding:16px 16px 24px; }
+    #how .steps li > div, #how .making li, #how .insp, #how .thoughts, #how .crops { grid-template-columns:minmax(0, 1fr); }
+    #how .steps li > div > * { grid-column:1 !important; }
+  }
+  .rec-touch { position:fixed; left:-99px; top:-99px; width:58px; height:58px; border-radius:50%; pointer-events:none; z-index:20; opacity:0;
+    border:2px solid rgba(255,255,255,.9); background:radial-gradient(circle, rgba(255,255,255,.45), rgba(255,255,255,0) 70%); }
+</style>
+
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script src="joy_sound.js"></script>
+<script>
+// ---- the backdrop: the painting itself, enlarged and softly blurred, fills the margins round the stage ----
+(function paintBackdrop() {
+  const cv = document.getElementById("bg"), g = cv.getContext("2d");
+  // around the stage: the same painting, enlarged and softly blurred, so the margins belong to it
+  const art = new Image(); art.src = "joy_scene.png";
+  function paint() {
+    const W = cv.width = Math.ceil(innerWidth / 4), H = cv.height = Math.ceil(innerHeight / 4);
+    cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+    g.fillStyle = "#cfc8bd"; g.fillRect(0, 0, W, H);
+    if (art.complete && art.naturalWidth) { const s = Math.max(W / art.naturalWidth, H / art.naturalHeight) * 1.08, w = art.naturalWidth * s, h = art.naturalHeight * s;
+      g.filter = "blur(6px)"; g.drawImage(art, (W - w) / 2, (H - h) / 2, w, h); g.filter = "none"; }
+    g.fillStyle = "rgba(240,236,228,.25)"; g.fillRect(0, 0, W, H);
+  }
+  art.onload = paint;
+  paint(); let tm = 0; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(paint, 200); });
+})();
+</script>
+
+<aside id="about" aria-label="About this artwork" aria-hidden="true">
+  <h1 id="aboutTitle" lang="ml">കണ്ണാടി</h1>
+  <p class="en">Kannadi <span class="ph">/kaṇṇāṭi/</span> <abbr class="pos" title="noun">n.</abbr></p>
+  <p class="sub"><span>1.</span> Mirror &nbsp;<span>2.</span> Glass, spectacles</p>
+  <p>Kannadi means mirror in Malayalam. Rain falls on a bronze uruli, and its ripples become the noise an image model dreams from. Each dream rests on the mirror until the rain washes it back into the water, where its colours shape the next one.</p>
+  <p class="lab">Inspired by</p>
+  <p>The Aranmula kannadi of Kerala, a mirror cast from copper and tin and polished by hand until the metal itself reflects. Here an uruli and a gilded mirror face each other, and the water makes the image. The garden around them is painted in the manner of a Chinese gongbi landscape by the same image model.</p>
+  <p class="lab">Thought</p>
+  <p>Narcissus fell for an image on a pond. Kamo no Chōmei wrote in 1212 that the flowing river is never the same water. Dōgen saw the whole moon held in a single drop. Here the water does not only hold an image. It makes one, and then takes it back.</p>
+  <p class="touch">Touch the water to dream with it.</p>
+  <p class="by">Rahulraj Pulikkodan Valappil, 2026</p>
+</aside>
+<main>
+  <div id="stage"><img id="scene" src="joy_scene.png" alt="A painted lakeside: a golden mirror above a bronze bowl of lotus, misty mountains, a moon, a blossoming tree">
+  <div class="mirror" id="mirror">
+    <div class="glass"><canvas id="mirrorcv" width="440" height="576" aria-label="The dream on the mirror, washed by rain"></canvas><div class="sheen"></div>
+      <div id="wait"><div class="ml-title" lang="ml">കണ്ണാടി</div><div class="en-title">Kannadi</div><div class="wait-sub">The first dream comes<br>when the water is mixed</div></div></div>
+    <svg id="frame" viewBox="0 0 440 600" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".22" stop-color="#e2b04a"/><stop offset=".5" stop-color="#9a6a1c"/><stop offset=".72" stop-color="#e9c260"/><stop offset="1" stop-color="#80520f"/></linearGradient>
+      <filter id="gild" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/>
+        <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting>
+        <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.2" specularExponent="24" lighting-color="#fff3cf" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.15" k2="0" k3="0" k4="0" result="lit"/>
+        <feComposite in="lit" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.85" k4="0" result="g"/>
+        <feComposite in="g" in2="SourceAlpha" operator="in"/>
+      </filter></defs><g id="frameart" filter="url(#gild)"></g></svg>
+  </div>
+  <canvas id="side" width="1280" height="1280" aria-label="The water in the bowl, with koi and lotus. Its ripples make the noise for the next dream. Touch the water to disturb it."></canvas>
+  </div>
+  <canvas id="water" width="640" height="640" hidden></canvas>
+  <canvas id="falls" aria-hidden="true"></canvas>
+  <img id="picture" alt="">
+  <div id="line" aria-live="polite">rain is falling on the pond</div>
+  <div class="controls">
+    <input type="text" id="prompt" value="a lighthouse on a cliff above a stormy sea, oil painting" aria-label="What the pond should dream of">
+  </div>
+  <div id="memory" aria-label="Earlier dreams"></div>
+  <div class="controls"><button class="btn" id="selfbtn" aria-pressed="true">the pond chooses its own dreams</button></div>
+  <details>
+    <summary>the numbers, and ways to touch the water</summary>
+    <div class="inner">
+      <div class="stats" id="stats"></div>
+      <div class="controls">
+        <button class="btn" id="rain" aria-pressed="true">rain</button>
+        <span><span class="label">steps per frame</span><span class="seg" id="spf"></span></span>
+        <button class="btn" id="still">still the water</button>
+        <button class="btn" id="make">dream now</button>
+        <button class="btn" id="auto" aria-pressed="false">keep dreaming without the loop</button>
+      </div>
+      <div class="controls">
+        <span><span class="label">your touch makes</span><span class="seg" id="kind"></span></span>
+        <span><span class="label">size</span><span class="seg" id="size"></span></span>
+        <span><span class="label">rain of</span><span class="seg" id="rainkind"></span></span>
+        <button class="btn" id="loopbtn" aria-pressed="true">loop: each dream sinks back in</button>
+      </div>
+      <div class="stats" id="status"></div>
+      <a href="/lab" style="color:var(--dim);font-size:13px">open the lab view</a>
+    </div>
+  </details>
+  <button id="sndbtn" aria-label="Sound" aria-pressed="false" title="Sound (M)"></button>
+  <button id="eyebtn" aria-label="How the pond dreams: the live processes and the maths" aria-haspopup="dialog">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2.5 16c3.4-5.6 8-8.4 13.5-8.4S26.1 10.4 29.5 16c-3.4 5.6-8 8.4-13.5 8.4S5.9 21.6 2.5 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="16" cy="16" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".8"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="18.3" cy="13.6" r=".9" fill="#fff" opacity=".9"/></svg>
+  </button>
+  <dialog id="how" aria-labelledby="howtitle">
+    <button class="x" id="howclose" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <header class="hhead">
+      <h1 id="howtitle">How the pond dreams</h1>
+      <div class="seg" role="tablist" aria-label="Sections" aria-orientation="vertical">
+        <span class="thumb" aria-hidden="true"></span>
+        <button role="tab" id="t-over" aria-controls="p-over" aria-selected="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.2"/></svg><span>Overview</span></button>
+        <button role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h3.5l2-5 3 10 2-5H18"/></svg><span>Live</span></button>
+        <button role="tab" id="t-dreams" aria-controls="p-dreams" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7.5" cy="8" r="1.6"/><path d="M3 15l4.5-4.5 3 3 2-2 4.5 4"/></svg><span>Dreams</span></button>
+        <button role="tab" id="t-math" aria-controls="p-math" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4H5l5.5 6L5 16h10"/></svg><span>Maths</span></button>
+        <button role="tab" id="t-make" aria-controls="p-make" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3-8.5 8.5H5v-3z"/><path d="M11.5 5.5l3 3"/></svg><span>Making of</span></button>
+        <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="8.5" rx="5" ry="6"/><path d="M10 14.5V18M7 18h6"/></svg><span>Inspiration</span></button>
+        <button role="tab" id="t-lim" aria-controls="p-lim" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"/><path d="M10 8.5v4M10 14.6v.4"/></svg><span>Limits</span></button>
+      </div>
+      <p class="side-note">Everything here is live or comes from a logged result file.</p>
+    </header>
+    <section class="panel" role="tabpanel" id="p-over" aria-labelledby="t-over">
+      <p class="lede">Rain falls on the water in the uruli. A camera reads only the moving surface, and those numbers become the starting noise of an image model. The picture appears on the mirror, the rain washes it down, and its drips fall back into the water that made it.</p>
+      <p class="muted">Everything on this page is live. The numbers below change as the water moves.</p>
+      <div class="hfig" role="group" aria-label="Pipeline diagram, live">
+      <svg viewBox="0 0 700 340" role="img" aria-labelledby="hf1t">
+        <title id="hf1t">The loop: rain, water, camera, randomness check, image model, mirror, drips, back to the water</title>
+        <defs><marker id="hah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+        <g id="hboxes"></g>
+        <path class="ar" d="M613 94V157" marker-end="url(#hah)"/><path class="ar" d="M538 192H515" marker-end="url(#hah)"/><path class="ar" d="M362 192H339" marker-end="url(#hah)"/>
+        <path class="ar" d="M261 160V97" marker-end="url(#hah)"/>
+        <text class="s" x="252" y="124" text-anchor="end">drips fall back in</text><text class="s" x="252" y="140" text-anchor="end">brighter paint, heavier drop</text>
+        <path class="ar" d="M595 224V267" marker-end="url(#hah)"/><path class="ar" d="M631 270V227" marker-end="url(#hah)"/>
+        <text class="s" x="586" y="252" text-anchor="end">the picture</text><text class="s" x="640" y="252">next words</text>
+      </svg>
+      <div class="hleg">
+        <span class="key"><span class="sw f"></span>Pretrained model, frozen</span>
+        <span class="key"><span class="sw o"></span>Measured live, from the water or the picture</span>
+        <span class="key"><span class="sw p"></span>Physics, no model</span>
+      </div>
+    </div>
+    </section>
+    <section class="panel" role="tabpanel" id="p-live" aria-labelledby="t-live" hidden>
+      <div class="pics" id="pics">
+        <figure><canvas id="pic-dream" width="192" height="192"></canvas><figcaption>The dream, as the image model made it</figcaption></figure>
+        <figure><canvas id="pic-mirror" width="147" height="192"></canvas><figcaption>The mirror now, rain and runs</figcaption></figure>
+        <figure><canvas id="pic-dye" width="192" height="192"></canvas><figcaption>Colour in the water, seen from above</figcaption></figure>
+      </div>
+      <figure class="chart"><figcaption><b>Is the water random?</b> ρ<sub>max</sub> of each noise layer, last 60 seconds. A picture needs all four inside the green band.</figcaption>
+        <svg id="ch-rand" viewBox="0 0 720 210" role="img" aria-label="Live chart of the randomness score of the four noise layers"></svg>
+        <div class="hleg" id="lg-rand"></div></figure>
+      <figure class="chart"><figcaption><b>Water steps per second</b>, last 60 seconds</figcaption>
+        <svg id="ch-sps" viewBox="0 0 720 120" role="img" aria-label="Live chart of water simulation speed"></svg></figure>
+      <div class="tablewrap"><table id="livetab"><tbody></tbody></table></div>
+      <figure class="hnoise"><div class="tiles" id="tiles"></div><figcaption class="small muted">What the camera reads, four layers 16 steps apart, as the image model receives them.</figcaption></figure>
+    </section>
+    <section class="panel" role="tabpanel" id="p-dreams" aria-labelledby="t-dreams" hidden>
+      <p class="lede">Every picture the water has made since this page opened, newest first. Nothing is kept after the page closes.</p>
+      <div class="dreams" id="dreamgrid"></div>
+    </section>
+    <section class="panel" role="tabpanel" id="p-math" aria-labelledby="t-math" hidden>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>Rain</h3><p>Drop k lands at a point from the R2 sequence, so the rain covers the water evenly with no random numbers.</p>
+          <p class="eq">x<sub>k</sub> = frac(0.5 + k/g), y<sub>k</sub> = frac(0.5 + k/g²), g = 1.3247 (the plastic number)</p>
+          <p class="eq">u ← u − a·exp(−r²/2σ²), σ = 2.5 px, a = 0.7</p><span class="tag p">no model</span></div></li>
+        <li><span class="n">2</span><div><h3>Water</h3><p>The surface height u moves by the damped wave equation on a 640 × 640 grid with still edges.</p>
+          <p class="eq">u<sup>t+1</sup> = d · (2u<sup>t</sup> − u<sup>t−1</sup> + c²∇²u<sup>t</sup>), c² = 0.25, d = 0.9993</p>
+          <p class="eq">∇²u = u<sub>E</sub> + u<sub>W</sub> + u<sub>N</sub> + u<sub>S</sub> − 4u</p><span class="tag p">no model</span></div></li>
+        <li><span class="n">3</span><div><h3>Camera</h3><p>A camera above reads the surface under an overhead light, so brightness depends on how steep the water is, not which way it tilts. It reads every 10 px into a 64 × 64 grid, four times, 16 steps apart.</p>
+          <p class="eq">g<sub>x</sub> = K(u<sub>x+1</sub> − u<sub>x−1</sub>), g<sub>y</sub> = K(u<sub>y+1</sub> − u<sub>y−1</sub>), K = 7, n<sub>z</sub> = 1/√(1 + g<sub>x</sub>² + g<sub>y</sub>²), brightness = f(n<sub>z</sub>)</p><span class="tag o">measured live</span></div></li>
+        <li><span class="n">4</span><div><h3>Make it Gaussian</h3><p>Each layer is ranked and mapped onto the bell curve. Ties share their average rank.</p>
+          <p class="eq">z<sub>i</sub> = Φ<sup>−1</sup>((rank<sub>i</sub> − 0.5) / n)</p><span class="tag o">measured live</span></div></li>
+        <li><span class="n">5</span><div><h3>Is it random?</h3><p>For each layer, the largest correlation between the layer and itself shifted by 1 to 8 cells, across, down and along both diagonals. Perfectly random numbers on a 64 grid give 0.037 typically and 0.052 at most in 95 of 100 grids (300 simulated grids). A picture is made only when all four layers are inside that line.</p>
+          <figure class="chart"><figcaption>Where the line comes from: the same score on perfectly random grids of each size (median and 95th percentile, joy_chance_max4_table.json). Ours is 64.</figcaption>
+            <svg id="ch-chance" viewBox="0 0 640 220" role="img" aria-label="Chart of the chance line against grid size"></svg></figure>
+          <p class="eq">ρ<sub>max</sub> = max<sub>lag 1..8, 4 directions</sub> |corr(z, shift(z))| ≤ 0.052</p><span class="tag o">measured live</span></div></li>
+        <li><span class="n">6</span><div><h3>Image model</h3><p>The four layers are the starting noise x<sub>T</sub> (4 × 64 × 64) of Stable Diffusion 1.5 (Realistic Vision 5.1 weights, ft MSE decoder). DDIM with η = 0 is deterministic, so the same water and the same words always give the same picture.</p>
+          <p class="eq">ε̂ = ε(x<sub>t</sub>, ∅) + w · (ε(x<sub>t</sub>, words) − ε(x<sub>t</sub>, ∅)), w = 6.5, 20 steps</p><span class="tag f">SD 1.5, frozen</span></div></li>
+        <li><span class="n">7</span><div><h3>Mirror</h3><p>Each new picture rises in the glass like slow oil, from the bottom up, and then the oil clears into the picture, which rests as wet paint. Rain drops are clear lenses that show the painting small and upside down. Paint runs down only where the glass is wet, so the drips have clean edges.</p>
+          <p class="eq">c(x, y) ← c(x, y − v), v = min(1.8, 1.6w) where w ≥ 0.08, wetness w ← 0.985 w each frame</p><span class="tag p">no model</span></div></li>
+        <li><span class="n">8</span><div><h3>Drips close the loop</h3><p>A drop that runs off the bottom of the glass carries the paint colour measured where it leaves. It falls, lands as a ripple and spreads its colour into the water. Its weight comes from the paint, so the picture shapes the next noise.</p>
+          <p class="eq">a = 0.2 + 0.35 · luminance(paint), luminance = 0.2126R + 0.7152G + 0.0722B</p><span class="tag o">measured from the picture</span></div></li>
+        <li><span class="n">9</span><div><h3>The eye chooses the next words</h3><p>CLIP looks at the picture and ranks fixed word lists for subject, place, style and light. The next dream keeps the place, style and light, and takes the closest subject not dreamt in the last six.</p>
+          <p class="eq">score(word) = cos(CLIP<sub>image</sub>(picture), CLIP<sub>text</sub>("a picture of " + word))</p><span class="tag f">CLIP ViT-B/32, frozen</span></div></li>
+        <li><span class="n">10</span><div><h3>Colour of the water</h3><p>The water slowly takes on a dark version of the dream's main colours, found by k-means on a 48 × 48 copy of the picture, weighted by share and saturation.</p>
+          <p class="eq">k = 4, 10 rounds, start at the 12.5, 37.5, 62.5, 87.5 percent brightness points</p><span class="tag o">measured from the picture</span></div></li>
+      </ol>
+    </section>
+    <section class="panel" role="tabpanel" id="p-make" aria-labelledby="t-make" hidden>
+      <p class="lede">How the garden became one painting. Every picture here is a real step, made on this laptop with the same image model that dreams in the mirror.</p>
+      <ol class="making">
+        <li><img loading="lazy" src="making/1_layout.png" alt="Our layout render: the mirror and the bowl on an earlier painted backdrop"><div><h3>1 · Our own layout</h3><p>The live mirror and the bronze bowl, placed on an earlier painted backdrop. It looked pasted together, so it became only the starting picture.</p></div></li>
+        <li><img loading="lazy" src="making/2_options.png" alt="Six repaintings of the layout"><div><h3>2 · Six repaintings</h3><p>The same model repainted the whole layout as one painting, image to image, with three seeds and two strengths. Seed 21 at strength 0.62 was chosen.</p></div></li>
+        <li><img loading="lazy" src="making/3_chosen.png" alt="The chosen painting at full size"><div><h3>3 · Painted again, sharper</h3><p>The chosen one, enlarged 1.4 times and repainted lightly (strength 0.3) to 1072 × 672 pixels. The glass and the water were then found in it by their dark colour, so the live parts sit exactly where the painting has them.</p></div></li>
+        <li><img loading="lazy" src="making/4_widen_rejected.png" alt="A rejected widening with a copied tea set and an arch"><div><h3>4 · A widening that failed</h3><p>To fill wide screens, the sides were painted on. The first try copied the tea set and grew an arch and a red seal. Rejected.</p></div></li>
+        <li><img loading="lazy" src="making/5_final.png" alt="The final widened painting"><div><h3>5 · The final garden</h3><p>Sides repainted from soft colour with a landscape only prompt, the tea set taken out, soft seams. The centre pixels, the mirror and the bowl, were never changed.</p></div></li>
+      </ol>
+    </section>
+    <section class="panel" role="tabpanel" id="p-insp" aria-labelledby="t-insp" hidden>
+      <div class="crops"><figure><canvas data-crop="596,0,300,420" width="300" height="420"></canvas><figcaption>The mirror</figcaption></figure>
+        <figure><canvas data-crop="540,396,412,230" width="412" height="230"></canvas><figcaption>The uruli</figcaption></figure>
+        <figure><canvas data-crop="0,40,520,420" width="520" height="420"></canvas><figcaption>The garden</figcaption></figure></div>
+      <div class="insp">
+        <section><h2>Aranmula kannadi</h2><p>Kannadi is Malayalam for mirror. In Aranmula, Kerala, mirrors are cast from an alloy of copper and tin and polished by hand until the metal itself reflects, with no glass in front. The piece takes its name and its gold from them.</p></section>
+        <section><h2>The uruli</h2><p>A wide, shallow bell metal vessel from Kerala, often filled with water and floating flowers at a doorway. Here its water is the instrument. Rain on it is the only source of chance.</p></section>
+        <section><h2>Gongbi landscape</h2><p>Careful fine line Chinese painting, with mineral greens and soft mist. The garden around the mirror is made in this manner by the same image model that dreams in the mirror.</p></section>
+      </div>
+      <h2>Three thoughts about water and images</h2>
+      <div class="thoughts">
+        <blockquote><p>Narcissus fell in love with an image on a pond, and could not leave it.</p><cite>after Ovid, Metamorphoses, book 3</cite></blockquote>
+        <blockquote><p>The flowing river never stops, and yet the water is never the same.</p><cite>after Kamo no Chōmei, Hōjōki, 1212</cite></blockquote>
+        <blockquote><p>The whole moon and the whole sky rest in one drop of water.</p><cite>after Dōgen, Genjōkōan, 1233</cite></blockquote>
+      </div>
+      <p class="muted">Here the water does not only hold an image. It makes one, keeps it for a while on the mirror, and takes it back.</p>
+    </section>
+    <section class="panel" role="tabpanel" id="p-lim" aria-labelledby="t-lim" hidden>
+      <figure class="chart"><figcaption><b>Do the drips spoil the noise?</b> The test from joy_ripple_drips_check.json: 3 ponds × 4 layers per setting. Each dot is one layer. The rule, set before the test, asked for 11 of 12 inside the line. Both drip settings failed it, and so did rain alone.</figcaption>
+        <svg id="ch-drips" viewBox="0 0 640 200" role="img" aria-label="Dot chart of the drips check"></svg></figure>
+      <ul class="plain">
+        <li>The eye only chooses from its word lists. It cannot write a new sentence.</li>
+        <li>What you see of the water (colours, fish, lotus, the mirror's reflection) is drawn for the eye. The camera that makes the noise reads only the bare surface height.</li>
+        <li>Drips and fish touches add small drops at chosen places. A test with its rules set first (joy_ripple_drips_check.py) failed. With drips, 9 of 12 noise layers passed the randomness line, against 7 of 12 for rain alone, and the rule asked for 11. So the drips are not shown to be harmless, and every picture still waits for all four layers to be inside the line.</li>
+        <li>On this laptop one picture takes about 7 seconds. The image model is a 2023 class model, not the best available.</li>
+      </ul>
+    </section>
+  </dialog>
+</main>
+<script>
+{
+"use strict";
+// Every Drop a Picture (draft, CVPR 2027 Art Gallery, Piece B).
+// The water: 2D damped wave equation, 640 x 640 pond, still edges, drops from clicks or from
+// "rain" placed by the R2 low discrepancy sequence. No random numbers anywhere.
+// The noise: the water as a camera reads it under a light from straight ABOVE (a side light made the
+// noise lean one way; checked 15 Dec 2026, feasibility/joy_ripple_light_check.py), sampled on a 64 x 64
+// grid (every 10 px). Four layers = four moments of the water, 16 simulation steps apart
+// (frames that far apart are close to unrelated). Each layer is rank Gaussianized.
+// The picture: the 4 x 64 x 64 noise is sent to joy_ripple_server.py on this machine, which
+// uses it as the ONLY starting noise of an unchanged Stable Diffusion 1.5 class model with a
+// deterministic sampler (DDIM, eta 0). Same water, same prompt, same picture.
+// Shapes: drops of 3 sizes, rings, straight wave fronts at any angle, bursts of many drops (rain cycles them).
+// Loop: each picture falls back into the water and melts into the noise for the next one.
+
+const REC = new URLSearchParams(location.search).has("record");   // the documentation film, recorded frame by frame (joy_film.py)
+window.__sndLog = []; window.__marks = [];
+const mark = name => { if (REC && window.__recT !== undefined) window.__marks.push([+window.__recT.toFixed(2), name]); };
+if (REC) {   // the film's clock is virtual, the model's answer takes real time: the recorder pauses while a request is out
+  window.__inflight = 0;   // (joy_film.py reads this), then the answer is held until the film has run as long as the answer really took
+  const realFetch = window.fetch.bind(window), wall = () => new Date().getTime();   // new Date() still reads the wall clock
+  // gentime: hold a picture this long in film time instead of the wall time it took, used when recording slows the shared GPU
+  const GENTIME = +(new URLSearchParams(location.search).get("gentime") || 0) * 1000;
+  window.fetch = async (...args) => {
+    const v0 = performance.now(), w0 = wall(); window.__inflight++;
+    let res; try { res = await realFetch(...args); await res.clone().arrayBuffer(); } finally { window.__inflight--; }
+    const took = wall() - w0, hold = GENTIME && String(args[0]).includes("/generate") ? GENTIME : took; await new Promise(ok => { const chk = () => performance.now() - v0 >= hold ? ok() : requestAnimationFrame(chk); chk(); });
+    mark(`answer ${String(args[0])} ${(took / 1000).toFixed(1)} s, held ${(hold / 1000).toFixed(1)} s`); return res;
+  };
+}
+const N = 640, C2 = 0.25, DAMP = 0.9993, SIGMA = 2.5, G = 64, S = N / G, LAYERS = 4, LAYER_GAP = 16;
+// The wave grid can be shared with helper threads (Web Workers), so the step below runs on several CPU cores at once. That needs
+// shared memory, which browsers allow only on a cross origin isolated page (joy_ripple_server.py sends the COOP and COEP headers).
+// Every core runs the same arithmetic on its own rows, so the water is bit for bit the same as on one core. Without isolation,
+// or if a helper fails, it all runs on the page's own thread as before.
+const WAVE_ASK = new URLSearchParams(location.search).get("helpers");   // ?helpers=0 runs it all on one core (for comparison)
+const WAVE_HELPERS = self.crossOriginIsolated && typeof SharedArrayBuffer === "function"
+  ? Math.max(0, Math.min(8, WAVE_ASK !== null ? +WAVE_ASK || 0 : Math.min(4, (navigator.hardwareConcurrency || 2) - 2))) : 0;
+const waveBuf = [0, 1, 2].map(() => new Float32Array(WAVE_HELPERS ? new SharedArrayBuffer(N * N * 4) : new ArrayBuffer(N * N * 4)));
+let u = waveBuf[0], up = waveBuf[1], un = waveBuf[2], wu = 0, wp = 1, wn = 2;   // wu, wp, wn: which buffer plays which part
+const lum = new Float32Array(N * N);
+const water = document.getElementById("water"), wctx = water.getContext("2d");
+const img = wctx.createImageData(N, N);
+const statsEl = document.getElementById("stats"), statusEl = document.getElementById("status");
+const picture = document.getElementById("picture"), lineEl = document.getElementById("line");
+
+const R = Math.ceil(SIGMA * 3);
+function drop(cx, cy, amp) {
+  const x0 = Math.max(1, Math.floor(cx - R)), x1 = Math.min(N - 2, Math.ceil(cx + R));
+  const y0 = Math.max(1, Math.floor(cy - R)), y1 = Math.min(N - 2, Math.ceil(cy + R));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++)
+    u[y * N + x] -= amp * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * SIGMA * SIGMA));
+}
+const G2 = 1.32471795724474602596, A1 = 1 / G2, A2 = 1 / (G2 * G2);   // R2 sequence (Roberts 2018): positions
+const G3 = 1.22074408460575947536, B1 = 1 / G3, B2 = 1 / (G3 * G3);   // R3 sequence: size and angle, also fixed
+// Shapes (same recipe as feasibility/joy_ripple_shapes_check.py). a in [0,1) sets the size, b in [0,1) the angle.
+// Every edge is at least 2.5 px soft, so the grid never rings.
+function stampAt(cx, cy, w, f) {   // add f(dx, dy) inside a (2w+1) square around (cx, cy)
+  const x0 = Math.max(1, Math.floor(cx - w)), x1 = Math.min(N - 2, Math.ceil(cx + w));
+  const y0 = Math.max(1, Math.floor(cy - w)), y1 = Math.min(N - 2, Math.ceil(cy + w));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) u[y * N + x] -= f(x - cx, y - cy);
+}
+function shape(cx, cy, kind, a, b, amp) {
+  if (kind === "drop") {                               // a round drop, radius 2.5, 4 or 6 px
+    const s = [2.5, 4, 6][Math.min(2, Math.floor(a * 3))], k = amp * 2.5 / s;
+    stampAt(cx, cy, 3 * s + 1, (dx, dy) => k * Math.exp(-(dx * dx + dy * dy) / (2 * s * s)));
+  } else if (kind === "ring") {                        // a circle of water, radius 12 to 40 px
+    const R0 = 12 + 28 * a;
+    stampAt(cx, cy, R0 + 9, (dx, dy) => { const d = Math.hypot(dx, dy) - R0; return amp * 0.5 * Math.exp(-d * d / 12.5); });
+  } else if (kind === "line") {                        // a straight wave front, 60 to 160 px long, at angle b x 180 degrees
+    const Lh = (60 + 100 * a) / 2, th = Math.PI * b, c = Math.cos(th), sn = Math.sin(th);
+    stampAt(cx, cy, Lh + 9, (dx, dy) => { const al = dx * c + dy * sn, ac = -dx * sn + dy * c, q = al / Lh;
+      const taper = Math.max(0, 1 - q * q * q * q); return amp * 0.6 * taper * Math.exp(-ac * ac / 12.5); });
+  } else if (kind === "many") {                        // six small drops in a circle around the point
+    for (let j = 0; j < 6; j++) { const ang = 2 * Math.PI * (j / 6 + b), rr = 10 + 20 * a;
+      shape(Math.min(N - 12, Math.max(12, cx + rr * Math.cos(ang))), Math.min(N - 12, Math.max(12, cy + rr * Math.sin(ang))), "drop", 0, 0, amp * 0.6); }
+  }
+}
+// Rain uses only the two kinds that passed the chance check one by one (feasibility/joy_shape_*.json, 15 Dec 2026):
+// small drops 4 of 4 layers inside chance, bursts of small drops 4 of 4. Rings, straight fronts and wider drops
+// failed (0 or 1 of 4): they make organised, long waves. They stay as touch shapes, and pictures wait for clean water.
+let rainIndex = 0, rainKind = "drops";
+function rainDrop() {
+  rainCount++; if (rainCount % 4 === 0) Snd.rain();
+  rainIndex++;
+  const k = rainIndex, x = ((0.5 + k * A1) % 1) * (N - 40) + 20, y = ((0.5 + k * A2) % 1) * (N - 40) + 20;
+  if (rainKind === "drops") shape(x, y, "drop", 0, 0, 0.7);
+  else shape(x, y, "many", (0.5 + k * B1) % 1, (0.5 + k * B2) % 1, 0.7);
+  inkRain(x, y, k);
+}
+function waveRows(a, b, c, y0, y1) {                             // the wave equation on rows y0 .. y1 - 1 (a = u, b = previous u, c = next u)
+  for (let y = y0; y < y1; y++) { const r = y * N, e = r + N - 1;
+    for (let i = r + 1; i < e; i++) c[i] = (2 * a[i] - b[i] + C2 * (a[i - 1] + a[i + 1] + a[i - N] + a[i + N] - 4 * a[i])) * DAMP; }
+}
+const WAVE_SRC = `onmessage = e => { const { bufs, ctl, N, C2, DAMP, y0, y1 } = e.data, B = bufs.map(b => new Float32Array(b)); let gen = 0;
+  postMessage("ready");
+  for (;;) { let k = 0; while (Atomics.load(ctl, 0) === gen && ++k < 20000) {}   // the next step usually follows at once: spin a moment
+    Atomics.wait(ctl, 0, gen); gen = Atomics.load(ctl, 0);                         // then sleep until it comes
+    const a = B[ctl[2]], b = B[ctl[3]], c = B[ctl[4]];
+    for (let y = y0; y < y1; y++) { const r = y * N, e = r + N - 1;
+      for (let i = r + 1; i < e; i++) c[i] = (2 * a[i] - b[i] + C2 * (a[i - 1] + a[i + 1] + a[i - N] + a[i + N] - 4 * a[i])) * DAMP; }
+    Atomics.add(ctl, 1, 1); } };`;
+let waveCtl = null, waveWorkers = [], waveReady = 0, waveMainRows = N - 1;
+if (WAVE_HELPERS) {
+  try {
+    const ctl = new Int32Array(new SharedArrayBuffer(32)), url = URL.createObjectURL(new Blob([WAVE_SRC], { type: "text/javascript" }));
+    const parts = WAVE_HELPERS + 1, rows = N - 2, cut = k => 1 + Math.round(rows * k / parts);   // this thread takes the first band
+    waveMainRows = cut(1);
+    for (let k = 1; k < parts; k++) { const w = new Worker(url);
+      w.onmessage = () => { if (++waveReady === WAVE_HELPERS) waveCtl = ctl; };
+      w.onerror = () => waveStop();
+      w.postMessage({ bufs: waveBuf.map(f => f.buffer), ctl, N, C2, DAMP, y0: cut(k), y1: cut(k + 1) }); waveWorkers.push(w); }
+  } catch (e) { waveStop(); }
+}
+function waveStop() { waveCtl = null; waveWorkers.forEach(w => w.terminate()); waveWorkers = []; }
+let sampleDue = false;
+function samplePending() { if (sampleDue) { sampleDue = false; sampleLayer(); } }
+function step() {
+  if (waveCtl) {
+    waveCtl[2] = wu; waveCtl[3] = wp; waveCtl[4] = wn; Atomics.store(waveCtl, 1, 0); Atomics.add(waveCtl, 0, 1); Atomics.notify(waveCtl, 0);
+    waveRows(u, up, un, 1, waveMainRows); samplePending();    // the last step's look, while the helpers finish this one
+    let spins = 0;                                               // the helpers take well under a millisecond; a count, not a clock (the film pauses the clock)
+    while (Atomics.load(waveCtl, 1) < WAVE_HELPERS) if (++spins > 3e8) { waveStop(); waveRows(u, up, un, 1, N - 1); break; }
+  } else { samplePending(); waveRows(u, up, un, 1, N - 1); }
+  const t = up; up = u; u = un; un = t; const ti = wp; wp = wu; wu = wn; wn = ti;
+}
+function nrm(v) { const m = Math.hypot(...v); return v.map(a => a / m); }
+const L = nrm([0.35, 0.45, 0.82]), H = nrm([L[0], L[1], L[2] + 1]);
+// What you SEE is a layer of colour in the pond that behaves like dye in water: it is carried by currents (advection by
+// a divergence free flow made from the water's own waves) and slowly spreads and mixes (diffusion).
+// Life of a dream: REVEAL (each raindrop lets a soft cloud of the new picture's colour seep in) -> SHOWN (the picture
+// rests under the rippling surface) -> DISSOLVE (its colours disperse, swirl and blend into each other) -> next REVEAL.
+// The camera that makes the NOISE never sees this layer: it reads only the water surface under an overhead light (lumAt).
+const CN = 320, SC = CN / N;                                      // the ink layer is 320 x 320 (half the pond grid)
+const col = new Uint8ClampedArray(CN * CN * 4), colTmp = new Uint8ClampedArray(CN * CN * 4), isNew = new Uint8Array(CN * CN);
+for (let i = 0; i < CN * CN; i++) { col[i * 4] = 8; col[i * 4 + 1] = 20; col[i * 4 + 2] = 26; col[i * 4 + 3] = 255; }
+let phaseClock = 0;                                              // real time, so the mirror holds each dream long enough to see
+let newPic = null, phase = "empty", newCount = 0, phaseAt = 0, settleFrames = 0;
+const inDisc = new Uint8Array(CN * CN); let discArea = 0;            // only the round, visible part of the pond counts
+for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) if ((x - CN / 2 + 0.5) ** 2 + (y - CN / 2 + 0.5) ** 2 < (CN / 2) ** 2) { inDisc[y * CN + x] = 1; discArea++; }
+// ---- the pond (main view): the same water in 3D, a garden pond seen from the front and a little above (WebGL2) ----
+// Surface: a 160 x 160 mesh lifted by the real wave heights u (clamped and smoothed), lit like water (Fresnel sky, sun glints).
+// Under it: the dream's colours dispersing (ink layer) with koi swimming through them, bent by the waves. On it: lily pads and
+// lotus flowers riding the waves. Display only: the camera that makes the noise still reads the bare surface u (lumAt).
+const side = document.getElementById("side"), gl = side.getContext("webgl2", { antialias: true });
+// koi and lily pads are drawn PS times finer than the ink layer (same shapes, same CN units), so they stay crisp when shown large
+const PS = 2, dyeCv = document.createElement("canvas"); dyeCv.width = dyeCv.height = CN; const dc = dyeCv.getContext("2d");
+const pondCv = document.createElement("canvas"); pondCv.width = pondCv.height = CN * PS; const pc = pondCv.getContext("2d");
+const padCv = document.createElement("canvas"); padCv.width = padCv.height = CN * PS; const qc = padCv.getContext("2d");
+pc.imageSmoothingQuality = "high";
+const dye = new ImageData(col, CN, CN);                         // shares the ink layer's memory, no copy
+// koi: smooth wandering paths (sums of sines, nothing random); the body follows the path the head just swam
+const KOI = [                                                    // kohaku, showa, yamabuki, orange ogon, platinum
+  { w: [0.21, 0.17, 0.43], ph: 0.0, base: "#f1ede4", fin: "#f4f1ea", spots: [[1, 0.2, 0.9, "#d4421c"], [3, -0.3, 1.0, "#d4421c"], [5, 0.3, 0.8, "#d4421c"]] },
+  { w: [0.15, 0.23, 0.37], ph: 2.1, base: "#1c1a19", fin: "#2a2725", spots: [[1, -0.2, 0.9, "#d8501f"], [3, 0.3, 0.8, "#efe9df"], [4, -0.3, 0.9, "#d8501f"], [7, 0.2, 0.7, "#efe9df"]] },
+  { w: [0.19, 0.13, 0.51], ph: 4.0, base: "#e3a531", fin: "#f0c25a", spots: [[2, 0, 0.6, "#f0be4c"]] },
+  { w: [0.12, 0.19, 0.29], ph: 1.1, base: "#e2661e", fin: "#ee8a3e", spots: [[4, 0, 0.6, "#ee7c2e"]] },
+  { w: [0.17, 0.11, 0.33], ph: 5.3, base: "#e8e6e0", fin: "#f2f1ee", spots: [] }];
+const PROF = [5.0, 6.3, 6.9, 7.0, 6.7, 6.1, 5.1, 4.2, 3.4, 2.6, 2.0, 1.4];
+function koiAt(k, t) {
+  const a = k.ph; let x = 0.33 * Math.sin(t * k.w[0] + a) + 0.07 * Math.sin(t * k.w[2] + 2 * a), y = 0.33 * Math.sin(t * k.w[1] + 1.7 * a) + 0.07 * Math.cos(t * k.w[2] * 1.3 + a);
+  const r = Math.hypot(x, y); if (r > 0.36) { x *= 0.36 / r; y *= 0.36 / r; }
+  return [(0.5 + x) * CN, (0.5 + y) * CN];
+}
+function drawKoi(t) {                                            // each koi: one smooth body outline, its own pattern, shaded edges
+  pc.save(); pc.filter = `blur(${0.45 * PS}px)`;
+  KOI.forEach((k, ki) => {
+    const sp = [koiAt(k, t)]; let tau = 0;                         // walk back along the path the head just swam
+    while (sp.length < PROF.length && tau < 12) { tau += 0.02; const p = koiAt(k, t - tau), q = sp[sp.length - 1];
+      if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= 3.7) sp.push(p); }
+    while (sp.length < PROF.length) sp.push(sp[sp.length - 1]);
+    const pts = sp.map((p, i) => { const q = sp[Math.max(0, i - 1)], r = sp[Math.min(sp.length - 1, i + 1)];
+      let dx = q[0] - r[0], dy = q[1] - r[1]; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+      const wag = Math.sin(t * 5.5 + ki - i * 0.55) * i * 0.32;     // the tail swings
+      return [p[0] - dy * wag, p[1] + dx * wag, dx, dy]; });
+    const W = i => PROF[i] * 0.72, Lp = pts.map((p, i) => [p[0] - p[3] * W(i), p[1] + p[2] * W(i)]), Rp = pts.map((p, i) => [p[0] + p[3] * W(i), p[1] - p[2] * W(i)]);
+    const tl = pts[pts.length - 1], ta = Math.atan2(-tl[3], -tl[2]), hd = pts[0];
+    pc.globalAlpha = 0.5; pc.fillStyle = k.fin;                    // fins: thin, see-through, under the body
+    for (const s of [-0.5, 0.5]) { pc.beginPath(); pc.ellipse(tl[0] - tl[2] * 7, tl[1] - tl[3] * 7, 9.5, 3.4, ta + s, 0, 7); pc.fill(); }
+    const fp = pts[2]; for (const s of [-1, 1]) { pc.beginPath(); pc.ellipse(fp[0] - fp[3] * s * 8, fp[1] + fp[2] * s * 8, 5.5, 2.4, Math.atan2(fp[3], fp[2]) + s * 1.0, 0, 7); pc.fill(); }
+    pc.globalAlpha = 0.9;
+    pc.beginPath(); pc.moveTo(Lp[0][0], Lp[0][1]);
+    for (let i = 1; i < pts.length; i++) pc.quadraticCurveTo(Lp[i - 1][0], Lp[i - 1][1], (Lp[i - 1][0] + Lp[i][0]) / 2, (Lp[i - 1][1] + Lp[i][1]) / 2);
+    pc.lineTo(tl[0] - tl[2] * 2, tl[1] - tl[3] * 2);
+    for (let i = pts.length - 1; i > 0; i--) pc.quadraticCurveTo(Rp[i][0], Rp[i][1], (Rp[i][0] + Rp[i - 1][0]) / 2, (Rp[i][1] + Rp[i - 1][1]) / 2);
+    pc.lineTo(Rp[0][0], Rp[0][1]); pc.quadraticCurveTo(hd[0] + hd[2] * 7, hd[1] + hd[3] * 7, Lp[0][0], Lp[0][1]); pc.closePath();
+    pc.save(); pc.clip();
+    pc.fillStyle = k.base; pc.fillRect(0, 0, CN, CN);
+    for (const [i, side, rs, c] of k.spots) { const p = pts[i]; pc.fillStyle = c; pc.beginPath();
+      pc.ellipse(p[0] - p[3] * side * W(i), p[1] + p[2] * side * W(i), W(i) * rs * 1.4, W(i) * rs, Math.atan2(p[3], p[2]), 0, 7); pc.fill(); }
+    pc.globalAlpha = 0.35; pc.strokeStyle = "#0b0f10"; pc.lineWidth = 3.2; pc.stroke();          // rounder: darker towards the sides
+    pc.globalAlpha = 0.22; pc.strokeStyle = "#ffffff"; pc.lineWidth = 1.6; pc.beginPath();          // light along the back
+    pc.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < 8; i++) pc.lineTo(pts[i][0], pts[i][1]); pc.stroke();
+    pc.restore();
+  });
+  pc.restore();
+}
+// lily pads: uneven edges, each its own green, a split to the centre; the flowers are drawn standing up (drawLilies)
+const PADS = [[0.3, 0.40, 22, 1], [1.25, 0.36, 15, 0], [2.0, 0.41, 19, 0], [2.65, 0.33, 13, 1], [3.5, 0.40, 24, 0], [4.35, 0.37, 16, 1], [5.2, 0.41, 20, 0], [5.85, 0.30, 12, 0], [0.9, 0.18, 11, 0], [3.0, 0.43, 10, 0], [4.9, 0.27, 9, 0]];
+const PADCOL = [["#58893b", "#2f5f27"], ["#6b9440", "#3c6a2a"], ["#4d7d39", "#294f24"], ["#7a9a45", "#476d2c"]];
+function padPos(i, t) { const [a0, r0, R0] = PADS[i], R = R0 * 1.3, a = a0 + 0.04 * Math.sin(t * 0.05 + i);
+  return [CN / 2 + Math.cos(a) * r0 * CN, CN / 2 + Math.sin(a) * r0 * CN, R, i * 1.7 + 0.1 * Math.sin(t * 0.07 + i)]; }
+function drawPads(t) {
+  qc.clearRect(0, 0, CN, CN);
+  PADS.forEach((_, i) => {
+    const [x, y, R, rot] = padPos(i, t), [c0, c1] = PADCOL[i % 4];
+    const g = qc.createRadialGradient(x - R * 0.2, y - R * 0.2, 1, x, y, R); g.addColorStop(0, c0); g.addColorStop(1, c1);
+    qc.fillStyle = g; qc.beginPath(); qc.moveTo(x, y);
+    for (let k = 0; k <= 48; k++) { const b = rot + 0.2 + k / 48 * (2 * Math.PI - 0.4), rr = R * (1 + 0.035 * Math.sin(b * 5 + i) + 0.025 * Math.sin(b * 11 + 2 * i));
+      qc.lineTo(x + Math.cos(b) * rr, y + Math.sin(b) * rr); }
+    qc.closePath(); qc.fill();
+    qc.strokeStyle = i % 3 === 0 ? "rgba(140,50,40,.45)" : "rgba(30,50,20,.5)"; qc.lineWidth = 1; qc.stroke();   // some pads have a red rim
+    qc.strokeStyle = "rgba(170,210,130,.18)"; qc.lineWidth = 0.6;
+    for (let v = 1; v < 12; v++) { const b = rot + 0.2 + v * (2 * Math.PI - 0.4) / 12; qc.beginPath(); qc.moveTo(x, y);
+      qc.quadraticCurveTo(x + Math.cos(b + 0.08) * R * 0.5, y + Math.sin(b + 0.08) * R * 0.5, x + Math.cos(b) * R * 0.92, y + Math.sin(b) * R * 0.92); qc.stroke(); }
+  });
+}
+let drawSide = () => {}, pondPick = null, pondProject = null;
+if (gl) {
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; };
+  const HEAD = "#version 300 es\nprecision highp float;\nuniform sampler2D H, C, P, MI, FL; uniform mat4 M; uniform float hs; uniform vec3 eye, deepc;\n" +
+    "float hgt(vec2 q){ float a = 0.0; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) a += clamp(texture(H, q + vec2(i, j) * 0.0045).r, -0.4, 0.4); return a / 9.0; }\n" +
+    `vec3 room(vec3 P, vec3 R) {
+      vec3 env = vec3(0.70, 0.67, 0.64) * (0.8 + 0.2 * clamp(R.y, 0.0, 1.0));      // the pale misty sky of the painting
+      if (R.y < -0.02) { float t = (-0.362 - P.y) / R.y; vec2 f = P.xz + R.xz * t; float d = length(f);
+        return vec3(0.075, 0.045, 0.026) * (0.35 + 0.65 * smoothstep(0.7, 1.6, d)) * exp(-max(0.0, d - 1.6) * 0.8); }   // the wooden floor
+      if (R.z < -0.01) { float t = (-2.2 - P.z) / R.z; vec3 h = P + R * t; vec2 m = vec2(h.x / 0.36, (h.y - 0.80) / 0.48); float e = length(m);
+        if (e < 1.0) env = texture(MI, vec2(m.x * 0.5 + 0.5, 0.5 - m.y * 0.5)).rgb * 0.85;
+        else if (e < 1.3) { float ridge = 0.55 + 0.45 * sin(e * 70.0); env = vec3(0.80, 0.58, 0.22) * ridge * (0.75 + 0.25 * sin(atan(m.y, m.x) * 16.0)); }
+        }
+      return env; }
+`;
+  // The water reflects the room: a dark wall 2.2 behind the pond, the gilt mirror on it (its glass shows the dream canvas),
+  // and the warm lamp light around the mirror. Reflection follows Fresnel, so it is strongest far away (grazing view).
+  const pSurf = prog(HEAD + `in vec2 p; out vec2 uv; out vec3 wp;
+    void main(){ uv = p * 0.5 + 0.5; float h = hgt(uv) * hs; wp = vec3(p.x, h, p.y); gl_Position = M * vec4(wp, 1.0); }`,
+    HEAD + `in vec2 uv; in vec3 wp; out vec4 o;
+
+    void main(){ vec2 q = uv * 2.0 - 1.0; if (dot(q, q) > 1.0) discard;
+      float e = 1.0 / 640.0;
+      float hx = (hgt(uv + vec2(e, 0)) - hgt(uv - vec2(e, 0))) * hs / (4.0 * e), hz = (hgt(uv + vec2(0, e)) - hgt(uv - vec2(0, e))) * hs / (4.0 * e);
+      vec3 n = normalize(vec3(-hx * 0.32, 1.0, -hz * 0.32)), V = normalize(vec3(0.0, 0.3767, 0.9263)), L = normalize(vec3(-0.3, 0.6, -0.74));   // the painting's view and light
+      vec2 ruv = uv + n.xz * 0.012;
+      vec3 dye = texture(C, ruv).rgb;
+      float amt = clamp(length(dye - deepc) * 2.2, 0.0, 1.0);                       // dream colour or a fish here, else dark still water
+      vec3 base = mix(vec3(0.035, 0.06, 0.045) + deepc * 0.4, dye * 0.9, amt);
+      base *= 1.0 - 0.55 * smoothstep(0.62, 1.0, length(q));                       // the brass wall shades the edge
+      float fres = min(0.85, (0.02 + 0.98 * pow(1.0 - max(dot(n, V), 0.0), 5.0)) * 2.0);
+      vec3 R = reflect(-V, n);
+      float spec = pow(max(dot(R, L), 0.0), 300.0) * 0.45;
+      float shade = texture(P, uv + vec2(0.012, 0.018)).a;                          // pads shade the water just behind them
+      vec3 water = base * (1.0 - fres) * (1.0 - 0.4 * shade) + room(wp, R) * fres + spec;
+      vec4 pad = texture(P, uv);
+      vec3 pn = normalize(vec3(-hx * 0.2, 1.0, -hz * 0.2)), pR = reflect(-V, pn);
+      vec3 padc = pad.rgb * (0.62 + 0.45 * max(dot(pn, normalize(vec3(-0.2, 0.9, 0.3))), 0.0)) + pow(max(dot(pR, L), 0.0), 25.0) * 0.18 + room(wp, pR) * 0.08;
+      o = vec4(mix(water, padc, pad.a), 1.0); }`);
+  const grid = [], G2 = 160;
+  for (let j = 0; j < G2; j++) for (let i = 0; i <= G2; i++) for (const jj of [j, j + 1]) grid.push(i / G2 * 2 - 1, jj / G2 * 2 - 1);
+
+  const buf = (arr, p) => { const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); const loc = gl.getAttribLocation(p, "p"); gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0); return vao; };
+  const vSurf = buf(grid, pSurf);
+  // ---- the uruli: a wide, shallow bell metal vessel (lathe of a profile: inner wall, rolled lip, outer body, foot) ----
+  const prof = [[0.985, -0.06], [0.99, 0.0], [0.996, 0.045]];
+  for (let k = 0; k <= 22; k++) { const a = Math.PI - k / 22 * (Math.PI * 1.62); prof.push([1.05 + 0.055 * Math.cos(a), 0.075 + 0.055 * Math.sin(a)]); }   // the rolled lip
+  prof.push([1.07, 0.006], [1.092, -0.004], [1.104, -0.012], [1.106, -0.02], [1.098, -0.028],        // first raised ridge
+            [1.1, -0.045], [1.095, -0.07], [1.088, -0.092],                                               // a plain polished band
+            [1.096, -0.097], [1.1, -0.104], [1.096, -0.112], [1.082, -0.117],                            // second ridge
+            [1.07, -0.14], [1.045, -0.175], [1.0, -0.215], [0.92, -0.255], [0.8, -0.285], [0.68, -0.305],  // the body curving under
+            [0.66, -0.325], [0.665, -0.345], [0.655, -0.36], [0.5, -0.362]);                           // the foot ring
+  const bv = [], bi = [], SEG = 200;                               // interleaved position + normal
+  const pushVert = (x, y, z, nx, ny, nz) => { bv.push(x, y, z, nx, ny, nz); return bv.length / 6 - 1; };
+  for (let s = 0; s <= SEG; s++) { const th = s / SEG * 2 * Math.PI, c = Math.cos(th), sn = Math.sin(th);
+    prof.forEach(([r, y], k) => { const a = prof[Math.max(0, k - 1)], b = prof[Math.min(prof.length - 1, k + 1)];
+      let tr = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tr, ty) || 1; const nr = -ty / m, ny = tr / m;
+      pushVert(r * c, y, r * sn, nr * c, ny, nr * sn); }); }
+  const PL = prof.length;
+  for (let s = 0; s < SEG; s++) for (let k = 0; k < PL - 1; k++) { const a = s * PL + k, b = a + PL; bi.push(a, b, a + 1, a + 1, b, b + 1); }
+  for (const side of [1, -1]) {                                    // two handles: half rings standing out from the body
+    const base = bv.length / 6, cx = side * 1.14, cy = -0.06, R = 0.06, rr = 0.018, NU = 24, NV = 12;
+    for (let i = 0; i <= NU; i++) { const ph = -Math.PI / 2 + i / NU * Math.PI, ox = Math.cos(ph) * side, oy = Math.sin(ph);
+      for (let j = 0; j <= NV; j++) { const ps = j / NV * 2 * Math.PI, nx = Math.cos(ps) * ox, ny = Math.cos(ps) * oy, nz = Math.sin(ps);
+        pushVert(cx + ox * R + nx * rr, cy + oy * R + ny * rr, nz * rr * 1.6, nx, ny, nz); } }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = base + i * (NV + 1) + j, b = a + NV + 1; bi.push(a, b, a + 1, a + 1, b, b + 1); }
+  }
+  const pBrass = prog(HEAD + `in vec3 pos; in vec3 nrm; out vec3 wp; out vec3 wn;
+    void main(){ wp = pos; wn = nrm; gl_Position = M * vec4(pos, 1.0); }`,
+    HEAD + `in vec3 wp; in vec3 wn; out vec4 o;
+    void main(){ vec3 Nn = normalize(wn), V = normalize(eye - wp); if (dot(Nn, V) < 0.0) Nn = -Nn;
+      vec3 R = reflect(-V, Nn); float ang = atan(wp.z, wp.x), rad = length(wp.xz);
+      vec3 brass = vec3(0.86, 0.64, 0.30);
+      float n1 = sin(ang * 5.0 + wp.y * 23.0) * sin(ang * 11.0 - wp.y * 17.0 + 2.0) * sin(ang * 3.0 + 1.0);
+      float aged = 0.62 + 0.38 * smoothstep(-0.6, 0.6, n1);                                        // patches of darker, older metal
+      float band = step(-0.098, wp.y) * step(wp.y, -0.032) * step(1.09, rad);
+      float engr = band * smoothstep(0.2, 0.8, (0.5 + 0.5 * sin(ang * 96.0)) * (0.5 + 0.5 * sin(wp.y * 260.0 + sin(ang * 24.0) * 2.0)));
+      vec3 L1 = normalize(vec3(0.25, 0.75, 0.62)), L2 = normalize(vec3(-0.5, 0.5, -0.7));
+      float diff = max(dot(Nn, L1), 0.0);
+      float inside = step(rad, 1.009) * step(dot(Nn.xz, wp.xz), 0.0);                              // the inner wall faces the water, in shade
+      float spec = pow(max(dot(R, L1), 0.0), 90.0) * 1.3 + pow(max(dot(R, L1), 0.0), 12.0) * 0.18 + pow(max(dot(R, L2), 0.0), 30.0) * 0.3;
+      vec3 c = brass * aged * (0.08 + 0.55 * diff) + brass * room(wp, R) * 2.2 + spec * vec3(1.0, 0.82, 0.5) * (0.4 + 0.6 * aged);
+ c *= mix(1.0, 0.42, inside); c *= 0.6 + 0.4 * smoothstep(-0.36, -0.02, wp.y);
+      o = vec4(c, 1.0); }`);
+  const vBrass = gl.createVertexArray(); gl.bindVertexArray(vBrass);
+  const bvb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bvb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bv), gl.STATIC_DRAW);
+  const lp = gl.getAttribLocation(pBrass, "pos"), ln = gl.getAttribLocation(pBrass, "nrm");
+  gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 3, gl.FLOAT, false, 24, 12);
+  const bib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(bi), gl.STATIC_DRAW);
+  const nBrass = bi.length;
+  const pFloor = prog(HEAD + `in vec2 p; out vec3 wp; void main(){ wp = vec3(p.x * 6.0, -0.362, p.y * 6.0 - 1.0); gl_Position = M * vec4(wp, 1.0); }`,
+    HEAD + `in vec3 wp; out vec4 o;
+    float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
+    void main(){ float r = length(wp.xz - vec2(0.0, 0.06));                                             // only the uruli's shadow on the ground
+      float a = 0.6 * (1.0 - smoothstep(0.9, 1.55, r));
+      o = vec4(0.0, 0.0, 0.0, a); }`);
+  const vFloor = gl.createVertexArray(); gl.bindVertexArray(vFloor);
+  const fvb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fvb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const flp = gl.getAttribLocation(pFloor, "p"); gl.enableVertexAttribArray(flp); gl.vertexAttribPointer(flp, 2, gl.FLOAT, false, 0, 0);
+  // ---- the floor of the uruli: pebbles, seen through clear water (positions from R2, sizes and colours from R3) ----
+  const pebCv = document.createElement("canvas"); pebCv.width = pebCv.height = 512; const pq = pebCv.getContext("2d");
+  pq.fillStyle = "#4a3c2c"; pq.fillRect(0, 0, 512, 512); pq.filter = "blur(0.6px)";
+  const PEB = ["#8a7356", "#a68c6b", "#6e604f", "#9b9081", "#7c6a55", "#b59c78", "#5f554a", "#c2aa86"];
+  for (let k = 1; k <= 1400; k++) { const x = ((0.5 + k * A1) % 1) * 512, y = ((0.5 + k * A2) % 1) * 512, sz = 3 + 6 * ((0.5 + k * B1) % 1), c = PEB[(k * 7) % 8];
+    const g = pq.createRadialGradient(x - sz * 0.3, y - sz * 0.35, 0.5, x, y, sz); g.addColorStop(0, "rgba(255,240,215,.35)"); g.addColorStop(0.35, c); g.addColorStop(1, "#3a2f24");
+    pq.fillStyle = g; pq.beginPath(); pq.ellipse(x, y, sz, sz * (0.65 + 0.3 * ((0.5 + k * B2) % 1)), k, 0, 7); pq.fill(); }
+
+  const tex = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  const tH = tex(0), tC = tex(1), tP = tex(2), tM = tex(3), tF = tex(4);
+  gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tF); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pebCv);
+  const eye = [0, 8, 0.001], look = [0, 0, 0], f = 1 / Math.tan(7.2 * Math.PI / 180), asp = side.width / side.height, nr = 0.1, fr = 10;
+  const P = [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
+  const sub = (a, b) => a.map((v, i) => v - b[i]), nrm3 = a => { const m = Math.hypot(...a); return a.map(v => v / m); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const zA = nrm3(sub(eye, look)), xA = nrm3(cross([0, 1, 0], zA)), yA = cross(zA, xA);
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const Vm = [xA[0], yA[0], zA[0], 0, xA[1], yA[1], zA[1], 0, xA[2], yA[2], zA[2], 0, -dot3(xA, eye), -dot3(yA, eye), -dot3(zA, eye), 1];
+  const M = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let v = 0; for (let k = 0; k < 4; k++) v += P[k * 4 + r] * Vm[c * 4 + k]; M[c * 4 + r] = v; }
+  const uni = (p) => { gl.useProgram(p); for (const [n, i] of [["H", 0], ["C", 1], ["P", 2], ["MI", 3], ["FL", 4]]) gl.uniform1i(gl.getUniformLocation(p, n), i);
+    gl.uniformMatrix4fv(gl.getUniformLocation(p, "M"), false, M); gl.uniform1f(gl.getUniformLocation(p, "hs"), 0.03); gl.uniform3fv(gl.getUniformLocation(p, "eye"), eye); };
+  uni(pSurf); uni(pBrass); uni(pFloor);
+  gl.enable(gl.DEPTH_TEST);
+  // the water is drawn from straight above and squashed into the painted ellipse, so a pond point (X, Z) sits at
+  // (cx + X hx, cy + Z hy) on the canvas box, and a height Y above the water rises by Y cos(view) hx (view = 22.1 degrees)
+  const VIEW = 0.38622;
+  pondPick = (px, py) => {                                      // a pointer on the screen -> the point of the water under it
+    const r = side.getBoundingClientRect(), X = (px - r.left) / r.width * 2 - 1, Z = (py - r.top) / r.height * 2 - 1;
+    if (X * X + Z * Z > 1) return null; return [(X * 0.5 + 0.5) * N, (Z * 0.5 + 0.5) * N];
+  };
+  pondProject = (X, Z, Y = 0) => {                              // a point on or above the water -> where it is on the screen
+    const r = side.getBoundingClientRect();
+    return [r.left + (X * 0.5 + 0.5) * r.width, r.top + (Z * 0.5 + 0.5) * r.height - Y * Math.cos(VIEW) * r.width * 0.5];
+  };
+  drawSide = () => {
+    const t = performance.now() / 1000;
+    dc.putImageData(dye, 0, 0); pc.setTransform(1, 0, 0, 1, 0, 0); pc.drawImage(dyeCv, 0, 0, CN * PS, CN * PS);
+    pc.setTransform(PS, 0, 0, PS, 0, 0); qc.setTransform(PS, 0, 0, PS, 0, 0); drawKoi(t); drawPads(t);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tH); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, N, N, 0, gl.RED, gl.FLOAT, u);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tC); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pondCv);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tP); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, padCv);
+    gl.viewport(0, 0, side.width, side.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tM); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mcv);
+    gl.useProgram(pSurf); gl.uniform3fv(gl.getUniformLocation(pSurf, "deepc"), deepNow); gl.bindVertexArray(vSurf);
+    for (let j = 0; j < G2; j++) gl.drawArrays(gl.TRIANGLE_STRIP, j * (G2 + 1) * 2, (G2 + 1) * 2);
+  };
+}
+// koi touch the surface now and then: a small drop (the only shape besides bursts that keeps the noise clean)
+// water lily flowers, drawn standing on the water (seen from the front, petals cupped upward), riding the waves
+// lotus as in an uruli: flowers held up on stems, a few round leaves raised above the water, the rest floating (pads)
+const RAISED = [[2.55, 0.55, 0.20, 0.075], [0.55, 0.60, 0.16, 0.055], [4.1, 0.35, 0.13, 0.04]];   // [angle, radius, leaf size, height]
+function drawLilies(t) {
+  if (!pondProject) return;
+  const items = [];
+  RAISED.forEach(([a, r, sz, hgt], i) => { const X = Math.cos(a) * r, Z = Math.sin(a) * r; items.push({ z: Z, leaf: true, X, Z, sz, hgt: hgt + 0.006 * Math.sin(t * 0.9 + i) }); });
+  PADS.forEach(([, , , flower], i) => { if (!flower) return;
+    const [px, py, R, rot] = padPos(i, t), x = px + Math.cos(rot + 2.4) * R * 0.35, y = py + Math.sin(rot + 2.4) * R * 0.35;
+    const X = x / CN * 2 - 1, Z = y / CN * 2 - 1;
+    items.push({ z: Z, leaf: false, X, Z, i, hgt: 0.05 + 0.025 * (i % 2) + 0.003 * Math.sin(t * 1.1 + i), x, y }); });
+  items.sort((p, q) => p.z - q.z);                                // far ones first
+  for (const it of items) {
+    const p0 = pondProject(it.X, it.Z, 0), top = pondProject(it.X + (it.leaf ? 0.03 : 0.01), it.Z, it.hgt);
+    fctx.strokeStyle = "#3f6a2c"; fctx.lineWidth = it.leaf ? 2 : 1.6; fctx.beginPath(); fctx.moveTo(p0[0], p0[1]);
+    fctx.quadraticCurveTo(p0[0] + 3, (p0[1] + top[1]) / 2, top[0], top[1]); fctx.stroke();
+    if (it.leaf) {                                                 // a round lotus leaf held up, cupped, wavy at the rim
+      const e = pondProject(it.X + it.sz, it.Z, it.hgt), w = Math.hypot(e[0] - top[0], e[1] - top[1]), h = w * 0.4, cx0 = top[0], cy0 = top[1] - h * 0.15;
+      const rim = k => { const b = k / 64 * 2 * Math.PI, wav = 1 + 0.035 * Math.sin(b * 9 + it.X * 10) + 0.02 * Math.sin(b * 17);
+        return [cx0 + Math.cos(b) * w * wav, cy0 + Math.sin(b) * h * wav - (Math.sin(b) < 0 ? 0 : h * 0.18 * Math.sin(b))]; };
+      const g = fctx.createRadialGradient(cx0, cy0 + h * 0.25, 1, cx0, cy0, w * 1.05);
+      g.addColorStop(0, "#5e8f4e"); g.addColorStop(0.6, "#6f9e5a"); g.addColorStop(0.92, "#8cb672"); g.addColorStop(1, "#4d7a3f");
+      fctx.fillStyle = g; fctx.beginPath(); for (let k = 0; k <= 64; k++) { const q = rim(k); k ? fctx.lineTo(q[0], q[1]) : fctx.moveTo(q[0], q[1]); } fctx.closePath(); fctx.fill();
+      fctx.strokeStyle = "rgba(205,228,175,.3)"; fctx.lineWidth = 0.7;
+      for (let k = 0; k < 64; k += 4) { const q = rim(k); fctx.beginPath(); fctx.moveTo(cx0, cy0 + h * 0.2); fctx.quadraticCurveTo((cx0 + q[0]) / 2, (cy0 + q[1]) / 2 + h * 0.08, q[0], q[1]); fctx.stroke(); }
+      fctx.strokeStyle = "rgba(40,70,35,.55)"; fctx.lineWidth = 1; fctx.beginPath(); for (let k = 0; k <= 64; k++) { const q = rim(k); k ? fctx.lineTo(q[0], q[1]) : fctx.moveTo(q[0], q[1]); } fctx.stroke();
+      fctx.fillStyle = "#c8d99a"; fctx.beginPath(); fctx.ellipse(cx0, cy0 + h * 0.2, w * 0.07, h * 0.07, 0, 0, 7); fctx.fill();
+      fctx.fillStyle = "rgba(255,255,240,.18)"; fctx.beginPath(); fctx.ellipse(cx0 - w * 0.35, cy0 - h * 0.45, w * 0.3, h * 0.12, -0.15, 0, 7); fctx.fill();
+    } else {
+      const p1 = pondProject(it.X + 0.17, it.Z, it.hgt); waterLily(top[0], top[1], Math.hypot(p1[0] - top[0], p1[1] - top[1]), it.i, it.i % 4 === 3 ? 0.15 : 0.9 + 0.1 * Math.sin(t * 0.07 + it.i));
+    }
+  }
+}
+function waterLily(cx, cy, s, seed, open = 1) {     // a sacred lotus (Nelumbo): 3 rings of cupped petals round a seed pod
+  const EL = 0.37, ce = Math.cos(EL), se = Math.sin(EL);
+  const P = (X, Y, Z) => [cx + X * s, cy + (-Y * ce + Z * se) * s];
+  const L = [0, 0.55, 0.83];                                            // light from above, a little behind
+  const petals = [], RINGS = [[8, 0.18, 1.0, 0.0], [8, 0.55, 0.95, 0.39], [7, 0.98, 0.8, 0.2]];
+  RINGS.forEach(([n, e0, len, off], ri) => { for (let k = 0; k < n; k++) {
+    const a = k / n * 2 * Math.PI + off + seed * 1.7, e = e0 + (1 - open) * (1.42 - e0) + 0.06 * Math.sin(seed * 5 + k * 2.3);
+    const d = [Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)], sd = [-Math.sin(a), 0, Math.cos(a)];
+    const ni = [-Math.cos(a) * Math.sin(e), Math.cos(e), -Math.sin(a) * Math.sin(e)];  // the petal's inner face normal
+    const Lp = len * (0.94 + 0.08 * Math.sin(seed * 3 + k));
+    const mid = d.map(v => v * Lp * 0.5);
+    petals.push({ d, sd, ni, Lp, ri, depth: mid[2] * ce + mid[1] * se, front: mid[2] > 0.02 }); } });
+  petals.sort((p, q) => p.depth - q.depth);
+  const drawPetal = p => {
+    const left = [], right = [], NS = 26;
+    for (let i = 0; i <= NS; i++) { const t = i / NS, w = 0.3 * p.Lp * Math.pow(t, 0.7) * Math.pow(1 - t, 0.6) / 0.408;   // obovate: widest past the middle, a soft point
+      const c = p.d.map((v, j) => v * p.Lp * t + p.ni[j] * p.Lp * 0.13 * t * t), cup = 0.55 * w;
+      left.push(P(c[0] + p.sd[0] * w + p.ni[0] * cup, c[1] + p.sd[1] * w + p.ni[1] * cup, c[2] + p.sd[2] * w + p.ni[2] * cup));
+      right.push(P(c[0] - p.sd[0] * w + p.ni[0] * cup, c[1] - p.sd[1] * w + p.ni[1] * cup, c[2] - p.sd[2] * w + p.ni[2] * cup)); }
+    const facing = p.ni[1] * se + p.ni[2] * ce, inner = facing > 0, n = inner ? p.ni : p.ni.map(v => -v);
+    const lit = 0.9 + 0.14 * Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+    const base = P(0, 0, 0), tip = left[NS];
+    const g = fctx.createLinearGradient(base[0], base[1], tip[0], tip[1]);
+    const sh = c => c.map(v => Math.min(255, v * lit) | 0).join(",");
+    if (inner) { g.addColorStop(0, `rgb(${sh([253, 243, 228])})`); g.addColorStop(0.5, `rgb(${sh([248, 204, 220])})`); g.addColorStop(1, `rgb(${sh([232, 104, 152])})`); }
+    else { g.addColorStop(0, `rgb(${sh([247, 222, 226])})`); g.addColorStop(0.5, `rgb(${sh([242, 170, 196])})`); g.addColorStop(1, `rgb(${sh([224, 92, 142])})`); }
+    fctx.fillStyle = g; fctx.beginPath(); fctx.moveTo(left[0][0], left[0][1]);
+    for (const q of left) fctx.lineTo(q[0], q[1]); for (let i = NS; i >= 0; i--) fctx.lineTo(right[i][0], right[i][1]); fctx.closePath(); fctx.fill();
+    fctx.strokeStyle = "rgba(170,50,100,.22)"; fctx.lineWidth = 0.45;                 // fine veins from base to tip
+    for (const f of [-0.6, -0.3, 0, 0.3, 0.6]) { fctx.beginPath();
+      for (let i = 1; i <= NS - 1; i++) { const x = left[i][0] * (0.5 + f / 2) + right[i][0] * (0.5 - f / 2), y = left[i][1] * (0.5 + f / 2) + right[i][1] * (0.5 - f / 2); i === 1 ? fctx.moveTo(x, y) : fctx.lineTo(x, y); }
+      fctx.stroke(); }
+    fctx.strokeStyle = "rgba(150,40,85,.35)"; fctx.lineWidth = 0.6; fctx.stroke();
+  };
+  const pod = () => {                                                  // stamens round a flat yellow green seed pod
+    fctx.strokeStyle = "#f1c94a"; fctx.lineWidth = Math.max(0.6, s * 0.018);
+    for (let k = 0; k < 36; k++) { const a = k / 36 * 2 * Math.PI, r0 = 0.1; if (Math.sin(a) > 0.2) continue; const r1 = 0.19 + 0.025 * Math.sin(k * 3.1);
+      const p0 = P(Math.cos(a) * r0, 0.08, Math.sin(a) * r0), p1 = P(Math.cos(a) * r1, 0.2, Math.sin(a) * r1);
+      fctx.beginPath(); fctx.moveTo(p0[0], p0[1]); fctx.lineTo(p1[0], p1[1]); fctx.stroke(); }
+    const c = P(0, 0.2, 0), rx = 0.12 * s, ry = 0.12 * s * se;
+    fctx.fillStyle = "#b9b23e"; fctx.beginPath(); fctx.ellipse(c[0], c[1] + ry * 0.9, rx, ry, 0, 0, 7); fctx.fill();
+    fctx.fillStyle = "#e3d769"; fctx.beginPath(); fctx.ellipse(c[0], c[1], rx, ry, 0, 0, 7); fctx.fill();
+    fctx.fillStyle = "#8f8a2c"; for (let k = 0; k < 9; k++) { const a = k / 9 * 2 * Math.PI + 0.3, r = k ? 0.55 : 0;
+      fctx.beginPath(); fctx.ellipse(c[0] + Math.cos(a) * rx * r, c[1] + Math.sin(a) * ry * r, rx * 0.1, ry * 0.12, 0, 0, 7); fctx.fill(); }
+  };
+  let podDone = open < 0.5;                                            // painter's order: the pod sits at depth 0.2 sin(EL)
+  for (const p of petals) { if (!podDone && p.depth > 0.2 * se) { pod(); podDone = true; } drawPetal(p); }
+  if (!podDone) pod();
+}
+function koiKiss(frameNo) {
+  const t = performance.now() / 1000;
+  KOI.forEach((k, i) => { if ((frameNo + i * 53) % 240 === 0) { kissCount++; Snd.bubble(); const [x, y] = koiAt(k, t); shape(x / SC, y / SC, "drop", 0, 0, 0.3); } });
+}
+function renderSide() { drawSide(); }
+// ---- the mirror frame: drawn here, carved gilt wood in the rococo manner (scrolls, acanthus, a shell crest, beading) ----
+(function buildFrame() {
+  const CX = 220, CY = 318, RX = 150, RY = 196, O = 41, out = [];
+  const ring = (d, w, extra = "") => out.push(`<ellipse cx="${CX}" cy="${CY}" rx="${RX + d}" ry="${RY + d}" fill="none" stroke="url(#au)" stroke-width="${w}" ${extra}/>`);
+  ring(5, 7); ring(13, 6, 'stroke-dasharray="0.1 8.6" stroke-linecap="round"'); ring(27, 20); ring(41, 7);
+  const leaf = (x, y, len, wid, deg, bend = 0.18) => out.push(`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})" fill="url(#au)" d="M0,0 C ${wid},${-len * 0.3} ${wid * 0.7 + len * bend},${-len * 0.8} ${len * bend},${-len} C ${-wid * 0.5 + len * bend * 0.6},${-len * 0.75} ${-wid},${-len * 0.3} 0,0Z"/>`,
+    `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(1)})" fill="none" stroke="#6b4310" stroke-opacity=".55" stroke-width="1" d="M0,-2 Q ${len * bend * 0.3},${-len * 0.5} ${len * bend * 0.85},${-len * 0.9}"/>`);
+  const spiral = (x, y, r, turns, ang, dir, w) => { let d = ""; for (let k = 0; k <= 70; k++) { const th = k / 70 * turns * 2 * Math.PI, rr = r * Math.exp(-0.28 * th);
+      d += (k ? "L" : "M") + (x + rr * Math.cos(ang + dir * th)).toFixed(1) + "," + (y + rr * Math.sin(ang + dir * th)).toFixed(1); }
+    out.push(`<path d="${d}" fill="none" stroke="url(#au)" stroke-width="${w}" stroke-linecap="round"/>`); };
+  const at = (deg, extra = 0) => { const a = deg * Math.PI / 180; return [CX + (RX + O + extra) * Math.cos(a), CY + (RY + O + extra) * Math.sin(a)]; };
+  // crest: a shell of acanthus leaves, two C scrolls, a flame finial
+  const top = CY - RY - O;
+  for (let k = -5; k <= 5; k++) leaf(CX + k * 2, top + 14, 40 + 24 * Math.cos(k * 0.28), 11, k * 14, k * 0.035);
+  for (let k = -3; k <= 3; k++) leaf(CX + k * 2, top + 14, 24 + 8 * Math.cos(k * 0.4), 8, k * 22, 0);
+  spiral(CX - 50, top - 4, 24, 1.4, 0.2, -1, 9); spiral(CX + 50, top - 4, 24, 1.4, Math.PI - 0.2, 1, 9); spiral(CX - 84, top + 26, 15, 1.3, 0.6, -1, 6); spiral(CX + 84, top + 26, 15, 1.3, Math.PI - 0.6, 1, 6);
+  out.push(`<path d="M${CX},${top + 14} Q ${CX - 30},${top + 22} ${CX - 52},${top + 4}" fill="none" stroke="url(#au)" stroke-width="8" stroke-linecap="round"/>`,
+    `<path d="M${CX},${top + 14} Q ${CX + 30},${top + 22} ${CX + 52},${top + 4}" fill="none" stroke="url(#au)" stroke-width="8" stroke-linecap="round"/>`);
+  leaf(CX, top - 30, 26, 8, 0, 0.05); out.push(`<circle cx="${CX}" cy="${top - 26}" r="6" fill="url(#au)"/>`);
+  // leaves trailing down from the crest along the frame
+  for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const [x, y] = at(-90 + s * (24 + k * 9), 2); leaf(x, y, 32 - k * 4, 10, s * (40 + k * 14), s * 0.25); }
+  // shoulders, sides, lower shoulders: scrolls with acanthus sprays
+  for (const deg of [-35, -145]) { const [x, y] = at(deg, 4), s = deg > -90 ? 1 : -1;
+    for (let k = -2; k <= 2; k++) leaf(x, y, 36 - Math.abs(k) * 6, 11, deg + 90 + k * 24, 0.2 * s);
+    spiral(x + s * 12, y + 18, 16, 1.3, deg * Math.PI / 180, s, 7); spiral(x - s * 18, y - 10, 11, 1.2, deg * Math.PI / 180 + 1, -s, 5); }
+  for (const deg of [0, 180]) { const [x, y] = at(deg, 0), s = deg === 0 ? 1 : -1;
+    spiral(x + s * 6, y - 28, 18, 1.35, Math.PI / 2, -s, 8); spiral(x + s * 6, y + 28, 18, 1.35, -Math.PI / 2, s, 8);
+    leaf(x, y, 30, 11, deg + 90, 0); leaf(x, y - 4, 20, 8, deg + 90 - 35, 0.2); leaf(x, y + 4, 20, 8, deg + 90 + 35, -0.2); }
+  for (const deg of [35, 145]) { const [x, y] = at(deg, 3), s = deg < 90 ? 1 : -1;
+    for (let k = -2; k <= 2; k++) leaf(x, y, 30 - Math.abs(k) * 5, 10, deg + 90 + k * 25, -0.2 * s); }
+  // bottom: a smaller shell hanging down, between two scrolls
+  const bot = CY + RY + O;
+  for (let k = -4; k <= 4; k++) leaf(CX + k * 2, bot - 8, 32 + 14 * Math.cos(k * 0.35), 10, 180 + k * 17, 0);
+  spiral(CX - 40, bot + 8, 18, 1.35, -0.3, 1, 8); spiral(CX + 40, bot + 8, 18, 1.35, Math.PI + 0.3, -1, 8);
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const [x, y] = at(90 + s * (22 + k * 10), 2); leaf(x, y, 28 - k * 4, 9, 180 + s * (-40 - k * 15), -s * 0.25); }
+  document.getElementById("frameart").innerHTML = out.join("");
+})();
+function sampleInto(i, sx, sy) {                                 // bilinear read of colTmp at (sx, sy) into col[i]
+  sx = sx < 0 ? 0 : sx > CN - 1.001 ? CN - 1.001 : sx; sy = sy < 0 ? 0 : sy > CN - 1.001 ? CN - 1.001 : sy;
+  const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0, j = (y0 * CN + x0) * 4, jr = j + 4, jd = j + CN * 4, jdr = jd + 4;
+  for (let c = 0; c < 3; c++) {
+    const top = colTmp[j + c] + (colTmp[jr + c] - colTmp[j + c]) * fx, bot = colTmp[jd + c] + (colTmp[jdr + c] - colTmp[jd + c]) * fx;
+    col[i + c] = top + (bot - top) * fy; }
+}
+function bloom(cx, cy, R, amt) {                                 // a soft cloud of the new picture's colour seeps in (Gaussian, no edge)
+  const x0 = Math.max(0, cx - 2.5 * R | 0), x1 = Math.min(CN - 1, cx + 2.5 * R | 0), y0 = Math.max(0, cy - 2.5 * R | 0), y1 = Math.min(CN - 1, cy + 2.5 * R | 0);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const d2 = (x - cx) ** 2 + (y - cy) ** 2, w = amt * Math.exp(-d2 / (2 * R * R)); if (w < 0.01) continue;
+    const p = y * CN + x, i = p * 4;
+    for (let c = 0; c < 3; c++) col[i + c] += (newPic[i + c] - col[i + c]) * w;
+    if (w > 0.35 && !isNew[p]) { isNew[p] = 1; if (inDisc[p]) newCount++; }
+  }
+}
+function inkRain(x, y, k) {                                      // with every raindrop: in the reveal, new colour seeps in there
+  if (phase === "reveal") bloom(x * SC, y * SC, 9 + 5 * ((0.5 + k * B1) % 1), 0.55);
+}
+function touchInk(x, y, kind, size) {                            // your touch seeps new colour in too; at other times only the waves stir it
+  if (phase === "reveal") bloom(x * SC, y * SC, 8 + 14 * size, 0.7);
+}
+function newDream(im) {                                          // the new picture starts appearing, drop by drop
+  pourCtx.drawImage(im, 0, 0, CN, CN);
+  newPic = new Uint8ClampedArray(pourCtx.getImageData(0, 0, CN, CN).data);
+  phase = "shown"; phaseAt = simStep; phaseClock = performance.now(); tintFrom(dominantColours(im));
+  const t = document.createElement("canvas"); t.width = t.height = 112; t.getContext("2d").drawImage(im, 0, 0, 112, 112);
+  const m = document.createElement("img"); m.src = t.toDataURL("image/jpeg", 0.75); m.alt = "an earlier dream";
+  const mem = document.getElementById("memory"); mem.prepend(m); while (mem.children.length > 9) mem.lastChild.remove();
+}
+// ---- paint that flows: the colours are carried by swirls made from the rain's own energy ----
+// stream function psi = heavy blur of u^2 (where waves are strong) on the ink grid; velocity = curl of psi, so the flow
+// never piles up or empties paint (divergence free). Semi-Lagrangian step: each pixel takes the colour from where the
+// flow brings it. A little blur every few frames lets wet edges bleed. Nothing random: it all follows the water.
+const psi = new Float32Array(CN * CN), tmpF = new Float32Array(CN * CN);
+const accV = new Float64Array(CN);
+function boxBlur(a, r) {                                        // separable running-sum blur, in place, radius r (edges clamp)
+  const d = 2 * r + 1, L = CN - 1;                              // (the loops are split at the edges, and the vertical pass runs a
+  for (let y = 0; y < CN; y++) { let acc = 0; const o = y * CN;  //  row at a time, for speed; the sums are the same as before)
+    for (let x = -r; x <= r; x++) acc += a[o + Math.min(L, Math.max(0, x))];
+    let x = 0;
+    for (; x < r; x++) { tmpF[o + x] = acc / d; acc += a[o + x + r + 1] - a[o]; }
+    for (; x < L - r; x++) { tmpF[o + x] = acc / d; acc += a[o + x + r + 1] - a[o + x - r]; }
+    for (; x < CN; x++) { tmpF[o + x] = acc / d; acc += a[o + L] - a[o + x - r]; } }
+  accV.fill(0);
+  for (let y = -r; y <= r; y++) { const o = Math.min(L, Math.max(0, y)) * CN; for (let x = 0; x < CN; x++) accV[x] += tmpF[o + x]; }
+  for (let y = 0; y < CN; y++) { const o = y * CN, oa = Math.min(L, y + r + 1) * CN, os = Math.max(0, y - r) * CN;
+    for (let x = 0; x < CN; x++) { a[o + x] = accV[x] / d; accV[x] += tmpF[oa + x] - tmpF[os + x]; } }
+}
+const psi2 = new Float32Array(CN * CN);
+// The two heavy blurs that make the currents can run on a helper thread, one frame ahead: each frame the page hands it the water
+// and paints with the currents it made from the water one frame before (1/60 s, unseen). The same code (boxBlur and the lines
+// below) runs there, so the currents are the same numbers. Display only: the noise never sees the ink.
+const INK_SRC = `const CN = ${CN}, tmpF = new Float32Array(CN * CN), accV = new Float64Array(CN), psi = new Float32Array(CN * CN), psi2 = new Float32Array(CN * CN);
+${boxBlur.toString()}
+onmessage = e => { const { ctl, inp, vxo, vyo } = e.data; let gen = 0; postMessage("ready");
+  for (;;) { Atomics.wait(ctl, 0, gen); gen = Atomics.load(ctl, 0); const strength = ctl[2] / 1000;
+    for (let p = 0; p < CN * CN; p++) { const v = inp[p]; psi[p] = v * v; psi2[p] = v; }
+    boxBlur(psi, 14); boxBlur(psi, 14); boxBlur(psi2, 5); boxBlur(psi2, 5);
+    let m = 1e-12, m2 = 1e-12;
+    for (let p = 0; p < CN * CN; p++) { if (psi[p] > m) m = psi[p]; const a = Math.abs(psi2[p]); if (a > m2) m2 = a; }
+    const k = strength * 40 / m, k2 = strength * 6 / m2;
+    for (let y = 1; y < CN - 1; y++) for (let x = 1; x < CN - 1; x++) { const p = y * CN + x;
+      vxo[p] = (psi[p + CN] - psi[p - CN]) * k + (psi2[p + CN] - psi2[p - CN]) * k2;
+      vyo[p] = -(psi[p + 1] - psi[p - 1]) * k - (psi2[p + 1] - psi2[p - 1]) * k2; }
+    Atomics.store(ctl, 1, gen); } };`;
+let inkCtl = null, inkWorker = null, inkIn = null, inkVx = null, inkVy = null, inkAsked = 0;
+if (WAVE_HELPERS) {
+  try {
+    const sab = n => new SharedArrayBuffer(n), ctl = new Int32Array(sab(16));
+    inkIn = new Float32Array(sab(CN * CN * 4)); inkVx = new Float64Array(sab(CN * CN * 8)); inkVy = new Float64Array(sab(CN * CN * 8));
+    inkWorker = new Worker(URL.createObjectURL(new Blob([INK_SRC], { type: "text/javascript" })));
+    inkWorker.onmessage = () => { inkCtl = ctl; }; inkWorker.onerror = () => inkStop();
+    inkWorker.postMessage({ ctl, inp: inkIn, vxo: inkVx, vyo: inkVy });
+  } catch (e) { inkStop(); }
+}
+function inkStop() { inkCtl = null; if (inkWorker) inkWorker.terminate(); inkWorker = null; }
+function flowPaint(strength) {
+  if (inkCtl) {
+    let spins = 0;                                               // the helper had a whole frame; a count, not a clock
+    while (Atomics.load(inkCtl, 1) !== inkAsked) if (++spins > 3e8) { inkStop(); break; }
+    if (inkCtl) {
+      colTmp.set(col);
+      for (let y = 1; y < CN - 1; y++) for (let x = 1; x < CN - 1; x++) { const p = y * CN + x; sampleInto(p * 4, x - inkVx[p], y - inkVy[p]); }
+      for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) inkIn[y * CN + x] = u[(2 * y) * N + 2 * x];
+      inkCtl[2] = Math.round(strength * 1000); inkAsked = Atomics.add(inkCtl, 0, 1) + 1; Atomics.notify(inkCtl, 0);
+      return;
+    }
+  }
+  // big slow currents: stream function = blurred wave energy u^2; small eddies: stream function = blurred height u.
+  for (let y = 0; y < CN; y++) for (let x = 0; x < CN; x++) { const v = u[(2 * y) * N + 2 * x]; psi[y * CN + x] = v * v; psi2[y * CN + x] = v; }
+  boxBlur(psi, 14); boxBlur(psi, 14);
+  const t = psi; boxBlur(psi2, 5); boxBlur(psi2, 5);
+  let m = 1e-12, m2 = 1e-12;
+  for (let p = 0; p < CN * CN; p++) { if (t[p] > m) m = t[p]; const a = Math.abs(psi2[p]); if (a > m2) m2 = a; }
+  const k = strength * 40 / m, k2 = strength * 6 / m2;
+  colTmp.set(col);
+  for (let y = 1; y < CN - 1; y++) for (let x = 1; x < CN - 1; x++) {
+    const p = y * CN + x;
+    const vx = (psi[p + CN] - psi[p - CN]) * k + (psi2[p + CN] - psi2[p - CN]) * k2;
+    const vy = -(psi[p + 1] - psi[p - 1]) * k - (psi2[p + 1] - psi2[p - 1]) * k2;
+    sampleInto(p * 4, x - vx, y - vy);
+  }
+}
+function bleed() {                                               // wet edges: a soft 3 x 3 blur, mixed in lightly
+  colTmp.set(col);
+  for (let y = 1; y < CN - 1; y++) for (let x = 1; x < CN - 1; x++) { const i = (y * CN + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      const a = (colTmp[i + c] * 4 + colTmp[i + c - 4] + colTmp[i + c + 4] + colTmp[i + c - CN * 4] + colTmp[i + c + CN * 4]) / 8;
+      col[i + c] = colTmp[i + c] * 0.7 + a * 0.3; } }
+}
+// ---- the pond's eye: CLIP looks at the dream, names what it saw, and the next dream is what it is reminded of ----
+// (server /describe; ranks fixed word lists, see joy_pond_eye.py). If the visitor types words, theirs are dreamt next.
+let selfDream = true, typed = false; const recentSubjects = [];
+async function lookAtDream() {
+  if (typed) return;
+  try {
+    const r = await fetch("/describe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ recent: recentSubjects }) });
+    if (!r.ok) return;
+    const d = await r.json(); lastEye = d; if (dreamsLog.length) dreamsLog[dreamsLog.length - 1].saw = d.saw_subject;
+    recentSubjects.unshift(d.saw_subject); recentSubjects.length = Math.min(recentSubjects.length, 6);
+    if (typed) return;
+    document.getElementById("prompt").value = d.next;
+    lineEl.textContent = `The pond saw ${d.saw_subject} · it is reminded of ${d.next_subject}`;
+    setTimeout(() => { if (!mDrain) lineEl.textContent = mRainOn ? "rain on the mirror" : lineEl.textContent; }, 6000);
+  } catch (e) { /* no eye: the words stay as they are */ }
+}
+// ---- rain on the mirror: the dream is wet paint on the glass ----
+// The dream rises as oil (see oilStep), clears into the picture and rests; it rains all the while. Each drop is a clear lens: it shows the painting behind it
+// small and upside down, with a glint on top and a darker edge. A drop that lands wets only a small spot. Bigger drops
+// gather, then slide down in stops and starts, and the paint runs only along their narrow wet path: clean edged drips,
+// while the rest of the painting stays sharp. When the dream leaves, many runners wash it down and off the bottom of
+// the glass, toward the pond. Positions and sizes come from the same low discrepancy sequences as the pond's rain.
+// Display only: none of this touches the pond water that makes the noise.
+// drops live in mirror units (220 x 288, as measured and tested); the paint grid is K times finer so the dream stays sharp
+const K = 2, MW0 = 220, MH0 = 288, MW = MW0 * K, MH = MH0 * K, mcv = document.getElementById("mirrorcv"), mctx = mcv.getContext("2d");
+const mcol = new Float32Array(MW * MH * 3), mtmp = new Float32Array(MW * MH * 3), mtar = new Float32Array(MW * MH * 3), mwet = new Float32Array(MW * MH);
+const mimg = mctx.createImageData(MW, MH), GLASS = [15, 19, 22];
+for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) mcol[p * 3 + c] = GLASS[c];
+let mDrops = [], mRainOn = false, mRainK = 0, mDrain = false, mShownAt = 0, mHasTarget = false;
+const mTmpCv = document.createElement("canvas"); mTmpCv.width = MW; mTmpCv.height = MH; const mTmpCtx = mTmpCv.getContext("2d", { willReadFrequently: true });
+// ---- the new dream rises in the glass like slow oil, and then the oil becomes the picture ----
+// The level climbs from the bottom of the glass with a slow wavy edge and a bright glossy rim. The oil is dark and warm,
+// tinted by a heavy blur of the new picture, so it already carries its colours. After a while the oil clears into the
+// picture, from the bottom up and in soft marbled patches (a fixed field of slow sines: nothing random).
+const OIL_FILL = 7000, OIL_CLEAR_AT = 5200, OIL_CLEAR = 2200;
+const moil = new Float32Array(MW * MH * 3), mlag = new Float32Array(MW * MH), oilFront = new Float32Array(MW), oilGloss = new Float32Array(MW);
+let oilOn = false;
+for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++)
+  mlag[y * MW + x] = Math.max(0, Math.min(1, 0.5 + 0.25 * Math.sin(x * 0.031 / K + y * 0.017 / K) + 0.15 * Math.sin(x * 0.07 / K - y * 0.043 / K + 1.3) + 0.1 * Math.sin(y * 0.11 / K + x * 0.013 / K + 2.1)));
+for (let x = 0; x < MW; x++) oilGloss[x] = Math.exp(-(((x - MW * 0.3) / (MW * 0.07)) ** 2)) + 0.5 * Math.exp(-(((x - MW * 0.42) / (MW * 0.025)) ** 2));
+function oilStep(now) {
+  const t = now - mShownAt, s = Math.min(1, t / OIL_FILL), e = s * s * (3 - 2 * s);
+  const lev = MH * 1.04 - e * MH * 1.1;                          // from just under the glass to just over its top
+  for (let x = 0; x < MW; x++) oilFront[x] = lev + K * (3 * Math.sin(x * 0.045 / K + t * 0.0009) + 1.6 * Math.sin(x * 0.11 / K - t * 0.0016 + 1));
+  let done = true;
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const depth = y - oilFront[x]; if (depth < 0) { done = false; continue; }
+    const p = y * MW + x, start = OIL_CLEAR_AT + mlag[p] * 1800 + (1 - y / MH) * 1400;
+    let k = (t - start) / OIL_CLEAR; if (k < 1) done = false; k = k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+    const rim = depth < 7 * K ? (1 - depth / (7 * K)) * (depth < 1.2 * K ? -0.4 : 1) : 0;   // a dark meniscus line, then a bright rim
+    const shine = (1 - k) * (62 * rim + 24 * oilGloss[x] * (0.6 + 0.4 * Math.sin(y * 0.02 / K + t * 0.0007)));
+    for (let c = 0; c < 3; c++) mcol[p * 3 + c] = moil[p * 3 + c] * (1 - k) + mtar[p * 3 + c] * k + shine * [1, 0.9, 0.72][c];
+  }
+  if (done) { oilOn = false; mcol.set(mtar); }
+}
+function mirrorLoad(im) {
+  mark("dream on mirror");
+  const sw = im.naturalHeight * MW / MH;
+  mTmpCtx.filter = "blur(14px)"; mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH); mTmpCtx.filter = "none";
+  const b = mTmpCtx.getImageData(0, 0, MW, MH).data;             // the oil: dark warm amber, tinted by the new picture
+  for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) moil[p * 3 + c] = 0.62 * (0.5 * b[p * 4 + c] + 0.5 * [70, 40, 12][c]);
+  mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH);
+  const d = mTmpCtx.getImageData(0, 0, MW, MH).data;
+  // the rain never stops: the beads and wet streaks stay, and the old dream's last streaks show faintly under the new one
+  const ghost = mHasTarget ? 0.14 : 0;
+  for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) mtar[p * 3 + c] = d[p * 4 + c] * (1 - ghost) + mcol[p * 3 + c] * ghost;
+  mDrain = false; mShownAt = performance.now(); mHasTarget = true; oilOn = true;
+}
+function mirrorDrainStart() { mDrain = true; }
+function addWet(x, y, R, a) {
+  x *= K; y *= K; R *= K;
+  const x0 = Math.max(0, x - 2 * R | 0), x1 = Math.min(MW - 1, x + 2 * R | 0), y0 = Math.max(0, y - 2 * R | 0), y1 = Math.min(MH - 1, y + 2 * R | 0);
+  for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) { const p = yy * MW + xx;
+    mwet[p] = Math.min(1.2, mwet[p] + a * Math.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * R * R))); }
+}
+function mirrorSpawn() {
+  const k = ++mRainK, x = ((0.5 + k * A1) % 1) * MW0, y = ((0.5 + k * A2) % 1) * MH0, s = (0.5 + k * B1) % 1;
+  const r = 0.8 + 4.2 * s * s * s;
+  mDrops.push({ x, y, r, vy: 0, wait: 40 + 200 * ((0.5 + k * B2) % 1) });
+  addWet(x, y, r * 0.8, 0.35);
+  for (let j = 0; j < 3; j++) { const a = j * 2.1 + k, dd = r + 2 + 4 * ((0.5 + (k * 3 + j) * A1) % 1);    // tiny spray beads around it
+    mDrops.push({ x: x + Math.cos(a) * dd, y: y + Math.sin(a) * dd, r: 0.45 + 0.35 * ((0.5 + (k * 3 + j) * A2) % 1), vy: 0, wait: 1e9 }); }
+  if (mDrops.length > 260) mDrops.splice(0, mDrops.length - 260);
+}
+function mirrorStep() {
+  const now = performance.now();
+  if (oilOn) oilStep(now);                                         // the new dream rises as oil, then clears into the picture
+  if (!mRainOn) mRainOn = true;                                    // it rains on the mirror from the very start, always
+  if (mRainOn && frame % (mDrain ? 1 : 3) === 0) mirrorSpawn();
+  for (const d of mDrops) {                                        // big drops wait, then slide down in stops and starts
+    if (d.r < 2.6 && !mDrain) continue;
+    if (d.r < 1.6) continue;
+    if (d.wait > 0) { d.wait -= mDrain ? 4 : 1; continue; }
+    d.vy = Math.min(1.5, d.vy + 0.03) * (0.35 + 0.65 * Math.abs(Math.sin(d.y * 0.23 + d.x * 0.7)));
+    d.y += d.vy; d.x += 0.08 * Math.sin(d.y * 0.09 + d.x);
+    addWet(d.x, d.y - d.r * 0.5, d.r * 0.45, 0.5);                 // a narrow wet path, the width of the drop
+    for (const o of mDrops) if (o !== d && o.r < d.r && Math.abs(o.x - d.x) < d.r && Math.abs(o.y - d.y) < d.r) { d.r = Math.min(5.5, Math.hypot(d.r, o.r)); o.y = 1e9; }  // it swallows beads in its way
+  }
+  for (const d of mDrops) {                                        // a runner reaching the bottom of the oval glass falls off
+    if (d.vy <= 0) continue;
+    const ex = (d.x - MW0 / 2) / (MW0 / 2), yExit = MH0 / 2 + MH0 / 2 * Math.sqrt(Math.max(0, 1 - ex * ex)) - 2;
+    if (d.y >= yExit) { const j = ((Math.max(0, yExit - 3) * K | 0) * MW + (d.x * K | 0)) * 3; dripFall(d.x, yExit, [mcol[j], mcol[j + 1], mcol[j + 2]], d.r); d.y = 1e9; }
+  }
+  mDrops = mDrops.filter(d => d.y < MH0 + 8);
+  if (!mDrain && mHasTarget && now - mShownAt > 32000) { mDrain = true; drainAt = now; mark("rain washes"); lineEl.textContent = "The rain washes the dream off the mirror, into the pond"; }
+  mtmp.set(mcol);                                                  // paint runs down only where the glass is wet
+  for (let y = 1; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const p = y * MW + x, w = mwet[p]; if (w < 0.08) continue;
+    const sy = y - K * Math.min(1.8, 1.6 * w), y0 = Math.max(0, Math.floor(sy)), f = sy - Math.floor(sy), y1 = Math.min(y, y0 + 1);
+    for (let c = 0; c < 3; c++) mcol[p * 3 + c] = mtmp[(y0 * MW + x) * 3 + c] * (1 - f) + mtmp[(y1 * MW + x) * 3 + c] * f;
+  }
+  for (let p = 0; p < MW * MH; p++) mwet[p] *= 0.985;
+  if (mDrain) for (let p = MW * (MH - 2 * K); p < MW * MH; p++) for (let c = 0; c < 3; c++) mcol[p * 3 + c] += (GLASS[c] - mcol[p * 3 + c]) * 0.2;   // off the bottom edge
+}
+function mirrorDraw() {
+  const d = mimg.data;
+  for (let p = 0; p < MW * MH; p++) { d[p * 4] = mcol[p * 3]; d[p * 4 + 1] = mcol[p * 3 + 1]; d[p * 4 + 2] = mcol[p * 3 + 2]; d[p * 4 + 3] = 255; }
+  for (const d0 of mDrops) {                                       // each drop: a small upside down view of the painting behind it
+    const q = { x: d0.x * K, y: d0.y * K, r: d0.r * K, vy: d0.vy };   // drawn on the finer grid
+    const rx = q.r, ry = q.r * (q.vy > 0.3 ? 1.3 : 1), x0 = Math.max(0, q.x - rx - 1 | 0), x1 = Math.min(MW - 1, q.x + rx + 1 | 0), y0 = Math.max(0, q.y - ry - 1 | 0), y1 = Math.min(MH - 1, q.y + ry + 1 | 0);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const nx = (x + 0.5 - q.x) / rx, ny = (y + 0.5 - q.y) / ry, d2 = nx * nx + ny * ny; if (d2 > 1) continue;
+      let sx = q.x - nx * rx * 2.6, sy = q.y - ny * ry * 2.6; sx = sx < 0 ? 0 : sx > MW - 1 ? MW - 1 : sx; sy = sy < 0 ? 0 : sy > MH - 1 ? MH - 1 : sy;
+      const j = ((sy | 0) * MW + (sx | 0)) * 3, o = (y * MW + x) * 4;
+      const edge = d2 > 0.55 ? (d2 - 0.55) / 0.45 : 0, shade = 1.08 - 0.55 * edge * (0.65 - 0.35 * ny);
+      const caustic = ny > 0.25 && d2 > 0.35 && d2 < 0.8 ? 22 : 0;
+      for (let c = 0; c < 3; c++) d[o + c] = mcol[j + c] * shade + caustic;
+    }
+    if (d0.r > 1.2) { const gx = q.x - rx * 0.35 | 0, gy = q.y - ry * 0.42 | 0;      // the glint, K x K pixels
+      for (let hy = gy; hy < gy + K; hy++) for (let hx = gx; hx < gx + K; hx++)
+        if (hx >= 0 && hy >= 0 && hx < MW && hy < MH) { const o = (hy * MW + hx) * 4; for (let c = 0; c < 3; c++) d[o + c] = d[o + c] * 0.2 + 235; } }
+  }
+  mctx.putImageData(mimg, 0, 0);
+}
+// ---- the dream drips into the pond (all measured from the picture, nothing invented) ----
+// A drop that runs off the bottom of the mirror carries the paint colour at the exact point where it leaves the glass.
+// It falls under gravity, lands in the pond, makes a real ripple there (a small drop; brighter paint = heavier drop, so the
+// picture's content shapes the water and so the next noise) and blooms its colour into the water, where the koi swim
+// through it. The pond's own tint drifts toward the dream's dominant colours (k-means, k = 4, on a 48 x 48 copy).
+const fallCv = document.getElementById("falls"), fctx = fallCv.getContext("2d");
+let falling = [], crowns = [], dripK = 0, drainAt = 0;
+const deepNow = [0.03, 0.10, 0.09], deepTarget = [0.03, 0.10, 0.09];
+function dominantColours(im) {                                   // k-means on the picture's pixels: the dream's main colours
+  const c = document.createElement("canvas"); c.width = c.height = 48; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 48, 48);
+  const d = x.getImageData(0, 0, 48, 48).data, n = 48 * 48, px = [];
+  for (let i = 0; i < n; i++) px.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+  const byLum = px.map((p, i) => [0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2], i]).sort((a, b) => a[0] - b[0]);
+  let cen = [0.125, 0.375, 0.625, 0.875].map(q => px[byLum[q * n | 0][1]].slice()), lab = new Int32Array(n), cnt = [0, 0, 0, 0];
+  for (let it = 0; it < 10; it++) {
+    for (let i = 0; i < n; i++) { let b = 0, bd = 1e9; for (let k = 0; k < 4; k++) { const e = (px[i][0] - cen[k][0]) ** 2 + (px[i][1] - cen[k][1]) ** 2 + (px[i][2] - cen[k][2]) ** 2; if (e < bd) { bd = e; b = k; } } lab[i] = b; }
+    const s = [0, 1, 2, 3].map(() => [0, 0, 0]); cnt = [0, 0, 0, 0];
+    for (let i = 0; i < n; i++) { const k = lab[i]; cnt[k]++; for (let c2 = 0; c2 < 3; c2++) s[k][c2] += px[i][c2]; }
+    cen = cen.map((m, k) => cnt[k] ? s[k].map(v => v / cnt[k]) : m);
+  }
+  return cen.map((m, k) => ({ rgb: m, share: cnt[k] / n })).sort((a, b) => b.share - a.share);
+}
+function tintFrom(dom) {
+  lastDom = dom;                                         // the pond takes a dark, watery version of the dream's colours
+  let w = 0, t = [0, 0, 0];
+  for (const { rgb, share } of dom) { const sat = (Math.max(...rgb) - Math.min(...rgb)) / 255, k = share * (0.3 + sat); w += k; for (let c = 0; c < 3; c++) t[c] += rgb[c] / 255 * k; }
+  for (let c = 0; c < 3; c++) deepTarget[c] = 0.55 * [0.03, 0.10, 0.09][c] + 0.45 * 0.32 * t[c] / w;
+}
+function dripFall(mx, my, rgb, r) {                              // a drop leaves the mirror at canvas point (mx, my)
+  const g = mcv.getBoundingClientRect(), k = ++dripK;
+  const X = (mx / MW0 * 2 - 1) * 0.55, Z = -0.62 + 0.34 * ((0.5 + k * A1) % 1);
+  falling.push({ x0: g.left + mx / MW0 * g.width, y0: g.top + my / MH0 * g.height, y: g.top + my / MH0 * g.height, vy: 0.5, X, Z, rgb, r });
+  if (falling.length > 80) falling.shift();
+}
+function bloomColour(cx, cy, R, rgb, amt) {
+  const x0 = Math.max(0, cx - 2.5 * R | 0), x1 = Math.min(CN - 1, cx + 2.5 * R | 0), y0 = Math.max(0, cy - 2.5 * R | 0), y1 = Math.min(CN - 1, cy + 2.5 * R | 0);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const w = amt * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * R * R)), i = (y * CN + x) * 4;
+    for (let c = 0; c < 3; c++) col[i + c] += (rgb[c] - col[i + c]) * w; }
+}
+function fallsStep() {
+  const dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  if (fallCv.width !== W * dpr || fallCv.height !== H * dpr) { fallCv.width = W * dpr; fallCv.height = H * dpr; }
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, W, H); drawLilies(performance.now() / 1000);
+  for (let c = 0; c < 3; c++) deepNow[c] += (deepTarget[c] - deepNow[c]) * 0.004;
+  const keep = [];
+  for (const f of falling) {
+    const t = pondProject ? pondProject(f.X, f.Z) : null; if (!t) continue;
+    f.vy += 0.55; f.y += f.vy;
+    const prog = Math.min(1, (f.y - f.y0) / Math.max(1, t[1] - f.y0)), x = f.x0 + (t[0] - f.x0) * prog;
+    if (f.y >= t[1]) {                                            // it lands: a ripple, a crown of spray, a bloom of colour
+      const lum = (0.2126 * f.rgb[0] + 0.7152 * f.rgb[1] + 0.0722 * f.rgb[2]) / 255;
+      const px = (f.X * 0.5 + 0.5) * N, pz = (f.Z * 0.5 + 0.5) * N;
+      shape(px, pz, "drop", 0, 0, 0.2 + 0.35 * lum); dripsLanded++; Snd.drip(lum, f.r);
+      bloomColour(px * SC, pz * SC, 3 + f.r * 1.6, f.rgb, 0.75);
+      for (let j = 0; j < 7; j++) { const a = Math.PI * (0.15 + 0.7 * j / 6); crowns.push({ x: t[0], y: t[1], vx: Math.cos(a) * (1 + f.r * 0.25) * (j % 2 ? 1 : -1), vy: -Math.sin(a) * (2 + f.r * 0.4), life: 1, rgb: f.rgb }); }
+      continue;
+    }
+    keep.push(f);
+    const len = Math.min(10, 2 + f.vy * 0.9), rr = 1 + f.r * 0.35;   // a falling drop: stretched by speed, its own paint colour
+    const g = fctx.createLinearGradient(x, f.y - len, x, f.y);
+    g.addColorStop(0, `rgba(${f.rgb.map(v => v | 0).join(",")},0)`); g.addColorStop(1, `rgba(${f.rgb.map(v => v | 0).join(",")},0.95)`);
+    fctx.fillStyle = g; fctx.beginPath(); fctx.ellipse(x, f.y - len / 2, rr, len / 2 + rr, 0, 0, 7); fctx.fill();
+    fctx.fillStyle = "rgba(255,255,255,.7)"; fctx.beginPath(); fctx.arc(x - rr * 0.3, f.y - rr * 0.4, rr * 0.35, 0, 7); fctx.fill();
+  }
+  falling = keep;
+  for (const c of crowns) { c.x += c.vx; c.y += c.vy; c.vy += 0.35; c.life -= 0.06;
+    fctx.fillStyle = `rgba(${c.rgb.map(v => Math.min(255, v * 0.6 + 90) | 0).join(",")},${(c.life * 0.8).toFixed(2)})`; fctx.beginPath(); fctx.arc(c.x, c.y, 0.9, 0, 7); fctx.fill(); }
+  crowns = crowns.filter(c => c.life > 0);
+}
+function mirrorEmpty() { return mDrain && performance.now() - drainAt > 16000; }
+function inkTick() {                                             // the pond's water: currents and slow mixing, always
+  flowPaint(1.2); if (frame % 3 === 0) bleed();
+  if (frame % 2 === 0) { const t = deepNow.map(v => v * 255); for (let i = 0; i < CN * CN * 4; i += 4) for (let c = 0; c < 3; c++) col[i + c] += (t[c] - col[i + c]) * 0.004; }
+}
+const REF = 9;                                                   // how far (px) a slope of 1 bends the view of the ink
+function render() {
+  const d = img.data, K = 7.0;
+  for (let y = 0; y < N; y++) { const ym = y > 0 ? y - 1 : y, yp = y < N - 1 ? y + 1 : y;
+    for (let x = 0; x < N; x++) { const xm = x > 0 ? x - 1 : x, xp = x < N - 1 ? x + 1 : x;
+      const gx = (u[y * N + xp] - u[y * N + xm]) * K, gy = (u[yp * N + x] - u[ym * N + x]) * K;
+      const nz = 1 / Math.sqrt(1 + gx * gx + gy * gy), nx = -gx * nz, ny = -gy * nz;
+      let df = nx * L[0] + ny * L[1] + nz * L[2]; if (df < 0) df = 0;
+      let s = nx * H[0] + ny * H[1] + nz * H[2]; if (s < 0) s = 0;
+      s *= s; s *= s; s *= s; s *= s; s *= s; s *= s;
+      const f = 1 - nz;
+      let sx = (x + gx * REF) * SC, sy = (y + gy * REF) * SC;       // refraction, then bilinear read of the ink
+      sx = sx < 0 ? 0 : sx > CN - 1.001 ? CN - 1.001 : sx; sy = sy < 0 ? 0 : sy > CN - 1.001 ? CN - 1.001 : sy;
+      const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0, j = (y0 * CN + x0) * 4, jr = j + 4, jd = j + CN * 4, jdr = jd + 4;
+      const w = 0.78 + 0.22 * df, o = (y * N + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        const top = col[j + c] + (col[jr + c] - col[j + c]) * fx, bot = col[jd + c] + (col[jdr + c] - col[jd + c]) * fx;
+        const film = Math.cos(u[y * N + x] * 38 + c * 2.1) * 22 * f;   // oil sheen: thin film colours where the surface tilts
+        const v = (top + (bot - top) * fy) * w + [26, 38, 48][c] * f + 150 * s + film;
+        d[o + c] = v > 255 ? 255 : v; }
+      d[o + 3] = 255; } }
+  wctx.putImageData(img, 0, 0);
+}
+
+// ---- reading the noise: one 64 x 64 layer per simulation step, kept in a ring ----
+const RING = LAYER_GAP * (LAYERS - 1) + 1;
+const ring = Array.from({ length: RING }, () => new Float32Array(G * G));
+let ringPos = 0, ringFill = 0;
+function lumAt(i, j) {     // brightness at grid cell (i, j) under an OVERHEAD light (L = H = up): slope size, not direction
+  const x = i * S + S / 2, y = j * S + S / 2, K = 7.0;
+  const gx = (u[y * N + x + 1] - u[y * N + x - 1]) * K, gy = (u[(y + 1) * N + x] - u[(y - 1) * N + x]) * K;
+  const nz = 1 / Math.sqrt(1 + gx * gx + gy * gy), nx = -gx * nz, ny = -gy * nz;
+  const df = nz; let s = nz;
+  s *= s; s *= s; s *= s; s *= s; s *= s; s *= s;
+  const f = 1 - nz;
+  return 0.2126 * Math.min(255, 6 + 22 * df + 60 * f + 235 * s) + 0.7152 * Math.min(255, 16 + 46 * df + 90 * f + 238 * s) + 0.0722 * Math.min(255, 22 + 58 * df + 110 * f + 232 * s);
+}
+function sampleLayer() {
+  const a = ring[ringPos];
+  for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) a[j * G + i] = lumAt(i, j);
+  ringPos = (ringPos + 1) % RING; ringFill = Math.min(RING, ringFill + 1);
+}
+function invPhi(p) {   // Acklam's inverse normal CDF
+  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+  const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+  const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+  const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+  if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p > 0.97575) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+function rankGauss(vals) {  // ties share their average rank, so flat water gives flat zeros
+  const idx = Array.from(vals.keys()).sort((p, q) => vals[p] - vals[q]);
+  const z = new Float32Array(vals.length); let distinct = 0;
+  for (let a = 0; a < idx.length; ) { let b = a;
+    while (b + 1 < idx.length && Math.abs(vals[idx[b + 1]] - vals[idx[a]]) < 1e-3) b++;
+    const zv = invPhi(((a + b) / 2 + 0.5) / idx.length);
+    for (let t = a; t <= b; t++) z[idx[t]] = zv;
+    distinct++; a = b + 1; }
+  return { z, distinct };
+}
+function lagMax(z) {      // largest |r| over distances 1 to 8 in 4 directions (across, down, both diagonals)
+  let m = 0;
+  for (let s = 1; s <= 8; s++) {
+    let sx = 0, sy = 0, sd = 0, sa = 0, n = 0, nd = 0;
+    for (let y = 0; y + s < G; y++) for (let x = 0; x < G; x++) {
+      sy += z[y * G + x] * z[(y + s) * G + x]; sx += z[x * G + y] * z[x * G + y + s]; n++;
+      if (x + s < G) { sd += z[y * G + x] * z[(y + s) * G + x + s]; sa += z[y * G + x + s] * z[(y + s) * G + x]; nd++; }
+    }
+    m = Math.max(m, Math.abs(sx / n), Math.abs(sy / n), Math.abs(sd / nd), Math.abs(sa / nd));
+  }
+  return m;
+}
+const CHANCE64 = [0.037, 0.052];   // perfect random numbers on a 64 grid: median and 95th percentile of the same statistic (300 simulations)
+function currentNoise() {     // 4 layers: now, 16, 32 and 48 steps ago
+  const out = new Float32Array(LAYERS * G * G), info = [];
+  for (let c = 0; c < LAYERS; c++) {
+    const src = ring[(ringPos - 1 - c * LAYER_GAP + RING * 4) % RING];
+    const { z, distinct } = rankGauss(src);
+    out.set(z, c * G * G); info.push({ still: distinct < G * G * 0.5, lag: lagMax(z) });
+  }
+  let cross = 0; for (let i = 0; i < G * G; i++) cross += out[i] * out[G * G + i]; cross /= G * G;
+  return { noise: out, info, cross, ready: ringFill >= RING };
+}
+const tiles = document.getElementById("tiles");
+const tileCtx = Array.from({ length: LAYERS }, () => { const c = document.createElement("canvas"); c.width = G; c.height = G; tiles.appendChild(c); return c.getContext("2d"); });
+function drawTiles(noise) {
+  for (let c = 0; c < LAYERS; c++) { const im = tileCtx[c].createImageData(G, G);
+    for (let i = 0; i < G * G; i++) { const v = Math.max(0, Math.min(255, 128 + 48 * noise[c * G * G + i]));
+      im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    tileCtx[c].putImageData(im, 0, 0); }
+}
+
+// ---- the picture: ask the local server ----
+let busy = false, auto = false, firstDone = false, dreamt = "";
+async function makePicture() {
+  if (busy) return;
+  mark("dream asked");
+  const n = currentNoise();
+  if (!n.ready || n.info.some(l => l.still)) { statusEl.textContent = "the water is too still to make a picture yet: drop, drag or let it rain"; return; }
+  busy = true; statusEl.textContent = "making a picture from this water…"; lineEl.textContent = "The pond is dreaming…";
+  const t0 = performance.now();
+  try {
+    const res = await fetch("/generate", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: document.getElementById("prompt").value, noise: Array.from(n.noise, v => +v.toFixed(5)) }) });
+    if (!res.ok) throw new Error(await res.text());
+    const blob = await res.blob();
+    if (picture.src.startsWith("blob:")) URL.revokeObjectURL(picture.src);
+    picture.src = URL.createObjectURL(blob); showAbout(); document.getElementById("wait").hidden = true;
+    await picture.decode(); dreamt = document.getElementById("prompt").value; typed = false; newDream(picture); mirrorLoad(picture); Snd.swell();
+    lineEl.textContent = `The mirror dreamt: ${dreamt}`; if (selfDream) setTimeout(lookAtDream, 3000);
+    lastGen = (performance.now() - t0) / 1000;
+    { const c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").drawImage(picture, 0, 0, 256, 256);
+      dreamsLog.push({ src: c.toDataURL("image/jpeg", 0.85), words: dreamt, secs: lastGen, at: new Date() }); }
+    statusEl.textContent = `picture made in ${((performance.now() - t0) / 1000).toFixed(1)} s · same water and words always give the same picture`;
+
+  } catch (e) {
+    statusEl.textContent = location.protocol === "file:" ? "open this page through joy_ripple_server.py (http://127.0.0.1:8287) to make pictures"
+      : "the picture server answered: " + String(e.message || e).slice(0, 160);
+    auto = false; document.getElementById("auto").setAttribute("aria-pressed", false);
+  }
+  busy = false;
+  if (auto) setTimeout(makePicture, 50);
+}
+
+// ---- the loop: the picture falls back into the water ----
+// Its brightness becomes the water's height (zero mean, amplitude 0.3, at rest). With rain, the water scrambles it into
+// noise that passes chance after about 1000 steps, with no trace of the old picture left
+// (feasibility/joy_ripple_picture_in.py: leak 0.002 to 0.008, chance about 0.03). Only then is the next picture made.
+let looping = true, pouredAt = -1;
+const pourCanvas = document.createElement("canvas"); pourCanvas.width = pourCanvas.height = N;
+const pourCtx = pourCanvas.getContext("2d", { willReadFrequently: true });
+function pourPicture(im) {
+  pourCtx.drawImage(im, 0, 0, N, N);
+  const d = pourCtx.getImageData(0, 0, N, N).data, v = new Float32Array(N * N);
+  let m = 0; for (let i = 0; i < N * N; i++) { v[i] = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]; m += v[i]; } m /= N * N;
+  let q = 0; for (let i = 0; i < N * N; i++) q += (v[i] - m) ** 2; const sd = Math.sqrt(q / (N * N)) || 1;
+  for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const i = y * N + x, h = 0.3 * (v[i] - m) / sd; u[i] += h; up[i] += h; }
+  pouredAt = simStep;
+}
+
+// ---- controls ----
+let raining = true, spf = 8, rainEvery = 10, simStep = 0, frame = 0;
+const rainBtn = document.getElementById("rain");
+rainBtn.onclick = () => { raining = !raining; rainBtn.setAttribute("aria-pressed", raining); };
+document.getElementById("still").onclick = () => { u.fill(0); up.fill(0); un.fill(0); };
+document.getElementById("make").onclick = makePicture;
+const autoBtn = document.getElementById("auto");
+autoBtn.onclick = () => { auto = !auto; autoBtn.setAttribute("aria-pressed", auto); if (auto) makePicture(); };
+function segment(id, values, start, onPick) {
+  const el = document.getElementById(id);
+  values.forEach(([v, label]) => { const b = document.createElement("button"); b.textContent = label; b.setAttribute("aria-pressed", v === start);
+    b.onclick = () => { onPick(v); [...el.children].forEach(c => c.setAttribute("aria-pressed", c === b)); }; el.appendChild(b); });
+}
+let touchKind = "drop", touchSize = 0.5, touchIndex = 0;
+segment("kind", [["drop", "drop"], ["ring", "ring"], ["line", "line"], ["many", "many"]], touchKind, v => touchKind = v);
+segment("size", [[0.1, "small"], [0.5, "medium"], [0.9, "large"]], touchSize, v => touchSize = v);
+segment("rainkind", [["drops", "drops"], ["many", "bursts"]], rainKind, v => rainKind = v);
+document.getElementById("prompt").addEventListener("input", () => { typed = true; });
+addEventListener("keydown", e => { if ((e.key === "d" || e.key === "D") && e.target.tagName !== "INPUT") document.body.classList.toggle("dev"); });   // D: the hidden controls, for testing
+const selfBtn = document.getElementById("selfbtn");
+selfBtn.onclick = () => { selfDream = !selfDream; selfBtn.setAttribute("aria-pressed", selfDream); };
+const loopBtn = document.getElementById("loopbtn");
+loopBtn.onclick = () => { looping = !looping; loopBtn.setAttribute("aria-pressed", looping);
+  if (looping) { raining = true; rainBtn.setAttribute("aria-pressed", true); if (picture.src) pourPicture(picture); else makePicture(); } };
+const seg = document.getElementById("spf");
+[1, 2, 4, 8, 16, 32].forEach(v => { const b = document.createElement("button"); b.textContent = v; b.setAttribute("aria-pressed", v === spf);
+  b.onclick = () => { spf = v; [...seg.children].forEach(c => c.setAttribute("aria-pressed", c === b)); }; seg.appendChild(b); });
+let down = false;
+function at(e) { return pondPick ? pondPick(e.clientX, e.clientY) : null; }     // the point of the pond under the pointer
+let last = null;
+side.addEventListener("pointerdown", e => { const P0 = at(e); if (!P0) return; down = true; side.setPointerCapture(e.pointerId); const [x, y] = P0; last = [x, y];
+  touchIndex++; shape(x, y, touchKind, touchSize, (0.5 + touchIndex * B2) % 1, 1.2); if (touchKind !== "line") touchInk(x, y, touchKind, touchSize); });
+side.addEventListener("pointermove", e => { if (!down) return; const P0 = at(e); if (!P0) return; const [x, y] = P0;
+  if (touchKind === "line") { const dx = x - last[0], dy = y - last[1];        // a line follows the direction you drag
+    if (Math.hypot(dx, dy) > 30) { shape(x, y, "line", touchSize, ((Math.atan2(dy, dx) / Math.PI) + 1.5) % 1, 0.6); last = [x, y]; } }
+  else if (Math.hypot(x - last[0], y - last[1]) > 6) { shape(x, y, touchKind === "drop" ? "drop" : touchKind, touchKind === "drop" ? 0 : touchSize, 0, 0.35); last = [x, y]; } });
+side.addEventListener("pointerup", () => { down = false; });
+
+// ---- sound, made live in Web Audio from the piece's own events (no recordings, no downloads) ----
+// rain hiss while it rains, a plink for some rain drops, a bell metal ring when a paint drip lands in the uruli
+// (brighter paint makes a heavier drop, which rings lower and louder), a bubble when a fish touches the surface,
+// a soft swell when a new dream reaches the mirror, and slow music: a drone on D and A with sparse pentatonic bells.
+// sound: the instruments live in joy_sound.js (shared with the film's offline soundtrack). In record mode (?record=1, the
+// frame by frame documentation film) every sound event is logged with its film time instead, and rendered afterwards.
+const Snd = (() => {
+  let s = null, on = false, muted = false, bgm = null;
+  const now = () => s.ac.currentTime, live = () => on && s && s.ac.state === "running";
+  const log = (m, a) => { if (REC && window.__recT !== undefined) window.__sndLog.push({ t: window.__recT, m, a }); };
+  const tick = () => { if (on) s.bell(now()); bgm = setTimeout(tick, s.nextBellGap() * 1000); };
+  return {
+    get on() { return on; },
+    toggle(force) {
+      const want = force === undefined ? !on : force; if (want === on) return; on = want; muted = !want;
+      if (on && !s) { s = makeSnd(new (window.AudioContext || window.webkitAudioContext)()); tick(); } if (!s) return;
+      if (on) s.ac.resume(); s.fade(on, now());
+      document.dispatchEvent(new Event("joysound"));
+    },
+    autostart() { if (!on && !muted) this.toggle(true); },
+    rain() { log("rain", []); if (live()) s.rain(now()); },
+    drip(lum, r) { log("drip", [lum, r]); if (live()) s.drip(lum, r, now()); },
+    bubble() { log("bubble", []); if (live()) s.bubble(now()); },
+    swell() { log("swell", []); if (live()) s.swell(now()); },
+  };
+})();
+{ const b = document.getElementById("sndbtn");
+  const icon = () => { b.setAttribute("aria-pressed", Snd.on); b.setAttribute("aria-label", Snd.on ? "Sound on, press to mute" : "Sound off, press to play");
+    b.innerHTML = `<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5h4.5L16 7v18l-6.5-5.5H5z"/>` +
+      (Snd.on ? `<path d="M20.5 11.5c1.6 1.3 2.4 2.8 2.4 4.5s-.8 3.2-2.4 4.5"/><path d="M23.8 8.4c2.6 2.2 3.9 4.7 3.9 7.6s-1.3 5.4-3.9 7.6"/>` : `<path d="M21 12l7 8M28 12l-7 8"/>`) + `</svg>`; };
+  icon(); document.addEventListener("joysound", icon);
+  b.onclick = () => Snd.toggle();
+  addEventListener("pointerdown", e => { if (!b.contains(e.target)) Snd.autostart(); }, { once: true });   // browsers allow sound only after a touch
+  addEventListener("keydown", e => { if ((e.key === "m" || e.key === "M") && e.target.tagName !== "INPUT") Snd.toggle(); });
+}
+// the first dream moves the title out of the mirror into the corner, where it stays with a few lines about the piece
+function showAbout() {
+  const about = document.getElementById("about"); if (about.classList.contains("shown")) return;
+  const src = document.querySelector("#wait .ml-title"), h = document.getElementById("aboutTitle");
+  h.style.transformOrigin = "0 0"; const from = src.getBoundingClientRect(); about.classList.add("shown"); about.removeAttribute("aria-hidden"); const to = h.getBoundingClientRect();
+  if (from.width && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    h.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.height / to.height})`, color: "#f3e2a9" },
+               { transform: "none", color: "#3a2e14" }], { duration: 1500, easing: "cubic-bezier(.2,.8,.2,1)" });
+}
+function fmt(v) { return Number.isFinite(v) ? v.toFixed(2) : "n/a"; }
+window.__kannadiPerf = () => ({ helpers: waveCtl ? WAVE_HELPERS : 0, ink: !!inkCtl, steps: simStep, spf });   // read only, for joy_perf_probe.py
+function loop() {
+  for (let k = 0; k < spf; k++) {                               // the camera's look after each step is taken during the next step
+    if (raining && simStep % rainEvery === 0) { samplePending(); rainDrop(); }   // (it reads u, which a step only reads), and
+    step(); sampleDue = true; simStep++; }                       // always before a raindrop changes u: the same pictures as before
+  samplePending();
+  inkTick(); koiKiss(frame); mirrorStep(); mirrorDraw(); fallsStep(); renderSide();
+  if (frame % 6 === 0) {
+    const n = currentNoise(); drawTiles(n.noise);
+    const clean = n.ready && !n.info.some(l => l.still) && n.info.every(l => l.lag <= CHANCE64[1]);
+    lastNoise = n; lastClean = clean;
+    if (n.ready && !n.info.some(l => l.still)) { randHist.push([performance.now(), n.info.map(l => l.lag)]); while (randHist.length && performance.now() - randHist[0][0] > 60000) randHist.shift(); }
+    if (!firstDone && clean) { firstDone = true; makePicture(); }
+    if (looping && !busy && mirrorEmpty() && clean) makePicture();   // the next dream: once the mirror is washed clean and the pond's noise is clean
+    if (looping && pouredAt >= 0) statusEl.textContent = `the old dream is in the water · ${Math.min(1000, simStep - pouredAt)} of 1000 steps · ink: ${phase}`;
+    statsEl.innerHTML = !n.ready || n.info.some(l => l.still) ? "the water is too still to make noise yet"
+      : `max |r| over distances 1 to 8, 4 directions, per layer: <b>${n.info.map(l => fmt(l.lag)).join(" · ")}</b> (perfect random numbers on a 64 grid: ${CHANCE64[0]}, up to ${CHANCE64[1]}) · <b>${n.info.filter(l => l.lag <= CHANCE64[1]).length} of 4 inside chance</b><br>layer 1 against layer 2: <b>${fmt(n.cross)}</b> (perfect random numbers: 0, give or take 0.03)`;
+  }
+  frame++; requestAnimationFrame(loop);
+}
+// ---- the eye: a live view of every process and its maths ----
+const randHist = [], spsHist = []; let spsLast = [performance.now(), 0];
+setInterval(() => { const t = performance.now(); if (t - spsLast[0] < 200) return;   // a paused clock (the film) gives no rate
+  spsHist.push([t, (simStep - spsLast[1]) / ((t - spsLast[0]) / 1000)]); spsLast = [t, simStep];
+  while (spsHist.length && t - spsHist[0][0] > 60000) spsHist.shift(); }, 1000);
+const dreamsLog = [];      // this session only: a small copy of each dream, its words, its time
+let rainCount = 0, dripsLanded = 0, kissCount = 0, lastNoise = null, lastClean = false, lastGen = null, lastEye = null, lastDom = null;
+{
+  const dlg = document.getElementById("how"), tb = document.querySelector("#livetab tbody"), boxesEl = document.getElementById("hboxes");
+  document.getElementById("eyebtn").onclick = () => { dlg.showModal(); requestAnimationFrame(() => pick(tabs.find(t => t.getAttribute("aria-selected") === "true"))); };
+  document.getElementById("howclose").onclick = () => dlg.close();
+  const tabs = [...dlg.querySelectorAll('[role="tab"]')], thumb = dlg.querySelector(".seg .thumb");
+  const pick = (t, focus) => { tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+    const vert = getComputedStyle(t.parentElement).flexDirection === "column";
+    if (vert) { thumb.style.width = ""; thumb.style.height = t.offsetHeight + "px"; thumb.style.transform = `translateY(${t.offsetTop}px)`; }
+    else { thumb.style.height = ""; thumb.style.width = t.offsetWidth + "px"; thumb.style.transform = `translateX(${t.offsetLeft}px)`; }
+    if (focus) t.focus({ preventScroll: true }); dlg.scrollLeft = 0; update(); };
+  addEventListener("resize", () => { if (dlg.open) pick(tabs.find(t => t.getAttribute("aria-selected") === "true")); });
+  tabs.forEach((t, i) => { t.onclick = () => pick(t);
+    t.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }; });
+  { const q = new URLSearchParams(location.search).get("how");          // ?how=over|live|math|lim opens the eye on that tab (for documentation shots)
+    if (q) setTimeout(() => { dlg.showModal(); pick(document.getElementById("t-" + q) || tabs[0]); }, 600); }
+  dlg.addEventListener("toggle", () => { if (dlg.open) pick(tabs.find(t => t.getAttribute("aria-selected") === "true")); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  // two rows: the top row runs left to right, the bottom row comes back right to left into the water
+  const BOX = [["rain", "Rain", "p", 10, 30], ["water", "Water", "p", 186, 30], ["camera", "Camera", "o", 362, 30], ["check", "Is it random?", "o", 538, 30],
+    ["model", "Image model", "f", 538, 160], ["mirror", "Mirror", "p", 362, 160], ["drips", "Drips", "o", 186, 160], ["eye", "The eye, CLIP", "f", 538, 270]];
+  const W = 150, H = 64;
+  boxesEl.innerHTML = BOX.map(([id, t, k, x, y], i) => `<rect class="b${k}" id="hb-${id}" x="${x}" y="${y}" width="${W}" height="${H}" rx="10"/>` +
+    `<text class="t" x="${x + W / 2}" y="${y + 27}" text-anchor="middle">${t}</text><text class="s" id="hs-${id}" x="${x + W / 2}" y="${y + 47}" text-anchor="middle"></text>` +
+    (i < 3 ? `<path class="ar" d="M${x + W} ${y + 32}H${x + W + 23}" marker-end="url(#hah)"/>` : "")).join("");
+  const sub = (id, t) => { const el = document.getElementById("hs-" + id); if (el) t = t.charAt(0).toUpperCase() + t.slice(1); el.textContent = t.length > 23 ? t.slice(0, 22) + "…" : t; };
+  let lastT = performance.now(), lastStep = 0, lastFrame = 0, sps = 0, fps = 0;
+  const f3 = v => Number.isFinite(v) ? v.toFixed(3) : "n/a";
+  const LAYC = ["#2c5aa8", "#0b7560", "#b4441c", "#7a4fa0"];
+  const svgEl = id => document.getElementById(id);
+  // y axis helper: values v0..v1 map to rows y0..y1
+  const yMap = (v, v0, v1, y0, y1) => y1 - (Math.min(v1, Math.max(v0, v)) - v0) / (v1 - v0) * (y1 - y0);
+  { // the chance line against grid size: real values from joy_chance_max4_table.json (300 random grids per size)
+    const T = { 12: [0.339, 0.602], 16: [0.2, 0.299], 20: [0.145, 0.204], 24: [0.114, 0.162], 28: [0.095, 0.133], 32: [0.08, 0.109], 36: [0.073, 0.099], 40: [0.065, 0.087],
+      44: [0.056, 0.078], 48: [0.052, 0.071], 52: [0.049, 0.066], 56: [0.044, 0.06], 60: [0.041, 0.055], 64: [0.037, 0.052], 68: [0.036, 0.048], 72: [0.033, 0.046], 76: [0.032, 0.044], 80: [0.03, 0.04] };
+    const ks = Object.keys(T).map(Number), X = k => 50 + (k - 12) / 68 * 570, Y = v => yMap(v, 0, 0.32, 16, 190);
+    const line = i => ks.map((k, j) => `${j ? "L" : "M"}${X(k).toFixed(1)} ${Y(T[k][i]).toFixed(1)}`).join("");
+    let h = `<line class="ax" x1="50" y1="190" x2="620" y2="190"/>`;
+    for (const v of [0, 0.1, 0.2, 0.3]) h += `<line class="ax" x1="50" y1="${Y(v)}" x2="620" y2="${Y(v)}" opacity=".5"/><text x="44" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`;
+    for (const k of [12, 24, 36, 48, 64, 80]) h += `<text x="${X(k)}" y="207" text-anchor="middle">${k}</text>`;
+    h += `<path d="${line(1)}" fill="none" stroke="#b4441c" stroke-width="2"/><path d="${line(0)}" fill="none" stroke="#2c5aa8" stroke-width="2"/>`;
+    h += `<line x1="${X(64)}" y1="16" x2="${X(64)}" y2="190" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".5"/><circle cx="${X(64)}" cy="${Y(0.052)}" r="4" fill="#b4441c"/><circle cx="${X(64)}" cy="${Y(0.037)}" r="4" fill="#2c5aa8"/>`;
+    h += `<text x="${X(64) + 8}" y="${Y(0.052) - 8}">0.052, the line</text><text x="${X(64) + 8}" y="${Y(0.037) + 16}">0.037, typical</text>`;
+    h += `<text x="${X(20)}" y="${Y(0.204) - 10}" fill="#b4441c">95th percentile</text><text x="${X(26)}" y="${Y(0.105) + 22}" fill="#2c5aa8">median</text><text x="620" y="220" text-anchor="end">grid size</text>`;
+    svgEl("ch-chance").innerHTML = h;
+  }
+  { // the drips check: real per layer values from feasibility/joy_ripple_drips_check.json
+    const C = [["Rain only", [0.037, 0.042, 0.067, 0.054, 0.042, 0.058, 0.039, 0.041, 0.05, 0.061, 0.07, 0.048]],
+      ["Drips every 96 steps + fish", [0.044, 0.048, 0.049, 0.049, 0.045, 0.076, 0.042, 0.052, 0.072, 0.048, 0.066, 0.047]],
+      ["Drips every 32 steps", [0.047, 0.089, 0.041, 0.03, 0.062, 0.031, 0.036, 0.05, 0.052, 0.044, 0.052, 0.06]]];
+    const X = v => 200 + (v - 0.02) / 0.075 * 400;
+    let h = `<rect class="band" x="${X(0.02)}" y="8" width="${X(0.052) - X(0.02)}" height="150"/><line class="lim" x1="${X(0.052)}" y1="8" x2="${X(0.052)}" y2="158"/>`;
+    for (const v of [0.02, 0.04, 0.06, 0.08]) h += `<text x="${X(v)}" y="176" text-anchor="middle">${v.toFixed(2)}</text>`;
+    h += `<text x="${X(0.052)}" y="194" text-anchor="middle" fill="#0b7560">line 0.052</text>`;
+    C.forEach(([name, vals], r) => { const y = 34 + r * 48, inn = vals.filter(v => v <= 0.052).length;
+      h += `<text x="0" y="${y + 4}" fill="var(--ink)">${name}</text><text x="0" y="${y + 20}">${inn} of 12 inside</text><line class="ax" x1="200" y1="${y}" x2="600" y2="${y}"/>`;
+      vals.forEach((v, j) => { h += `<circle cx="${X(v).toFixed(1)}" cy="${y + ((j % 3) - 1) * 6}" r="5" fill="${v <= 0.052 ? "#0b7560" : "#b4441c"}" fill-opacity=".8"/>`; }); });
+    svgEl("ch-drips").innerHTML = h;
+  }
+  svgEl("lg-rand").innerHTML = LAYC.map((c, i) => `<span class="key"><span class="sw" style="background:${c};border-color:${c}"></span>layer ${i + 1}</span>`).join("") +
+    `<span class="key"><span class="sw" style="background:rgba(11,117,96,.12);border-color:#0b7560"></span>inside the line (≤ 0.052)</span>`;
+  function drawLive() {
+    const now = performance.now(), X = t => 40 + (1 - (now - t) / 60000) * 670;
+    { const Y = v => yMap(v, 0, 0.12, 10, 180);
+      let h = `<rect class="band" x="40" y="${Y(0.052)}" width="670" height="${Y(0) - Y(0.052)}"/><line class="lim" x1="40" y1="${Y(0.052)}" x2="710" y2="${Y(0.052)}"/>`;
+      for (const v of [0, 0.04, 0.08, 0.12]) h += `<text x="34" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`;
+      for (const s of [60, 40, 20, 0]) h += `<text x="${X(now - s * 1000)}" y="200" text-anchor="middle">${s ? "−" + s + " s" : "now"}</text>`;
+      const runs = []; randHist.forEach((d, i) => { if (!i || d[0] - randHist[i - 1][0] > 1500) runs.push([]); runs[runs.length - 1].push(d); });   // pauses stay gaps
+      for (let L = 0; L < 4; L++) for (const run of runs) { const pts = run.map(([t, v]) => `${X(t).toFixed(1)},${Y(v[L]).toFixed(1)}`).join(" ");
+        h += `<polyline points="${pts}" fill="none" stroke="${LAYC[L]}" stroke-width="1.8" stroke-linejoin="round"/>`; }
+      if (!randHist.length) h += `<text x="375" y="100" text-anchor="middle">the water is still mixing</text>`;
+      svgEl("ch-rand").innerHTML = h; }
+    { const top = Math.max(100, ...spsHist.map(d => d[1])) * 1.15, Y = v => yMap(v, 0, top, 10, 96);
+      const pts = spsHist.map(([t, v]) => `${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+      let h = `<line class="ax" x1="40" y1="96" x2="710" y2="96"/><text x="34" y="100" text-anchor="end">0</text><text x="34" y="${Y(top / 1.15) + 4}" text-anchor="end">${(top / 1.15).toFixed(0)}</text>`;
+      if (pts) h += `<polyline points="${pts}" fill="none" stroke="#2c5aa8" stroke-width="2"/>`;
+      for (const s of [60, 40, 20, 0]) h += `<text x="${X(now - s * 1000)}" y="114" text-anchor="middle">${s ? "−" + s + " s" : "now"}</text>`;
+      svgEl("ch-sps").innerHTML = h; }
+    const cpy = (id, src, sw, sh) => { const c = svgEl(id), g = c.getContext("2d"); g.fillStyle = "#10161a"; g.fillRect(0, 0, c.width, c.height);
+      if (src && sw) { const k = Math.min(c.width / sw, c.height / sh); g.drawImage(src, (c.width - sw * k) / 2, (c.height - sh * k) / 2, sw * k, sh * k); } };
+    cpy("pic-dream", picture.complete && picture.naturalWidth ? picture : null, picture.naturalWidth, picture.naturalHeight);
+    cpy("pic-mirror", mcv, MW, MH); cpy("pic-dye", pondCv, pondCv.width, pondCv.height);
+  }
+  let dreamsDrawn = -1, cropsDrawn = false;
+  function drawDreams() {
+    const key = dreamsLog.length * 10 + dreamsLog.filter(d => d.saw).length; if (key === dreamsDrawn) return; dreamsDrawn = key;
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    document.getElementById("dreamgrid").innerHTML = dreamsLog.length ? dreamsLog.slice().reverse().map((d, i) =>
+      `<figure><img src="${d.src}" alt="${esc(d.words)}"><figcaption>${esc(d.words)}<span>dream ${dreamsLog.length - i} · ${d.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · ${d.secs.toFixed(1)} s${d.saw ? " · the eye saw " + esc(d.saw) : ""}</span></figcaption></figure>`).join("")
+      : `<p class="muted">No dream yet. The first one comes when the water is mixed.</p>`;
+  }
+  function drawCrops() {        // the inspiration tab shows parts of our own painting
+    if (cropsDrawn) return; const art = new Image(); art.src = "joy_scene.png"; cropsDrawn = true;
+    art.onload = () => document.querySelectorAll("#p-insp canvas[data-crop]").forEach(c => { const [x, y, w, h] = c.dataset.crop.split(",").map(Number);
+      const k = art.naturalWidth / 1488;                       // crops are given on the 1488 wide layout; the painting may be finer
+      c.getContext("2d").drawImage(art, x * k, y * k, w * k, h * k, 0, 0, c.width, c.height); });
+  }
+  function update() {
+    if (!dlg.open) return;
+    if (!document.getElementById("p-dreams").hidden) drawDreams();
+    if (!document.getElementById("p-insp").hidden) drawCrops();
+    if (!document.getElementById("p-live").hidden) drawLive();
+    const now = performance.now(), dt = (now - lastT) / 1000;
+    if (dt > 0.2) { sps = (simStep - lastStep) / dt; fps = (frame - lastFrame) / dt; lastT = now; lastStep = simStep; lastFrame = frame; }
+    let e = 0; for (let i = 0; i < N * N; i += 97) e += u[i] * u[i]; e /= Math.ceil(N * N / 97);
+    let wet = 0; for (let p = 0; p < MW * MH; p += 7) if (mwet[p] > 0.08) wet++; wet = wet / Math.ceil(MW * MH / 7);
+    const runners = mDrops.filter(d => d.vy > 0.05).length, n = lastNoise;
+    const inside = n && n.ready ? n.info.filter(l => l.lag <= CHANCE64[1]).length : 0;
+    let next;
+    if (busy) next = "the image model is making the picture now";
+    else if (!mHasTarget) next = lastClean ? "the first dream is coming" : "waiting for the water to mix";
+    else if (!mDrain) next = `the dream rests on the mirror, washing starts in ${Math.max(0, 32 - (now - mShownAt) / 1000).toFixed(0)} s`;
+    else if (!mirrorEmpty()) next = `the rain is washing the mirror, ${Math.max(0, 16 - (now - drainAt) / 1000).toFixed(0)} s left`;
+    else next = lastClean ? "the next dream is starting" : "waiting until all four layers are inside the line";
+    sub("rain", `${rainCount.toLocaleString()} drops so far`); sub("water", `step ${simStep.toLocaleString()}`);
+    sub("camera", "64 × 64 × 4 numbers"); sub("check", n && n.ready ? `${inside} of 4 inside` : "mixing");
+    sub("model", busy ? "working…" : lastGen ? `last one ${lastGen.toFixed(1)} s` : "waiting");
+    sub("mirror", `${mDrops.length} drops on the glass`); sub("drips", `${dripsLanded} fallen in`);
+    sub("eye", lastEye ? `saw ${lastEye.saw_subject}` : "has not looked yet");
+    document.getElementById("hb-model").setAttribute("stroke-width", busy ? 3 : 1);
+    document.getElementById("hb-check").setAttribute("stroke-width", lastClean ? 3 : 1);
+    const sw = lastDom ? lastDom.map(d => `<span class="chip" style="background:rgb(${d.rgb.map(v => v | 0).join(",")})"></span>${Math.round(d.share * 100)}%`).join(" ") : "no dream yet";
+    const rows = [
+      ["Water steps", `${simStep.toLocaleString()} · ${sps.toFixed(0)} per second · ${fps.toFixed(0)} frames per second`],
+      ["Rain so far", `${rainCount.toLocaleString()} drops, one every 10 steps`],
+      ["Water energy, mean u²", e.toExponential(2)],
+      ["Noise, ρ<sub>max</sub> per layer", n && n.ready ? n.info.map(l => `<span class="${l.lag <= CHANCE64[1] ? "ok" : "no"}">${f3(l.lag)}</span>`).join(" · ") + ` (line 0.052, typical 0.037)` : "mixing"],
+      ["Layer 1 against layer 2", n && n.ready ? `${f3(n.cross)} (random numbers give 0, give or take 0.03)` : "n/a"],
+      ["Ready for a picture", lastClean ? "yes, all four layers inside the line" : `no, ${inside} of 4 inside`],
+      ["Last picture", lastGen ? `${lastGen.toFixed(1)} s on the laptop GPU · “${dreamt}”` : "none yet"],
+      ["The eye saw", lastEye ? `${lastEye.saw} (${lastEye.seconds} s)` : "not yet"],
+      ["Next words", lastEye ? lastEye.next : document.getElementById("prompt").value],
+      ["Mirror", `${mDrops.length} drops, ${runners} running down, ${(wet * 100).toFixed(0)}% of the glass wet`],
+      ["Into the water", `${dripsLanded} paint drips, ${kissCount} fish touches`],
+      ["The dream's main colours", sw],
+      ["Next", next]];
+    const cap = b => /^[a-z]/.test(b) ? b.charAt(0).toUpperCase() + b.slice(1) : b;      // sentence case
+    tb.innerHTML = rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${cap(b)}</td></tr>`).join("");
+  }
+  setInterval(update, 250);
+  addEventListener("keydown", e => { if ((e.key === "e" || e.key === "E") && e.target.tagName !== "INPUT") dlg.open ? dlg.close() : (dlg.showModal(), update()); });
+}
+drop(N * 0.38, N * 0.42, 1.2); drop(N * 0.62, N * 0.55, 1.0); drop(N * 0.5, N * 0.3, 0.8);
+loop();
+
+// ---- record mode (?record=1): the documentation film drives the piece the way a visitor would ----
+// joy_film.py replaces the clock (frame exact, 60 fps) and calls __recordFrame(t) before each frame. Touches are the same
+// code path as a real pointer, plus a soft ring so the viewer of the film can see where the finger was.
+if (REC) {
+  const Q = new URLSearchParams(location.search), ring = document.createElement("div"); ring.className = "rec-touch"; document.body.appendChild(ring);
+  const TOUCH = (Q.get("touch") || "").split(" ").filter(Boolean).map(k => k.split(",").map(Number));   // "t,fx,fy t,fx,fy" in the pond's screen box
+  const HOW_AT = +(Q.get("howat") || 0), HOW_END = +(Q.get("howend") || 0), HOW_TAB = Q.get("howtab") || "live";
+  function recTouch(fx, fy) {
+    const r = side.getBoundingClientRect(), cx = r.left + fx * r.width, cy = r.top + fy * r.height, P0 = pondPick ? pondPick(cx, cy) : null; if (!P0) return;
+    const [x, y] = P0; touchIndex++; shape(x, y, touchKind, touchSize, (0.5 + touchIndex * B2) % 1, 1.2); if (touchKind !== "line") touchInk(x, y, touchKind, touchSize);
+    ring.style.left = cx + "px"; ring.style.top = cy + "px";
+    ring.animate([{ opacity: 0.9, transform: "translate(-50%, -50%) scale(.35)" }, { opacity: 0, transform: "translate(-50%, -50%) scale(1.5)" }], { duration: 1100, easing: "cubic-bezier(.2,.8,.2,1)" });
+    mark("touch");
+  }
+  let ti = 0, howDone = false, howClosed = false;
+  window.__recordFrame = t => {
+    window.__recT = t;
+    while (ti < TOUCH.length && t >= TOUCH[ti][0]) { recTouch(TOUCH[ti][1], TOUCH[ti][2]); ti++; }
+    if (HOW_AT && !howDone && t >= HOW_AT) { howDone = true; document.getElementById("eyebtn").click(); const tab = document.getElementById("t-" + HOW_TAB); if (tab) tab.click(); if (document.activeElement) document.activeElement.blur(); mark("how opened"); }
+    if (HOW_END && howDone && !howClosed && t >= HOW_END) { howClosed = true; document.getElementById("how").close(); mark("how closed"); }
+  };
+}
+}   // end of the piece's block
+</script>
+</body>
+</html>

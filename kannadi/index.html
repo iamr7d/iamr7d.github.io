@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kannadi documentation</title>
+<meta name="claude:search" content="Documentation page for Kannadi, a live generative artwork in which rain ripples on simulated water in a bronze bowl become the starting noise of an image model and each picture appears on a gilded mirror. It holds the documentation film, four stills, the loop step by step, key numbers, the artwork's lineage, honest limits and credits. Misty painted tones with gilded gold, a Malayalam title.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manjari:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ece6e0,#111615);--ink:light-dark(#1d211e,#ebe5da);--dim:light-dark(#5b5a52,#a9a497);--gold:light-dark(#9a6e1c,#d8b25c);--pond:#1f342b;--pondink:#eef0e6;--line:light-dark(#cfc5b8,#2c3330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--gold)}
+.film{background:#0d1110;padding:0}
+.film video{width:100%;max-height:86vh;aspect-ratio:16/9;object-fit:contain;background:#0d1110;margin-inline:auto}
+.title{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.ml{font:700 clamp(56px,8vw,104px)/1.05 Manjari,sans-serif;margin:0}
+.dict{font:italic 600 clamp(24px,2.4vw,32px)/1.2 "Cormorant Garamond",serif;margin:6px 0 4px}
+.dict span{font:italic 400 .62em "EB Garamond",serif;color:var(--dim);margin-left:.3em}
+.sense{font:italic 500 19px/1.3 "Cormorant Garamond",serif;color:var(--dim)}
+.sense b{font:600 15px "EB Garamond",serif;color:var(--gold);font-style:normal}
+.thesis{font:500 clamp(28px,3.2vw,42px)/1.12 "Cormorant Garamond",serif;margin:0 0 12px}
+.by{font:italic 500 17px "Cormorant Garamond",serif;color:var(--dim)}
+.loop{background:var(--pond);color:var(--pondink)}
+.loop h2{color:var(--pondink)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+.steps li{border-top:2px solid #d8b25c;padding-top:12px}
+.steps h3{color:#f1dfa8;font-size:22px}
+.steps p{font-size:16px;color:#d9ddd2}
+.back{margin-top:18px;color:#d9ddd2;font-style:italic}
+.q{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px)}
+.pull{font:italic 600 clamp(30px,3.4vw,46px)/1.12 "Cormorant Garamond",serif;color:var(--gold);margin:0}
+.stills{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.stills figure{flex:0 0 min(86%,760px);scroll-snap-align:start;margin:0}
+.stills img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+figcaption{font-size:15px;color:var(--dim);margin-top:8px}
+.nav{display:flex;gap:10px;margin-top:10px}
+button{font:500 16px "EB Garamond",serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font:600 clamp(32px,3.6vw,46px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.figs span{font-size:16px;color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,64px)}
+blockquote{margin:0 0 14px;font:italic 500 21px/1.35 "Cormorant Garamond",serif}
+blockquote cite{display:block;font:400 15px "EB Garamond",serif;color:var(--dim);font-style:normal;margin-top:2px}
+.limits li{margin-bottom:10px;max-width:72ch}
+.limits b{color:var(--gold);font-weight:500}
+.credits{font-size:16px;color:var(--dim)}
+.credits p{max-width:90ch}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.title,.q,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps,.figs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.stills{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:14px;left:16px;z-index:50;font:500 14px/1 system-ui,sans-serif;color:#2b2620;background:rgba(255,253,248,.85);padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12)">&larr; Rahulraj P V</a>
+
+<section class="film" aria-label="Documentation film">
+  <video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="kannadi_film_web.mp4">The documentation film of Kannadi, 90 seconds with sound.</video>
+</section>
+
+<header class="band"><div class="wrap title">
+  <div>
+    <h1 class="ml" lang="ml">കണ്ണാടി</h1>
+    <p class="dict">Kannadi <span>/kaṇṇāṭi/ &nbsp;n.</span></p>
+    <p class="sense"><b>1.</b> Mirror &nbsp;<b>2.</b> Glass, spectacles</p>
+  </div>
+  <div>
+    <p class="thesis">An image model starts every picture from random numbers. Here the noise is rain on water.</p>
+    <p class="by">Rahulraj Pulikkodan Valappil, 2026. Live generative work for one screen. Film recorded frame by frame from the live piece at 60 frames a second, with its own sound. In the film each dream appears 6.5 seconds after it is asked, the time the model takes on this laptop (6.3 to 6.9 seconds in three runs), because recording slows the shared graphics card.</p>
+  </div>
+</div></header>
+
+<section class="band loop" aria-labelledby="loop-h"><div class="wrap">
+  <h2 id="loop-h">One loop, never the same twice</h2>
+  <ol class="steps" id="steps"></ol>
+  <p class="back">Then the drips are in the water, the water makes new noise, and the loop begins again.</p>
+</div></section>
+
+<section class="band" aria-labelledby="q-h"><div class="wrap q">
+  <div>
+    <h2 id="q-h" class="pull">When a picture is made from rain, whose picture is it?</h2>
+  </div>
+  <div>
+    <p>Rain falls into an uruli, the wide bell metal bowl of Kerala, where lotus grows and koi swim. The water is a live simulation of the wave equation. A virtual camera reads only its moving surface, and those readings become the starting noise of the image model. A picture may form only when the ripples have mixed enough to pass the same statistical test that true randomness passes. Then it condenses on a gilded mirror above the bowl.</p>
+    <p>Rain runs down the glass and carries the paint with it. The drips fall back into the bowl, and their colour and weight stir the water that will make the next picture. A vision model looks at each dream and chooses the words for the next one, so the work drifts from image to image and never repeats.</p>
+    <p>Image generators are built on diffusion, the physics of heat spreading out and forgetting. Ripples follow the wave equation, which travels and remembers. We put a wave where the model expects heat. The rain's picture, the model's, or yours, if you touched the water a moment before?</p>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="st-h" style="padding-top:0"><div class="wrap">
+  <h2 id="st-h">Stills</h2>
+  <div class="stills" id="stills" tabindex="0" aria-label="Stills, scroll sideways"></div>
+  <div class="nav"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</div></section>
+
+<section class="band" aria-labelledby="n-h" style="padding-top:0"><div class="wrap">
+  <h2 id="n-h">The numbers behind it</h2>
+  <div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band" aria-labelledby="l-h" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="l-h">Made after</h2>
+    <h3>The Aranmula kannadi</h3>
+    <p>The metal mirror of Aranmula in Kerala is cast from copper and tin and polished by hand until the metal itself reflects. There is no glass behind it. The mirror in this work reflects nothing in front of it. It shows what the water made.</p>
+    <h3>The uruli and the garden</h3>
+    <p>The uruli is the wide bronze vessel of Kerala homes and temples, often filled with water and flowers. The garden around it was painted by the same image model in the manner of a Chinese gongbi landscape, refined over a few passes, and then fixed. Only the bowl, the mirror and the rain are alive.</p>
+  </div>
+  <div>
+    <h2>Reflections in water</h2>
+    <blockquote>Narcissus loved an image on a pond.<cite>after Ovid, Metamorphoses, book 3</cite></blockquote>
+    <blockquote>The flowing river is never the same water.<cite>after Kamo no Chōmei, Hōjōki, 1212</cite></blockquote>
+    <blockquote>The whole moon is held in a single dewdrop.<cite>after Dōgen, Genjōkōan, 1233</cite></blockquote>
+    <p>Here the water does not only hold an image. It makes one, and then takes it back.</p>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="h-h" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="h-h">What is shown, and what is not</h2>
+    <ul class="limits">
+      <li><b>The water and the camera are simulated.</b> A damped wave equation on a 640 by 640 grid stands in for a real bowl. The rain falls on a fixed low discrepancy sequence, and no random number generator feeds the pictures. The water is their only source of noise.</li>
+      <li><b>Water noise against random noise.</b> In a first fair test with rules written in advance (8 ponds against 8 random seeds, 3 prompts), water noise gave pictures as close to the prompt and as sharp as random noise. Variety was lower for one prompt of three, so the pre set rule was not passed. The work does not claim better or more varied pictures.</li>
+      <li><b>The drips.</b> A check with a rule written in advance asked whether drips and koi keep the noise inside chance on at least 11 of 12 layers. Rain alone reached 7 of 12 and rain with drips 9 of 12, so the rule failed for both. Every picture is still gated live, with all 4 layers inside chance before it may form.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>To show it</h2>
+    <p>One computer with a modest graphics card runs everything in a web browser, offline, with fonts and models on the machine. A single landscape screen (16 by 9 works, wider is better) with speakers or headphones. Visitors touch the water with a mouse or a touch screen. A view inside the work, behind the eye button, shows every step and its maths live.</p>
+    <p>If a live computer is not possible, the film can loop instead.</p>
+  </div>
+</div></section>
+
+<footer class="band credits" style="padding-top:0"><div class="wrap">
+  <p>Image model Realistic Vision 5.1, a Stable Diffusion 1.5 model (CreativeML OpenRAIL-M licence), with the sd-vae-ft-mse decoder, run unchanged with deterministic DDIM sampling. CLIP ViT-B/32 chooses the next words. Water, koi, lotus, mirror, rain and sound are written for the piece in WebGL, canvas and Web Audio. Fonts Manjari, Cormorant Garamond and EB Garamond (SIL Open Font License).</p>
+  <p>Kannadi, Rahulraj Pulikkodan Valappil, 2026.</p>
+</div></footer>
+
+<script>
+{
+  const steps = [
+    ["Rain", "Rain falls into the bowl. Each drop starts a ripple, and the ripples cross and mix."],
+    ["Noise", "A virtual camera reads the moving surface on a 64 by 64 grid at four moments, 16 steps apart, and ranks the readings into the bell shaped numbers an image model starts from."],
+    ["A test for chance", "A picture may form only when every layer is as unpatterned as true random numbers, judged against 300 simulated random grids."],
+    ["The dream", "The image model turns the water's noise into a picture, which condenses on the mirror through the rain and rests there."],
+    ["The wash", "Rain runs down the glass and carries the paint away. The drips fall into the bowl with the colour of the point where they left the mirror."]
+  ];
+  document.getElementById("steps").innerHTML = steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("");
+
+  const stills = [
+    ["stills/1_title.jpg", "Before the first dream. The title rests in the empty mirror while rain falls and a visitor touches the water."],
+    ["stills/2_dream.jpg", "A dream on the mirror. The title has moved to the corner with a few lines about the work."],
+    ["stills/3_wash.jpg", "The rain washes the dream off the glass. Runs of paint drip into the bowl."],
+    ["stills/4_process.jpg", "The view inside the work. The live noise from the water, its test against chance, and the steps behind each picture."]
+  ];
+  document.getElementById("stills").innerHTML = stills.map(([src, cap]) => `<figure><img src="${src}" alt="${cap}" loading="lazy" width="1920" height="1080"><figcaption>${cap}</figcaption></figure>`).join("");
+  const box = document.getElementById("stills");
+  const go = d => { const w = box.firstElementChild.getBoundingClientRect().width + 16; box.scrollBy({ left: d * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  document.getElementById("prev").onclick = () => go(-1);
+  document.getElementById("next").onclick = () => go(1);
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+
+  const figs = [
+    ["640 × 640", "grid of the simulated water"],
+    ["4 × 64 × 64", "numbers read from it for each picture"],
+    ["0.052", "largest pattern allowed, the edge of chance"],
+    ["about 7 s", "for the model to dream, on a laptop graphics card"],
+    ["32 s", "a dream rests on the mirror before the rain takes it"],
+    ["1", "source of noise for the pictures, the water"]
+  ];
+  document.getElementById("figs").innerHTML = figs.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
