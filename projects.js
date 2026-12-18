@@ -317,12 +317,6 @@
   };
 
   drawHelix();
-  if (REDUCED) {
-    for (var q = 0; q < N; q++) { read[q] = true; rungs[q].classList.add("is-read"); }
-    drawHelix(); count(N);
-    verdict.textContent = "Likely to succeed"; prob.textContent = "0.86"; dna.classList.add("is-done");
-    return;
-  }
   whenSeen(dna, dnaPlay, dnaClear);
 })();
 
@@ -360,3 +354,6 @@
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.unobserve(e.target); setTimeout(fit, 1400); } }), { threshold: .2 }); st.forEach(x => io2.observe(x));
   addEventListener("load", fit); addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); }); setTimeout(fit, 400); setTimeout(fit, 2500);
 })();
+
+/* group headings: the underline draws in */
+(() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); } }), { threshold: .6 }); document.querySelectorAll(".cp-sub").forEach(d => io.observe(d)); })();
