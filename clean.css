@@ -1579,3 +1579,56 @@ header.top3.hdr .hdr__panel {
   -webkit-backdrop-filter: blur(30px) saturate(2) !important; backdrop-filter: blur(30px) saturate(2) !important;
   border: 1px solid rgba(255,255,255,.6) !important;
 }
+
+/* Projects menu: readable glass panel + animated icons */
+header.top3.hdr .hdr__panel { background: rgba(252,251,248,.93) !important; -webkit-backdrop-filter: blur(30px) saturate(1.8) !important; backdrop-filter: blur(30px) saturate(1.8) !important; border: 1px solid rgba(255,255,255,.8) !important; box-shadow: inset 0 1px 0 #fff, 0 24px 60px -20px rgba(20,24,40,.35), 0 2px 8px rgba(20,24,40,.08) !important; }
+.hdr__panel a { display: grid !important; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; }
+.hdr__panel a > b, .hdr__panel a > span { grid-column: 2; }
+.hdr__panel .hic { grid-row: 1 / span 2; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #ff3d00; background: linear-gradient(180deg, #fff, #f3efe7); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 2px 6px rgba(20,24,40,.06); transition: transform .25s, background .25s, color .25s; }
+.hdr__panel .hic svg { width: 20px; height: 20px; overflow: visible; }
+.hdr__panel a:hover .hic { transform: scale(1.08) rotate(-4deg); background: #ff3d00; color: #fff; }
+.hdr__panel .hic * { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .a-look { animation: aLook 3.2s ease-in-out infinite; }
+  @keyframes aLook { 0%,100% { transform: translateX(0) } 30% { transform: translateX(-2.5px) } 65% { transform: translateX(2.5px) } }
+  .a-ping { animation: aPing 2.4s ease-out infinite; }
+  @keyframes aPing { 0% { transform: scale(.4); opacity: .9 } 100% { transform: scale(1.1); opacity: 0 } }
+  .a-move { animation: aMove 2.6s ease-in-out infinite; }
+  @keyframes aMove { 0%,100% { transform: translate(0,0) } 50% { transform: translate(6px,-1px) } }
+  .a-draw { animation: aDraw 2.2s linear infinite; }
+  @keyframes aDraw { from { stroke-dashoffset: 80 } to { stroke-dashoffset: 0 } }
+  .a-wave { animation: aWave 2.8s ease-in-out infinite; }
+  @keyframes aWave { 0%,100% { transform: scaleX(1) } 50% { transform: scaleX(-1) } }
+  .a-blink { animation: aBlink 1.6s steps(2) infinite; }
+  @keyframes aBlink { 50% { opacity: .2 } }
+  .a-bar { animation: aBar 1s ease-in-out infinite; transform-origin: center; }
+  .a-bar.a2 { animation-delay: -.2s } .a-bar.a3 { animation-delay: -.4s } .a-bar.a4 { animation-delay: -.6s } .a-bar.a5 { animation-delay: -.8s }
+  @keyframes aBar { 0%,100% { transform: scaleY(.45) } 50% { transform: scaleY(1) } }
+  .a-drop { animation: aDrop 1.8s ease-in infinite; }
+  @keyframes aDrop { 0% { transform: translateY(-4px); opacity: 0 } 25% { opacity: 1 } 100% { transform: translateY(4px); opacity: 0 } }
+  .a-sway { animation: aSway 3s ease-in-out infinite; transform-origin: bottom center !important; }
+  @keyframes aSway { 0%,100% { transform: rotate(-8deg) } 50% { transform: rotate(8deg) } }
+  .a-flame { animation: aFlame .9s ease-in-out infinite alternate; transform-origin: bottom center !important; }
+  @keyframes aFlame { from { transform: scale(.85,.9) } to { transform: scale(1.1,1.15) } }
+  .a-bounce { animation: aBounce 1.6s cubic-bezier(.3,1.6,.5,1) infinite; }
+  @keyframes aBounce { 0%,60%,100% { transform: translateY(0) } 30% { transform: translateY(-3px) } }
+  .a-pop1 { animation: aPop 2.4s ease-in-out infinite; } .a-pop2 { animation: aPop 2.4s ease-in-out infinite -1.2s; }
+  @keyframes aPop { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+  .a-spin { animation: aSpin 3s linear infinite; transform-origin: 12px 12px !important; transform-box: view-box !important; }
+  @keyframes aSpin { to { transform: rotate(360deg) } }
+}
+
+/* let the dropdown blur work: move the nav pill's glass to a pseudo layer */
+header.top3.hdr .hdr__nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: none !important; position: relative; isolation: isolate; }
+header.top3.hdr .hdr__nav::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.16) 55%, rgba(255,255,255,.26) 100%);
+  -webkit-backdrop-filter: blur(28px) saturate(2.1) brightness(1.08); backdrop-filter: blur(28px) saturate(2.1) brightness(1.08); }
+header.top3.hdr .hdr__panel { background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(250,248,243,.5)) !important; -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(1.05) !important; backdrop-filter: blur(26px) saturate(1.9) brightness(1.05) !important; }
+
+/* final: clearer pills, nested-blur fix, solid dropdown */
+header.top3.hdr > a.mid, header.top3.hdr .hdr__burger {
+  background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.06)) !important; }
+header.top3.hdr .hdr__nav:not(.is-open) { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+header.top3.hdr .hdr__nav:not(.is-open)::before { background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.06)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06); }
+header.top3.hdr .hdr__panel { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,248,243,.86)) !important; -webkit-backdrop-filter: blur(30px) saturate(1.8) !important; backdrop-filter: blur(30px) saturate(1.8) !important; }

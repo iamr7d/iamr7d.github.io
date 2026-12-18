@@ -37,3 +37,29 @@
     clearTimeout(t); t = setTimeout(function () { h.classList.remove("is-away"); }, 260);
   }, { passive: true });
 })();
+
+/* Animated icons for the Projects menu */
+(() => {
+  const S = (inner) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  const I = {
+    "p-joy": S('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="a-look" cx="12" cy="12" r="3"/>'),
+    "p-adam": S('<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle class="a-ping" cx="12" cy="12" r="10" stroke-opacity=".5"/>'),
+    "p-track": S('<circle class="a-move" cx="9" cy="12" r="2.2" fill="currentColor" stroke="none"/><rect class="a-move" x="5" y="8" width="8" height="8" rx="1.5" stroke-dasharray="2 2"/>'),
+    "p-engage": S('<path class="a-draw" d="M2 12h4l2-5 3 10 3-7 2 2h6" stroke-dasharray="40" />'),
+    "p-ndna": S('<g class="a-wave"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12s10 6 10 6"/></g><path d="M9 7h6M9 17h6" stroke-opacity=".6"/>'),
+    "p-gradient": S('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 3l3 3 3-3"/><rect class="a-blink" x="6" y="9" width="12" height="6" rx="1" fill="currentColor" stroke="none" fill-opacity=".25"/>'),
+    "p-dino": S('<path class="a-bar a1" d="M5 9v6"/><path class="a-bar a2" d="M9 6v12"/><path class="a-bar a3" d="M13 8v8"/><path class="a-bar a4" d="M17 5v14"/><path class="a-bar a5" d="M21 10v4"/>'),
+    "p-kannadi": S('<ellipse cx="12" cy="9" rx="5" ry="6.5"/><path d="M5 21h14"/><path class="a-drop" d="M12 13.5c-1 1.4-1.6 2.3-1.6 3a1.6 1.6 0 003.2 0c0-.7-.6-1.6-1.6-3z" fill="currentColor" stroke="none"/>'),
+    "p-mayilpeeli": S('<g class="a-sway"><path d="M12 22V8"/><path d="M12 3c3.6 2.2 4.6 6.6 0 11-4.6-4.4-3.6-8.8 0-11z"/><circle cx="12" cy="8" r="1.8"/></g>'),
+    "p-silhouette": S('<path class="a-flame" d="M12 2.5c1.6 1.8 1.6 3.4 0 4.6-1.6-1.2-1.6-2.8 0-4.6z" fill="currentColor" stroke="none"/><path d="M9 21l1.5-6.5L8 11l4-2 4 2-2.5 3.5L15 21"/><path d="M12 9V7"/>'),
+    "p-pitute": S('<path class="a-bounce" d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle class="a-bounce" cx="12" cy="10" r="2.3"/>'),
+    "p-madhuri": S('<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l10-5"/><circle cx="15.5" cy="14.5" r="2.5"/><path class="a-blink" d="M6.5 13h4M6.5 16h4"/>'),
+    "p-shoo": S('<path class="a-pop1" d="M3 6.5A2.5 2.5 0 015.5 4h7A2.5 2.5 0 0115 6.5v3A2.5 2.5 0 0112.5 12H8l-3 2.5V12A2.5 2.5 0 013 9.5z"/><path class="a-pop2" d="M21 13.5A2.5 2.5 0 0018.5 11h-.5v1a3.5 3.5 0 01-3.5 3.5H11v.5a2.5 2.5 0 002.5 2.5H16l3 2.5V18.5a2.5 2.5 0 002-2.4z"/>'),
+    "p-windmill": S('<path d="M12 12l-2.5 10h5z"/><g class="a-spin"><path d="M12 12V3.5l2.5 1.5zM12 12l7.4 4.2-2.6 1.3zM12 12l-7.4 4.2.2-2.9z"/></g>')
+  };
+  document.querySelectorAll("#hdrProj a").forEach(a => {
+    const k = (a.getAttribute("href") || "").slice(1);
+    if (!I[k] || a.querySelector(".hic")) return;
+    const i = document.createElement("i"); i.className = "hic"; i.innerHTML = I[k]; a.prepend(i);
+  });
+})();
