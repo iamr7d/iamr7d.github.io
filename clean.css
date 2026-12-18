@@ -1632,3 +1632,7 @@ header.top3.hdr .hdr__nav:not(.is-open) { background: none !important; -webkit-b
 header.top3.hdr .hdr__nav:not(.is-open)::before { background: linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.06)) !important;
   -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.06); backdrop-filter: blur(22px) saturate(190%) brightness(1.06); }
 header.top3.hdr .hdr__panel { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(250,248,243,.86)) !important; -webkit-backdrop-filter: blur(30px) saturate(1.8) !important; backdrop-filter: blur(30px) saturate(1.8) !important; }
+
+/* name pill only at the top of the page */
+header.top3.hdr > a.mid { transition: opacity .3s, transform .3s; }
+@media (min-width: 901px) { header.top3.hdr.is-scrolled > a.mid { opacity: 0 !important; transform: translateY(-8px); pointer-events: none; } }
