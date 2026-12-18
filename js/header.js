@@ -24,3 +24,4 @@
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();
+(() => { const h = document.querySelector(".hdr"); if (!h) return; const f = () => h.classList.toggle("is-scrolled", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();

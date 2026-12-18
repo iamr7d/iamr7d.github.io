@@ -340,3 +340,22 @@
     else { ag.forEach(a => a.classList.remove("is-on")); li = (li + 1) % lines.length; ci = 0; phase = 0; el.textContent = ""; setTimeout(type, 900); }
   })();
 })();
+
+/* ── project screens: height from their own content, doodles between them ── */
+(() => {
+  const st = [...document.querySelectorAll(".stage--cp")]; if (!st.length) return;
+  const fit = () => st.forEach(s => {
+    s.style.removeProperty("min-height");
+    if (innerWidth < 1280) return;
+    const top = s.getBoundingClientRect().top;
+    let b = 0; s.querySelectorAll(".kinfo, .rcol, .trio__mid").forEach(e => { b = Math.max(b, e.getBoundingClientRect().bottom - top); });
+    s.style.setProperty("min-height", Math.ceil(b + 34) + "px", "important");
+    for (let k = 0; k < 4; k++) {
+      const S = s.getBoundingClientRect(); let over = 0;
+      s.querySelectorAll(".kinfo, .rcol, .trio__mid").forEach(e => { const r = e.getBoundingClientRect(); over = Math.max(over, r.bottom - (S.bottom - 30), (S.top + 30) - r.top); });
+      if (over <= 0) break;
+      s.style.setProperty("min-height", Math.ceil(S.height + over * 2) + "px", "important");
+    }
+  });
+  addEventListener("load", fit); addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); }); setTimeout(fit, 400); setTimeout(fit, 2500);
+})();
