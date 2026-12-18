@@ -1098,16 +1098,39 @@ const mTmpCv = document.createElement("canvas"); mTmpCv.width = MW; mTmpCv.heigh
 // The level climbs from the bottom of the glass with a slow wavy edge and a bright glossy rim. The oil is dark and warm,
 // tinted by a heavy blur of the new picture, so it already carries its colours. After a while the oil clears into the
 // picture, from the bottom up and in soft marbled patches (a fixed field of slow sines: nothing random).
-const OIL_FILL = 7000, OIL_CLEAR_AT = 5200, OIL_CLEAR = 2200;
+const OIL_FILL = 16000, OIL_CLEAR_AT = 12500, OIL_CLEAR = 3000, OIL_EVERY = 75;   // 18 Dec user: oil paint falls drop by drop, like rain, and fills the glass slowly
+let oilDrops = [], oilBumps = [], oilN = 0, oilLast = 0;
 const moil = new Float32Array(MW * MH * 3), mlag = new Float32Array(MW * MH), oilFront = new Float32Array(MW), oilGloss = new Float32Array(MW);
 let oilOn = false;
 for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++)
   mlag[y * MW + x] = Math.max(0, Math.min(1, 0.5 + 0.25 * Math.sin(x * 0.031 / K + y * 0.017 / K) + 0.15 * Math.sin(x * 0.07 / K - y * 0.043 / K + 1.3) + 0.1 * Math.sin(y * 0.11 / K + x * 0.013 / K + 2.1)));
 for (let x = 0; x < MW; x++) oilGloss[x] = Math.exp(-(((x - MW * 0.3) / (MW * 0.07)) ** 2)) + 0.5 * Math.exp(-(((x - MW * 0.42) / (MW * 0.025)) ** 2));
 function oilStep(now) {
-  const t = now - mShownAt, s = Math.min(1, t / OIL_FILL), e = s * s * (3 - 2 * s);
-  const lev = MH * 1.04 - e * MH * 1.1;                          // from just under the glass to just over its top
-  for (let x = 0; x < MW; x++) oilFront[x] = lev + K * (3 * Math.sin(x * 0.045 / K + t * 0.0009) + 1.6 * Math.sin(x * 0.11 / K - t * 0.0016 + 1));
+  const t = now - mShownAt, s = Math.min(1, t / OIL_FILL), s2 = Math.max(0, (s - 0.06) / 0.94), e = s2 * s2 * (3 - 2 * s2);
+  const lev = MH * 1.04 - e * MH * 1.1;                          // the pool the drops make: from under the glass to over its top
+  // drops of oil paint fall from the top of the glass, one after another like rain, each the picture's colour where it falls
+  while (s < 0.96 && oilN * OIL_EVERY < t) {
+    const k = ++oilN, x = (0.06 + 0.88 * ((0.5 + k * A1) % 1)) * MW, ex = (x - MW / 2) / (MW / 2), top = MH / 2 - MH / 2 * Math.sqrt(Math.max(0, 1 - ex * ex)) + 2 * K;
+    const r = K * (1.6 + 2.6 * ((0.5 + k * B1) % 1)), j = (((0.15 + 0.8 * ((0.5 + k * B2) % 1)) * MH | 0) * MW + (x | 0)) * 3;   // each drop carries the picture's paint from somewhere in its column
+    const col = [0, 1, 2].map(c => Math.min(255, mtar[j + c] * 1.08 + 6));
+    oilDrops.push({ x, y: top, v: 0.4 * K, r, col });
+  }
+  const fs = Math.min(4, Math.max(0.2, (now - (oilLast || now - 16.7)) / 16.7)); oilLast = now;   // move by time, not by frames
+  for (const d of oilDrops) {
+    const x0 = d.x | 0; d.v = Math.min(5 * K, d.v + 0.12 * K * fs); const ny = d.y + d.v * fs;
+    for (let y = d.y | 0; y < ny && y < MH; y++) { if (y < 0) continue; const p = (y * MW + x0) * 3;   // a thin oily trail on the glass behind it
+      for (let c = 0; c < 3; c++) mcol[p + c] += (d.col[c] * 0.7 - mcol[p + c]) * 0.1; }
+    d.y = ny;
+    if (d.y >= oilFront[x0]) { d.dead = true; oilBumps.push({ x: d.x, t, a: d.r }); }
+  }
+  oilDrops = oilDrops.filter(d => !d.dead && d.y < MH);
+  oilBumps = oilBumps.filter(b => t - b.t < 1400);
+  for (let x = 0; x < MW; x++) {
+    let f = lev + K * (2.2 * Math.sin(x * 0.045 / K + t * 0.0009) + 1.2 * Math.sin(x * 0.11 / K - t * 0.0016 + 1));
+    for (const b of oilBumps) { const age = (t - b.t) / 1400, w = b.a * (1.2 + 5 * age), dx = (x - b.x) / w;   // each landing drop lifts the surface, then spreads out
+      f -= b.a * 1.6 * (1 - age) * Math.exp(-dx * dx) * Math.cos(dx * 1.4 * age * 3); }
+    oilFront[x] = f;
+  }
   let done = true;
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
     const depth = y - oilFront[x]; if (depth < 0) { done = false; continue; }
@@ -1124,13 +1147,13 @@ function mirrorLoad(im) {
   const sw = im.naturalHeight * MW / MH;
   mTmpCtx.filter = "blur(14px)"; mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH); mTmpCtx.filter = "none";
   const b = mTmpCtx.getImageData(0, 0, MW, MH).data;             // the oil: dark warm amber, tinted by the new picture
-  for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) moil[p * 3 + c] = 0.62 * (0.5 * b[p * 4 + c] + 0.5 * [70, 40, 12][c]);
+  for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) moil[p * 3 + c] = 0.62 * (0.85 * b[p * 4 + c] + 0.15 * [70, 40, 12][c]);
   mTmpCtx.drawImage(im, (im.naturalWidth - sw) / 2, 0, sw, im.naturalHeight, 0, 0, MW, MH);
   const d = mTmpCtx.getImageData(0, 0, MW, MH).data;
   // the rain never stops: the beads and wet streaks stay, and the old dream's last streaks show faintly under the new one
   const ghost = mHasTarget ? 0.14 : 0;
   for (let p = 0; p < MW * MH; p++) for (let c = 0; c < 3; c++) mtar[p * 3 + c] = d[p * 4 + c] * (1 - ghost) + mcol[p * 3 + c] * ghost;
-  mDrain = false; mShownAt = performance.now(); mHasTarget = true; oilOn = true;
+  mDrain = false; mShownAt = performance.now(); mHasTarget = true; oilOn = true; oilDrops = []; oilBumps = []; oilN = 0; oilLast = 0;
 }
 function mirrorDrainStart() { mDrain = true; }
 function addWet(x, y, R, a) {
@@ -1195,6 +1218,17 @@ function mirrorDraw() {
     if (d0.r > 1.2) { const gx = q.x - rx * 0.35 | 0, gy = q.y - ry * 0.42 | 0;      // the glint, K x K pixels
       for (let hy = gy; hy < gy + K; hy++) for (let hx = gx; hx < gx + K; hx++)
         if (hx >= 0 && hy >= 0 && hx < MW && hy < MH) { const o = (hy * MW + hx) * 4; for (let c = 0; c < 3; c++) d[o + c] = d[o + c] * 0.2 + 235; } }
+  }
+  if (oilOn) for (const o of oilDrops) {                           // the falling oil drops: a glossy teardrop, round below, a tail above
+    const rx = o.r, ry = o.r * (1.25 + Math.min(1, o.v / (3 * K)) * 0.9), cx = o.x, cy = o.y;
+    for (let y = Math.max(0, cy - ry * 1.9 | 0); y <= Math.min(MH - 1, cy + ry | 0); y++) {
+      const dy = (y + 0.5 - cy) / ry, half = dy > 0 ? rx * Math.sqrt(Math.max(0, 1 - dy * dy)) : rx * Math.max(0, 1 + dy / 1.9) ** 1.6;
+      for (let x = Math.max(0, cx - half | 0); x <= Math.min(MW - 1, cx + half | 0); x++) {
+        const nx = (x + 0.5 - cx) / Math.max(0.5, half); if (nx * nx > 1) continue;
+        const o4 = (y * MW + x) * 4, lit = 0.78 + 0.35 * (1 - Math.abs(nx)) - 0.25 * Math.max(0, dy), hi = nx < -0.1 && nx > -0.55 && dy > -0.6 && dy < 0.1 ? 70 : 0;
+        for (let c = 0; c < 3; c++) d[o4 + c] = Math.min(255, o.col[c] * lit + hi);
+      }
+    }
   }
   mctx.putImageData(mimg, 0, 0);
 }
