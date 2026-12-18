@@ -83,3 +83,12 @@
   nav.querySelectorAll(":scope > a").forEach(a => { const h = a.getAttribute("href") || ""; put(a, h.startsWith("mailto") ? "mailto" : h); });
   const dd = nav.querySelector(".hdr__ddbtn"); if (dd) put(dd, "proj");
 })();
+
+/* wrap menu labels so they can hide behind the icons */
+(() => {
+  const nav = document.getElementById("hdrNav"); if (!nav) return;
+  [...nav.querySelectorAll(":scope > a"), nav.querySelector(".hdr__ddbtn")].forEach(el => {
+    if (!el || el.querySelector(".ntx")) return;
+    [...el.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) { const s = document.createElement("span"); s.className = "ntx"; s.textContent = n.textContent.trim(); n.replaceWith(s); if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", s.textContent); } });
+  });
+})();

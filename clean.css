@@ -1648,3 +1648,15 @@ header.top3.hdr > a.mid { transition: opacity .3s, transform .3s; }
 .hdr .hdr__nav > a:hover .nic, .hdr .hdr__ddbtn:hover .nic { transform: translateY(-1px) scale(1.15) rotate(-6deg); color: #ff3d00; }
 .hdr .hdr__nav > a.hdr__cta:hover .nic { color: #fff; }
 @media (max-width: 900px) { .hdr .hdr__nav.is-open > a:not(.hdr__cta) { justify-content: flex-start !important; } .hdr .hdr__nav.is-open .hdr__ddbtn { justify-content: flex-start !important; } .hdr .hdr__nav.is-open .hdr__ddbtn svg:last-child { margin-left: auto; } .hdr .hdr__nav.is-open > a.hdr__cta { justify-content: center !important; } .hdr .nic { margin-right: 10px; } }
+
+/* desktop: icon-only menu, label slides out on hover */
+@media (min-width: 901px) {
+  .hdr .hdr__nav > a, .hdr .hdr__ddbtn { padding: 8px 10px !important; }
+  .hdr .nic { margin-right: 0; width: 18px; height: 18px; } .hdr .nic svg { width: 18px; height: 18px; }
+  .hdr .ntx { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; vertical-align: middle; transition: max-width .35s cubic-bezier(.3,1.2,.5,1), opacity .25s, margin .35s; }
+  .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx, .hdr .hdr__ddbtn[aria-expanded="true"] .ntx, .hdr .hdr__nav > a.on .ntx, .hdr .hdr__ddbtn.on .ntx { max-width: 110px; opacity: 1; margin-left: 7px; }
+}
+
+/* no shadow behind the header pills */
+header.top3.hdr > a.mid, header.top3.hdr .hdr__nav, header.top3.hdr .hdr__nav:not(.is-open), header.top3.hdr .hdr__burger { box-shadow: inset 0 1px 0 rgba(255,255,255,.9) !important; }
+header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: none !important; }
