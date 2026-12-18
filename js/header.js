@@ -104,3 +104,17 @@
   };
   addEventListener("resize", place); addEventListener("load", place); place();
 })();
+
+/* fine-centre the anchored bar from its real position */
+(() => {
+  const h = document.querySelector("header.hdr"), n = document.getElementById("hdrNav"); if (!h || !n) return;
+  const fix = () => {
+    if (innerWidth <= 900 || !h.classList.contains("hdr--anch")) return; if ([...n.querySelectorAll(".ntx")].some(s => s.getBoundingClientRect().width > 0.5)) { clearTimeout(fix.t); fix.t = setTimeout(fix, 400); return; }
+    const Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const hr = h.getBoundingClientRect(), nr = n.getBoundingClientRect();
+    const d = ((hr.right - nr.right) - (nr.left - hr.left)) / 2 / Z;
+    if (Math.abs(d) > .5) n.style.marginLeft = (parseFloat(n.style.marginLeft) || 0) + d + "px";
+  };
+  addEventListener("load", () => setTimeout(fix, 50)); addEventListener("resize", () => setTimeout(fix, 50)); setTimeout(fix, 300); n.addEventListener("mouseleave", () => setTimeout(fix, 600));
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(fix, 50));
+})();

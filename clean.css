@@ -1685,3 +1685,7 @@ header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: n
     max-width: 120px; opacity: 1 !important; margin-left: 7px !important; }
   .hdr .hdr__nav > a, .hdr .hdr__ddbtn { transition: background-color .3s ease, color .3s ease !important; }
 }
+@media (min-width: 901px) {
+  .hdr .hdr__nav .ntx { max-width: 0 !important; opacity: 0 !important; margin-left: 0 !important; }
+  .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__nav .hdr__ddbtn:hover .ntx, .hdr .hdr__nav .hdr__ddbtn[aria-expanded="true"] .ntx { max-width: 120px !important; opacity: 1 !important; margin-left: 7px !important; }
+}
