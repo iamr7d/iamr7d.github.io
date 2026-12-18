@@ -111,9 +111,9 @@
     if (v < 1) { requestAnimationFrame(frame); return; }
     ctx.clearRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H);                         // static, clean
     setTimeout(function () {
-      img.style.opacity = ""; cv.remove();
+      img.style.opacity = "";
       fig.style.transition = "translate .9s cubic-bezier(.65,0,.25,1)"; fig.style.translate = "";   // glide back to its place
-      setTimeout(function () { fig.style.transition = ""; play(); }, 700);
+      setTimeout(function () { fig.style.transition = ""; play(); requestAnimationFrame(function () { cv.remove(); }); }, 900);
       
     }, 250);
   }
