@@ -357,5 +357,6 @@
       s.style.setProperty("min-height", Math.ceil(S.height + over * 2) + "px", "important");
     }
   });
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io2.unobserve(e.target); setTimeout(fit, 1400); } }), { threshold: .2 }); st.forEach(x => io2.observe(x));
   addEventListener("load", fit); addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); }); setTimeout(fit, 400); setTimeout(fit, 2500);
 })();

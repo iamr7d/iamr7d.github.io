@@ -1364,3 +1364,7 @@ main.wrap .sec > h2, main.wrap .sec > div > h2 { font: 600 40px/1 Fraunces, Geor
 #p-engage .eng__bar i { background: linear-gradient(90deg, #1877F2, #ff3d00); }
 #p-engage .eng__bar.is-top { color: #15171f; font-weight: 700; }
 #p-engage .eng__head { background: #ff3d00; box-shadow: none; }
+/* shoo shoo phones fit inside their box */
+#p-shoo .shoo2__p { width: auto; height: 86%; aspect-ratio: auto; }
+#p-shoo .shoo2__p img { height: 100%; width: auto; display: block; border-radius: 22px; }
+#p-shoo .shoo2__p--back { left: 16%; top: 4%; } #p-shoo .shoo2__p--front { right: 16%; top: 8%; }
