@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nowhere in One Place</title>
+<meta name="claude:search" content="A live art piece about novel view synthesis: a physically based peacock feather with structural colour, and beside it a 3D model (spherical harmonics colour as in 3D Gaussian Splatting) that learns the feather live from the camera views the viewer visits, with an error map between them coloured where the model is wrong, on a white page; eight smaller feathers are those camera views. Sound, off until you press it: a rattle of quill clicks at the peacock's display rate as you move, a bell pitched at the eye's light forty octaves down when you give a view, and the five notes of raga Mohanam when all eight are given. An eye button opens a glass panel with the live numbers, the physics and the maths.">
+<link href="fonts/fonts.css" rel="stylesheet"><!-- Manjari, Cormorant Garamond, EB Garamond: local copies from Kannadi, SIL Open Font License (fonts/OFL_*.txt) -->
+<style>
+  :root { color-scheme:light; --bg:#fbfaf7; --gold:#7a5a12; --gold2:#3a2c0a; }   /* 16 Dec user: white background */
+  * { box-sizing:border-box; min-width:0; }
+  html, body { margin:0; height:100%; background:var(--bg); overflow:hidden; touch-action:none; color:var(--gold2); }
+  #gl { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  /* the title card, as in Kannadi: a dictionary entry in Manjari, on a soft dark mist from the left edge */
+  #about { position:fixed; left:clamp(14px, 2vw, 34px); top:clamp(12px, 2vh, 30px); z-index:7; width:min(380px, 34vw); padding:18px 22px 16px;
+    font-family:"EB Garamond", Georgia, serif; pointer-events:none; color:#2b2a27; max-height:calc(100vh - 2 * clamp(12px, 2vh, 30px)); overflow-y:auto; scrollbar-width:none; }
+  #about::before { content:""; position:fixed; left:0; top:0; bottom:0; width:min(560px, 44vw); z-index:-1; pointer-events:none;
+    background:linear-gradient(90deg, rgba(251,250,247,.92) 0%, rgba(251,250,247,.78) 55%, rgba(251,250,247,0) 100%);
+    -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%); mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 100%); }
+  #about::before { display:none; }                  /* the white page needs no mist behind the text, and it paled the feathers on phones */
+  #about > * { position:relative; }
+  #about h1 { margin:0 0 2px; font:400 clamp(40px, 3.4vw, 60px)/1 "Instrument Serif", Georgia, serif; letter-spacing:-.01em; color:var(--gold2); }
+  #about p { margin:6px 0 0; font-size:clamp(14px, 1vw, 16.5px); line-height:1.5; }
+  #about p.en { margin:0 0 0 2px; font:italic 600 clamp(22px, 1.7vw, 28px)/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:var(--gold); }
+  #about .ph { font:italic 400 .62em/1 "EB Garamond", Georgia, serif; letter-spacing:0; color:#8a7a52; margin-left:.25em; }
+  #about .pos { font:italic 400 .58em/1 "EB Garamond", Georgia, serif; color:#8a7a52; text-decoration:none; border:0; }
+  #about .sub span { font:600 .82em/1 "EB Garamond", Georgia, serif; font-variant-numeric:lining-nums; color:#7a5a12; }
+  #about .sub { margin-top:0; font:italic 600 clamp(16px, 1.2vw, 19px)/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing:.02em; color:#3a3428; }
+  #about .lab { margin-top:12px; font:italic 600 16px/1.2 "Cormorant Garamond", Georgia, serif; letter-spacing:.01em; color:var(--gold); }
+  #about .lab + p { margin-top:1px; }
+  #about .touch { margin-top:12px; font:italic 600 clamp(16px, 1.15vw, 19px)/1.3 "Cormorant Garamond", Georgia, serif; color:var(--gold2); }
+  #about p.skt { margin:8px 0 0 1px; font:500 clamp(15px, 1.05vw, 18px)/1.5 "Manjari", sans-serif; letter-spacing:0; color:var(--gold); }
+  #about .sub .src { display:block; margin-top:2px; font:italic 500 .8em/1.2 "Cormorant Garamond", Georgia, serif; color:#8a7a52; }
+  #about p.brief { display:none; }
+  #about .by { font:italic 500 15px/1.3 "Cormorant Garamond", Georgia, serif; color:#6b6250; white-space:nowrap; }
+  @media (max-width:1279px), (max-height:700px) { #about { width:auto; padding:12px 18px 10px; } #about p:not(.sub):not(.by):not(.en):not(.brief) { display:none; } #about p.brief { display:block; max-width:520px; margin:6px 0 4px; font-size:14px; line-height:1.4; } #about .by { margin-top:2px; } #about::before { width:min(420px, 70vw); } }
+  /* the model's state, bottom left, in the title card's type */
+  #cap { position:fixed; left:clamp(18px, 2.4vw, 40px); bottom:clamp(16px, 2.6vh, 30px); z-index:7; pointer-events:none; max-width:calc(100vw - 190px); }
+  /* 16 Dec, user screenshot: with the full text on the left (wide windows) the caption ran over the artist's name. There the
+     caption now starts right of the text column, under the feathers, and the text column never runs past the window. */
+  @media (min-width:1280px) and (min-height:701px) and (max-height:899px) {   /* 16 Dec: laptop heights, the longer text still fits without scrolling */
+    #about h1 { font-size:40px; } #about p { font-size:13px; line-height:1.38; margin-top:5px; margin-bottom:0; } #about p.lab { margin-top:9px; }
+  }
+  @media (min-width:1280px) and (min-height:701px) {
+    #cap { left:calc(clamp(14px, 2vw, 34px) + min(380px, 34vw) + 44px + 20px); max-width:calc(100vw - clamp(14px, 2vw, 34px) - min(380px, 34vw) - 44px - 20px - 150px); }
+    #about { max-height:calc(100vh - 2 * clamp(12px, 2vh, 30px)); overflow-y:auto; scrollbar-width:thin; }
+  }
+  #cap p { margin:0; font:italic 500 clamp(15px, 1.05vw, 18px)/1.35 "Cormorant Garamond", Georgia, serif; color:rgba(58,44,10,.78); letter-spacing:.01em; }
+  #cap p.lr { font-weight:600; color:var(--gold2); }
+  /* where you stand, under the strip of camera views */
+  .camlab { position:fixed; left:0; top:0; z-index:6; pointer-events:none; white-space:nowrap; transform:translateX(-50%); font:600 12.5px/1 "Cormorant Garamond", Georgia, serif; letter-spacing:.05em; text-transform:uppercase; color:var(--gold2); }
+  .camlab.held { color:rgba(58,44,10,.42); font-weight:500; }
+  #legend { position:fixed; left:0; top:0; z-index:6; pointer-events:none; transform:translateX(-50%); text-align:center; font:italic 500 14.5px/1.2 "Cormorant Garamond", Georgia, serif; color:rgba(58,44,10,.78); }
+  #legend.phone { font-size:12.5px; } .phone-hide {}
+  @media (max-aspect-ratio: 1/1) { .camlab { font-size:10.5px; letter-spacing:.02em; } }
+  #legend .bar { height:7px; border-radius:4px; margin:4px 0 2px; box-shadow:inset 0 0 0 1px rgba(58,44,10,.12); }
+  #legend .ticks { display:flex; justify-content:space-between; font-style:normal; font-size:12.5px; color:rgba(58,44,10,.66); }
+  #you { position:fixed; left:-4px; top:0; width:8px; height:8px; border-radius:50%; background:var(--gold); z-index:6; pointer-events:none; }
+  /* the eye and the sound buttons: Kannadi's glass circles */
+  #sndbtn { right:86px !important; }
+  #eyebtn, #sndbtn { position:fixed; right:20px; bottom:20px; z-index:10; width:54px; height:54px; border-radius:50%; cursor:pointer; color:#1c1c1e;
+    display:flex; align-items:center; justify-content:center; border:1px solid rgba(0,0,0,.10);
+    background:linear-gradient(160deg, rgba(255,255,255,.75), rgba(236,232,224,.55)); -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.05); transition:transform .25s cubic-bezier(.2,.8,.2,1), background .2s; }
+  #eyebtn:hover, #sndbtn:hover { background:linear-gradient(160deg, rgba(255,255,255,.95), rgba(228,223,212,.7)); }
+  #eyebtn:active, #sndbtn:active { transform:scale(.92); }
+  #eyebtn:focus-visible, #sndbtn:focus-visible { outline:2px solid #007aff; outline-offset:3px; }
+  /* the modal: Kannadi's light glass sheet, sidebar tabs with icons on the left */
+  #how { --ink:#1c1c1e; --muted:rgba(60,60,67,.7); --rule:rgba(60,60,67,.14); --panel:rgba(255,255,255,.55); --accent:#7a5a12;
+    width:min(980px, 94vw); height:min(720px, 86vh); max-height:none; overflow:hidden; padding:0; border-radius:30px; color:var(--ink);
+    border:1px solid rgba(255,255,255,.6); background:linear-gradient(160deg, rgba(250,248,243,.90), rgba(244,240,232,.84) 55%, rgba(248,245,238,.88));
+    -webkit-backdrop-filter:blur(28px) saturate(190%); backdrop-filter:blur(28px) saturate(190%);
+    box-shadow:0 30px 80px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.9); font:16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+  #how[open] { display:grid; grid-template-columns:212px minmax(0, 1fr); grid-template-rows:minmax(0, 1fr); animation:howin .38s cubic-bezier(.2,.9,.25,1); }
+  @keyframes howin { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+  #how::backdrop { background:rgba(251,250,247,.35); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  #how .hhead { grid-row:1; grid-column:1; display:flex; flex-direction:column; gap:14px; padding:26px 14px 20px 18px; margin:0; border-right:1px solid var(--rule); background:rgba(255,255,255,.22); }
+  #how .hhead h1 { font:400 30px/1.05 "Instrument Serif", Georgia, serif; margin:0 6px 4px; }
+  #how .hhead h1 span { display:block; font:italic 600 18px/1.2 "Cormorant Garamond", Georgia, serif; color:var(--accent); margin-top:2px; }
+  #how .seg { position:relative; display:flex; flex-direction:column; padding:6px; gap:2px; border-radius:16px; }
+  #how .seg button { position:relative; z-index:1; display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:10px 12px; border:0; border-radius:11px; background:none;
+    color:var(--ink); font:500 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; opacity:.78; cursor:pointer; }
+  #how .seg button:hover { opacity:1; } #how .seg button[aria-selected="true"] { opacity:1; color:var(--accent); }
+  #how .seg button:focus-visible { outline:2px solid #007aff; outline-offset:-2px; }
+  #how .seg button .ic { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  #how .seg .thumb { position:absolute; left:6px; right:6px; top:0; border-radius:11px; background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04);
+    transition:transform .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1); }
+  #how .side-note { margin:auto 6px 0; font-size:12.5px; line-height:1.45; color:var(--muted); }
+  #how > .x { position:absolute; top:16px; right:18px; z-index:3; width:34px; height:34px; border-radius:50%; border:0; background:rgba(118,118,128,.14); color:rgba(60,60,67,.8); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  #how > .x:hover { background:rgba(118,118,128,.24); } #how > .x:focus-visible { outline:2px solid #007aff; outline-offset:2px; }
+  #how .panel { grid-row:1; grid-column:2; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:30px 34px 34px; scrollbar-width:thin; scrollbar-color:rgba(60,60,67,.28) transparent; }
+  #how .panel p, #how .panel ul { max-width:72ch; }
+  #how h2 { font:700 26px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; letter-spacing:-.02em; margin:0 0 14px; }
+  #how h3 { font:700 18px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin:24px 0 8px; }
+  #how .steps h3 { font-size:16px; margin:0 0 4px; }
+  #how p { margin:0 0 10px; } #how .lede { font-size:18px; line-height:1.5; } #how .muted { color:var(--muted); } #how .small { font-size:14px; }
+  #how table { border-collapse:collapse; width:100%; font-size:14.5px; } #how .tablewrap { overflow-x:auto; }
+  #how th, #how td { text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+  #how th { font-weight:500; color:var(--muted); white-space:nowrap; } #how td { font-variant-numeric:tabular-nums; }
+  #how .eq { font-family:"Cascadia Mono", Consolas, ui-monospace, monospace; font-size:14px; background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:8px 12px; overflow-x:auto; white-space:pre; }
+  #how .sw { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; border:1px solid var(--rule); }
+  #how .steps { list-style:none; margin:6px 0 0; padding:0; } #how .steps li { display:grid; grid-template-columns:36px 1fr; gap:4px 12px; padding:14px 0; border-top:1px solid var(--rule); }
+  #how .steps li:last-child { border-bottom:1px solid var(--rule); } #how .n { font-family:Consolas, ui-monospace, monospace; color:var(--muted); }
+  #how .thoughts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:6px 0 18px; }
+  #how blockquote { margin:0; padding:16px 18px; border-radius:16px; background:var(--panel); border:1px solid var(--rule); }
+  #how blockquote p { font:italic 500 19px/1.35 "Cormorant Garamond", Georgia, serif; margin:0 0 8px; }
+  #how blockquote cite { font-style:normal; font-size:12.5px; color:var(--muted); }
+  #how ul.refs { padding-left:20px; font-size:14.5px; } #how ul.refs li { margin-bottom:6px; }
+  @media (max-width:760px) {
+    #how[open] { display:flex; flex-direction:column; }
+    #how .hhead { border-right:0; border-bottom:1px solid var(--rule); padding:16px 16px 10px; }
+    #how .seg { flex-direction:row; overflow-x:auto; scrollbar-width:none; } #how .seg button { width:auto; flex:none; padding:9px 12px; } #how .seg button span { white-space:nowrap; }
+    #how .seg .thumb { left:0; right:auto; top:6px; bottom:6px; height:auto !important; } #how .side-note { display:none; } #how .panel { padding:16px 16px 24px; }
+    #how .thoughts { grid-template-columns:minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { #how[open] { animation:none; } #how .seg .thumb { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Three peacock feathers in a row above a strip of eight small ones. The left one is the feather in real light and follows you. The right one is a 3D model learning the feather from the camera views you give it. Between them a smaller feather, the error map, is coloured where the model is wrong. The eight small ones below are those camera views, and a gold dot under them shows where you stand."></canvas>
+
+<aside id="about" aria-label="About this artwork">
+  <h1>Nowhere in One Place</h1>
+  <p class="en skt" lang="sa-Mlym">ഹന്തൈകസ്ഥം ക്വചിദപി ന തേ ചണ്ഡി സാദൃശ്യമസ്തി</p>
+  <p class="sub">Alas, nowhere is your likeness all in one place. <span class="src">Kalidasa, Meghaduta 101</span></p>
+  <p>In Kalidasa's poem a lover finds his beloved's hair in peacock plumes, her glance in a deer, her face in the moon, but never all of her in one place.</p>
+  <p class="lab">The mayilpeeli</p>
+  <p>Mayilpeeli (<span lang="ml" style="font-family:Manjari,sans-serif;font-size:.9em">മയിൽപ്പീലി</span>) is Malayalam for a peacock's tail feather, a long stalk ending in a shining eye of blue, turquoise and bronze. Children in Kerala hide one in a school book and wait for it to give birth.</p>
+  <p>Tilt it and the colours slide, blue to green, bronze to gold. There is no blue or green pigment in it. The colour comes from light bouncing between tiny rods of melanin, so it lives only between the light, the feather and where you stand.</p>
+  <p class="lab">Where computer vision comes in</p>
+  <p>Systems that rebuild a 3D object from photographs, such as 3D Gaussian Splatting, learn each point's colour from a few camera views and guess the rest. A colour that changes with every step is their hardest case.</p>
+  <p class="lab">What you see</p>
+  <p>On the left, the feather, computed from its physics. On the right, a model of that kind learning it only from the views you give it, from the eight cameras below. Between your views it invents colours that were never there, and the middle feather marks each error in gold and red until the model learns.</p>
+  <p class="touch">Move to see the colours change. Stand still where a camera stood to teach it.</p>
+  <p class="brief">A mayilpeeli, a peacock feather from Kerala, has no blue pigment. Its colour lives only where you stand. Beside it, a 3D vision model learns it from the views you give it. Stand still where a camera stood to teach it.</p>
+  <p class="by">Rahulraj Pulikkodan Valappil, 2026</p>
+</aside>
+
+<div id="cap" aria-live="polite"><p class="lr">Left, the feather. Right, a 3D model learning it. Between them, colour marks where the model is wrong.</p><p><span class="k"></span> · <span class="e"></span></p></div>
+<div id="you" aria-hidden="true"></div>
+<div id="legend" aria-hidden="true"><div>error map, ΔE (CIE76) at each point</div><div class="bar"></div><div class="ticks"><span>0</span><span>10</span><span>20</span><span>30+</span></div></div>
+<button id="sndbtn" aria-label="Sound" aria-pressed="false" title="Sound (M)"></button>
+<button id="eyebtn" aria-label="How the feather is seen: the live numbers, the physics and the maths" aria-haspopup="dialog" title="How it works (E)">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2.5 16c3.4-5.6 8-8.4 13.5-8.4S26.1 10.4 29.5 16c-3.4 5.6-8 8.4-13.5 8.4S5.9 21.6 2.5 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="16" r="6.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="16" cy="16" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".8"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="18.3" cy="13.6" r=".9" fill="#fff" opacity=".9"/></svg>
+</button>
+
+<dialog id="how" aria-labelledby="howtitle">
+  <button class="x" id="howclose" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <header class="hhead">
+    <h1 id="howtitle"><span style="all:unset">Nowhere in One Place</span><span>How the feather is seen</span></h1>
+    <div class="seg" role="tablist" aria-label="Sections" aria-orientation="vertical">
+      <span class="thumb" aria-hidden="true"></span>
+      <button role="tab" id="t-over" aria-controls="p-over" aria-selected="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.2"/></svg><span>Overview</span></button>
+      <button role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h3.5l2-5 3 10 2-5H18"/></svg><span>Live</span></button>
+      <button role="tab" id="t-model" aria-controls="p-model" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 3.7v7.6L10 17.5l-6.5-3.7V6.2z"/><path d="M3.5 6.2L10 10l6.5-3.8M10 10v7.5"/></svg><span>3D model</span></button>
+      <button role="tab" id="t-col" aria-controls="p-col" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="6" ry="7.5"/><ellipse cx="10" cy="11" rx="3.4" ry="4.2"/><ellipse cx="10" cy="12" rx="1.6" ry="1.9"/></svg><span>Colour</span></button>
+      <button role="tab" id="t-math" aria-controls="p-math" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4H5l5.5 6L5 16h10"/></svg><span>Maths</span></button>
+      <button role="tab" id="t-make" aria-controls="p-make" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3-8.5 8.5H5v-3z"/><path d="M11.5 5.5l3 3"/></svg><span>Making of</span></button>
+      <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="8.5" rx="5" ry="6"/><path d="M10 14.5V18M7 18h6"/></svg><span>Inspiration</span></button>
+      <button role="tab" id="t-lim" aria-controls="p-lim" aria-selected="false" tabindex="-1"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"/><path d="M10 8.5v4M10 14.6v.4"/></svg><span>Limits</span></button>
+    </div>
+    <p class="side-note">The colours are computed live from fitted physics, and the model is trained live in your browser. The graphics card matches the Python model to within 0.002 of 255.</p>
+  </header>
+
+  <section class="panel" role="tabpanel" id="p-over" aria-labelledby="t-over">
+    <h2>A feather, and a model learning it</h2>
+    <p class="lede">A peacock feather has no blue or green pigment. Its colour is made by light reflecting from ordered rods of melanin, set in keratin with small air holes, inside each barbule, so it changes with where you stand. On the left is the feather, computed from that physics. On the right is a 3D model that knows the feather only through the camera views you give it.</p>
+    <p>The eight small feathers below are what eight cameras recorded, in order from left to right. The gold dot under them is where you stand. Stand still where a camera stood for about a second, and the model is given that view. It learns again at once, and that copy stops being faint.</p>
+    <p>The middle feather is an error map, as in computer vision papers: nearly invisible where the model is right, gold where it is off, deep red where it is far off. With one or two views the model invents colours between the cameras. With all eight it is almost exact and the map fades. After half a minute with nobody moving, it forgets and starts again for the next person.</p>
+    <h3>What you hear</h3>
+    <p>Almost nothing while you stand still, on purpose. Moving makes a soft rattle of quill clicks, about 26 a second, the rate at which a peacock shakes its train when it displays (Dakin and colleagues, 2016).</p>
+    <p>When you give the model a view, a small bell rings. Its pitch is the turquoise ring's light, which vibrates about 600 million million times a second, taken forty octaves down to where we can hear it and rounded to a note of raga Mohanam. It changes as the colour changes with where you stand. When all eight views are given, the five notes of Mohanam rise once, because the feather is whole.</p>
+    <p class="muted small">Keys: E opens this panel, M turns the sound on or off.</p>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-live" aria-labelledby="t-live" hidden>
+    <h2>Live</h2>
+    <p class="muted">Updated as you move. Each ring is read on one barb with no tilt.</p>
+    <div class="tablewrap"><table>
+      <tbody>
+        <tr><th>Your angle</th><td id="lv-ang"></td></tr>
+        <tr><th>Angle inside the barbule</th><td id="lv-fac"></td></tr>
+        <tr><th>Copy that matches you</th><td id="lv-match"></td></tr>
+        <tr><th>Views the model has</th><td id="lv-seen"></td></tr>
+        <tr><th>Model colour error here</th><td id="lv-err"></td></tr>
+        <tr><th>Rustle</th><td id="lv-rus"></td></tr>
+      </tbody>
+    </table></div>
+    <h3>The four rings now</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Ring</th><th>Colour</th><th>Peak of light</th><th>Light ÷ 2⁴⁰, and the note played</th><th>Loudness</th></tr></thead>
+      <tbody id="lv-rings"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-model" aria-labelledby="t-model" hidden>
+    <h2>The 3D model</h2>
+    <p>Novel view synthesis asks a model to show a scene from places no camera stood. 3D Gaussian Splatting (Kerbl and colleagues, 2023) gives every point a colour that depends on the viewing direction, stored as spherical harmonics up to degree 3. Here the views all lie in one plane, where those functions are a short Fourier series, seven numbers per colour channel per point.</p>
+    <p class="eq">colour(θ) = c₀ + Σₖ₌₁³ ( aₖ cos kθ + bₖ sin kθ )
+fitted per point to the views seen so far</p>
+    <p>It is trained the way Gaussian Splatting is trained: one plain colour first, then degrees 1, 2 and 3 switched on in turn, each starting from where the last one ended. With one view it can only repeat that view everywhere. With a few views it matches them exactly and invents colour between them.</p>
+    <h3>How close it gets (measured)</h3>
+    <p class="muted small">Mean colour error ΔE (CIE76) over 6000 points of the feather and every angle from −60° to +60°, cameras visited from the centre outwards, trained coarse to fine. From sh_test.py, rerun 16 Dec on the feather drawn here (measured eye outlines and graded colours); the page's own live numbers agree within about 1.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Views given</th><th>Degree 3 model</th><th>Worst angle</th><th>One colour per point</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>14.3</td><td>28.7</td><td>14.3</td></tr>
+        <tr><td>2</td><td>10.2</td><td>28.5</td><td>13.8</td></tr>
+        <tr><td>3</td><td>5.3</td><td>17.8</td><td>13.4</td></tr>
+        <tr><td>4</td><td>3.4</td><td>16.7</td><td>12.8</td></tr>
+        <tr><td>5</td><td>1.4</td><td>11.2</td><td>12.5</td></tr>
+        <tr><td>6</td><td>0.6</td><td>5.6</td><td>12.2</td></tr>
+        <tr><td>7</td><td>0.3</td><td>4.8</td><td>12.3</td></tr>
+        <tr><td>8</td><td class="ok">0.1</td><td>0.5</td><td class="no">12.3</td></tr>
+      </tbody>
+    </table></div>
+    <h3>The error map between them</h3>
+    <p>The middle feather is the error map. At every point it shows the colour difference ΔE (CIE76) between the feather and the model at your angle, computed on the graphics card each frame: 0 is nearly invisible, 10 gold, 20 vermilion, 30 or more deep red.</p>
+    <p>The caption gives two means of these differences. The first is at your angle, which may be a view the model was given. The second is at the views it has never seen, so it is the honest test. Once all eight are given, the second is taken halfway between neighbouring cameras.</p>
+    <p>So the honest result is twofold. A model with one colour per point, like a plain texture, never learns this feather (error near 12 however many views). A degree 3 model does learn it, but only with enough views. With one view it is no better than one colour, with four its worst angle is still clearly wrong (16.7), and only from six or seven views does the worst angle come close (5.6, then 4.8). All eight bring it within 0.1 on average.</p>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-col" aria-labelledby="t-col" hidden>
+    <h2>Where the colours come from</h2>
+    <p>Each part of the eye has its own barbule structure: a grid of melanin rods with small air holes, under a thin keratin skin (the cortex). In a real feather the rod spacing changes gradually along each barb (Zi and colleagues, 2003), so colour is not a set of flat bands.</p>
+    <p>The colour of every part was measured along rays from the middle of 21 eyes in freely licensed photographs. For each part, hundreds of possible structures were searched for the one whose rendered colour matches. The turquoise ring is four structures across its width, from blue at the core to green at the bronze.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Ring</th><th>Rod spacing</th><th>Layers</th><th>Cortex</th><th>Peak, lit from the front</th><th>Measured peak</th></tr></thead>
+      <tbody>
+        <tr><td>dark blue core (dimmer towards its edge)</td><td>150 × 150 nm</td><td>3</td><td>80 nm</td><td>455 nm</td><td>about 420 nm</td></tr>
+        <tr><td>ring, inner quarter</td><td>120 × 148 nm</td><td>5</td><td>120 nm</td><td>480 nm</td><td rowspan="4">about 480 nm (turquoise)</td></tr>
+        <tr><td>ring, second quarter</td><td>130 × 160 nm</td><td>10</td><td>80 nm</td><td>500 nm</td></tr>
+        <tr><td>ring, third quarter</td><td>150 × 150 nm</td><td>3</td><td>120 nm</td><td>495 nm</td></tr>
+        <tr><td>ring, outer quarter</td><td>140 × 140 nm</td><td>3</td><td>none</td><td>505 nm</td></tr>
+        <tr><td>bronze (darker towards the base)</td><td>170 × 170 nm</td><td>8</td><td>200 nm</td><td>575 nm</td><td>no number found (Zi: brown spacing about 185 nm)</td></tr>
+        <tr><td>thin green band past the bronze</td><td>140 × 172 nm</td><td>8</td><td>40 nm</td><td>525 nm</td><td>about 540 nm</td></tr>
+        <tr><td>loose olive barbs past the band</td><td>165 × 165 nm</td><td>10</td><td>200 nm</td><td>555 nm</td><td>no number found</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Photograph against render</h3>
+    <p class="muted small">Lightness, chroma and hue (CIELAB), each the mean along rays through that part, over the tip, the sides and the base. Photographs: the median of 21 eyes in 15 freely licensed photographs (Wikimedia Commons, kept private). Render: this feather drawn by the same physics in Python and measured by the same program (measure_radial_colour.py). ΔE is the mean difference position by position.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Part</th><th>Photographs</th><th>Render</th><th>ΔE now</th><th>ΔE with flat rings</th></tr></thead>
+      <tbody>
+        <tr><td>dark blue core</td><td>24 · 31 · 289°</td><td>21 · 32 · 293°</td><td>10.8</td><td>17.4</td></tr>
+        <tr><td>turquoise ring</td><td>54 · 23 · 202°</td><td>51 · 25 · 197°</td><td>15.1</td><td>29.5</td></tr>
+        <tr><td>bronze</td><td>46 · 21 · 90°</td><td>44 · 22 · 86°</td><td>5.9</td><td>22.9</td></tr>
+        <tr><td>green past the bronze</td><td>48 · 21 · 121°</td><td>45 · 22 · 121°</td><td>9.1</td><td>23.5</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Why no two barbs are the same</h3>
+    <p>Along a ray from the middle, the photographs show the core bright in its centre and nearly black at its edge, the ring turning from blue to green, the bronze darker towards the base, then a thin bright green band, after which the barbs come apart into loose dark olive strands. The feather here follows those measurements.</p>
+    <p>Each barb also starts its next colour a little earlier or later than its neighbours, so the edges between colours are ragged, never drawn lines, and each barb has its own small tilt.</p>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-math" aria-labelledby="t-math" hidden>
+    <h2>The maths</h2>
+    <h3>1. One barbule, one wavelength</h3>
+    <p>The rod grid is cut into thin slices. Each slice is a mix of melanin, keratin and air. Light passes through the stack slice by slice (the transfer matrix method), for both polarisations.</p>
+    <p class="eq">M = Π [ cos δⱼ   i sin δⱼ / ηⱼ ;  i ηⱼ sin δⱼ   cos δⱼ ],   δⱼ = 2π nⱼ dⱼ cos θⱼ / λ
+R(λ, θ) = ½ ( |r_s|² + |r_p|² )</p>
+    <p class="eq">melanin  n = 1.648 + 2.37×10⁴ / λ²,  k = 0.56 exp(−λ / 270)
+keratin  n = 1.532 + 5.89×10³ / λ²          (λ in nm)</p>
+    <h3>2. From reflectance to what a camera sees</h3>
+    <p class="eq">L = R(θ_d) · π D(h − tilt) / (4 cos θ_c)  +  0.10 · R(θ_c)
+D(x) = exp(−x² / 2σ²) / (2πσ²),   σ = 12°,   θ_d = |θ_c − θ_l| / 2</p>
+    <p>R is turned into colour with the CIE 1931 observer and the sRGB primaries. The lamp stays at −8°. Your position sets the camera angle θ_c.</p>
+    <h3>3. Light into sound</h3>
+    <p class="eq">f_sound = (c / λ_peak) / 2⁴⁰        e.g. 495 nm → 606 THz → 551 Hz
+note = nearest of Sa Ri Ga Pa Dha (raga Mohanam, Sa = 146.8 Hz, just ratios 1, 9/8, 5/4, 3/2, 5/3) → upper Sa, 587 Hz</p>
+    <h3>4. Learning from views</h3>
+    <p class="eq">for degree L = 0, 1, 2, 3 in turn, starting from the last c:
+c = argmin ‖c − c_prev‖  subject to  B c = y   (fewer views than unknowns)
+c = (BᵀB)⁻¹ Bᵀ y                              (enough views)
+B = rows of [1, cos θ, sin θ, cos 2θ, sin 2θ, cos 3θ, sin 3θ] at the cameras seen</p>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-make" aria-labelledby="t-make" hidden>
+    <h2>Making of</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><h3>A toy stack</h3><p>A first check with a simple layered stack. It had a sign error that made melanin add light. Found, fixed, and every claim built on it was withdrawn.</p></div></li>
+      <li><span class="n">02</span><div><h3>Measured melanin</h3><p>Optical constants measured on real feather melanin replaced guessed ones, and the air holes were tuned so all the barbule types land in the colour ranges Zi and colleagues describe.</p></div></li>
+      <li><span class="n">03</span><div><h3>A second opinion</h3><p>The FeatherLab tables for peacock barbules peak within about 8 to 13 nm of this simple model. A tentative check.</p></div></li>
+      <li><span class="n">04</span><div><h3>Measured, fitted, checked</h3><p>Colours and the shape of the eye were measured on photographs, the structures were fitted to them and to measured peaks, and the render was measured again with the same code.</p></div></li>
+      <li><span class="n">05</span><div><h3>Live</h3><p>The same physics runs on the graphics card for every point of every barb, about 22 thousand points on 365 barbs, nine feathers, every frame.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-insp" aria-labelledby="t-insp" hidden>
+    <h2>Inspiration</h2>
+    <div class="thoughts">
+      <blockquote><p>Alas, nowhere is your likeness all in one place.</p><cite>Kalidasa, Meghaduta 101, the line that gives the work its name</cite></blockquote>
+      <blockquote><p>A feather kept in a book, fed a little chalk, waiting to give birth.</p><cite>A childhood game in Kerala</cite></blockquote>
+      <blockquote><p>The blue and the green are made by structure, not by pigment.</p><cite>What Zi and colleagues showed, 2003</cite></blockquote>
+      <blockquote><p>A train shaken about 26 times a second.</p><cite>What Dakin and colleagues measured, 2016</cite></blockquote>
+    </div>
+    <ul class="refs">
+      <li>Kalidasa, Meghaduta (The Cloud Messenger), verse 101 in the GRETIL edition. The English line on this page is a plain rendering made for this work.</li>
+      <li>Zi J. et al. 2003, Coloration strategies in peacock feathers, PNAS 100, 12576.</li>
+      <li>Freyer P. and Stavenga D.G. 2020, Biophotonics of diversely coloured peacock tail feathers, Faraday Discussions 223.</li>
+      <li>Stavenga D.G. et al. 2015, High refractive index of melanin in shiny occipital feathers of a bird of paradise, Light: Science and Applications 4, e243.</li>
+      <li>Dakin R. et al. 2016, Biomechanics of the peacock's display, PLoS ONE 11, e0152323.</li>
+    </ul>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-lim" aria-labelledby="t-lim" hidden>
+    <h2>Limits</h2>
+    <ul>
+      <li>Light moves in one plane only. Moving left and right changes the angle; moving up and down does not.</li>
+      <li>The structures are fitted, not measured. Several structures give almost the same colour, so the nanostructure here is one plausible choice.</li>
+      <li>The colour targets come from photographs with unknown lighting. The measured peaks come from summaries of Freyer and Stavenga; the full paper is still to be read.</li>
+      <li>The thin dark line along the edge of every barb is drawn, not computed. Photographs show it, from shadow between barbs and the brown barb itself, but the physics here colours only each barb's middle. The colour numbers on this page are for the middles.</li>
+      <li>Colour is matched to the median of many photographs taken with many cameras and lights, so this is a typical feather, not a calibrated one.</li>
+      <li>The ring is the weakest colour (ΔE 15.1). It is fitted to the more vivid half of the photographed eyes, and one quarter of it stays about 5 darker than its target.</li>
+      <li>The core's edge is not as dark as in photographs (lightness 15 against about 12), and its reflection peak (455 nm) is bluer than the measured one (about 420 nm).</li>
+      <li>A colour conversion error in the fitting code (CIELAB without its white point) was found on 16 December, and every structure was fitted again.</li>
+      <li>The 3D model learns colour only. The shape is given to it, so this tests view dependent colour, not geometry. A real Gaussian Splatting run also has to find the thin barbs, which is harder.</li>
+      <li>Within this physics, eight views are enough for a degree 3 model. Real feathers glint from barbules at many tilts and in two directions, which may need more; that is not tested here.</li>
+      <li>The feather's shape is drawn from rules, not scanned. Its parts follow medians measured on freely licensed photographs from Wikimedia Commons, kept private and used only for measuring.</li>
+      <li>The bronze outline comes from 21 eyes in 15 photographs, the turquoise ring from 30 eyes in 16, the core from the two eyes where the ring is closed. Brown lobes in the core were left out, seen in only 3 of 24 eyes.</li>
+      <li>The vane around the eye was measured on one photograph. The loose strands below it were marked by hand on three, and match their reach and spacing.</li>
+      <li>The stalk is shorter than in the photographs (1.6 bronze widths against 2.3 to 4.2) so the eye stays large, and its strands are thinner and darker than measured.</li>
+      <li>The error map uses CIE76 ΔE, the simplest colour difference. It overstates differences in saturated blues compared with newer formulas such as CIEDE2000, so the error map is a guide, not a perception study.</li>
+    </ul>
+  </section>
+</dialog>
+
+<script src="feather_data.js"></script>
+<script>
+"use strict";
+{
+/* Nowhere in One Place (was Mayilpeeli, renamed 16 Dec 2026, Kalidasa Meghaduta 101), live page v3 (16 Dec 2026), dressed like Kannadi: Manjari title card, glass eye and sound buttons, sidebar glass modal.
+   Laid out like a computer vision figure: the feather | the error map | the model, over a strip of eight frozen camera
+   views (16 Dec v6; v5 fanned them from one base, which the measured wide vane no longer fits). Colour physics: per ring barbule structures fitted to measured colours
+   (feather_v4.py, fit_final.json), shaded per vertex exactly as dark_feather.radiance + feather_v4.shade (window.__verify
+   checks it against Python, see check_python_colours.js).
+   Sound (16 Dec v7): rustle while moving + a bell when a view is taught, pitched at the turquoise ring's peak 40 octaves down (Mohanam)
+   (train rattling, Dakin et al. 2016) when you move; a shutter click when you stand where a camera stood. */
+const F = window.FEATHER, DEG = Math.PI / 180;
+const CAMS = [-56, -40, -24, -8, 8, 24, 40, 56];
+const LEAN = 16;                                  // the exported feather leans 16 deg; undo it
+const cv = document.getElementById("gl");
+const gl = cv.getContext("webgl2", { antialias: true, premultipliedAlpha: false, alpha: false });
+if (!gl) { document.querySelector("#about .touch").textContent = "This piece needs WebGL2."; throw new Error("no webgl2"); }
+
+const b64f32 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Float32Array(u.buffer); };
+const PTS = b64f32(F.pts), SH = b64f32(F.shaft), NP = F.npb, NB = F.nbarbs, NPTS = NB * NP, STRIDE = 11;
+
+function buildMesh() {
+  const out = [];
+  const push = (x, y, nx, ny, hw, t, ti, f, tilt, kind, pid) => out.push(x, y, nx, ny, hw, t, ti, f, tilt, kind, pid);
+  const quad = (x0, y0, x1, y1, hw, t, ti, f, tilt, kind, pid) => {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    push(x0, y0, nx, ny, hw, t, ti, f, tilt, kind, pid); push(x0, y0, -nx, -ny, -hw, t, ti, f, tilt, kind, pid); push(x1, y1, nx, ny, hw, t, ti, f, tilt, kind, pid);   // the sign of hw marks the edge, for soft barbs
+    push(x1, y1, nx, ny, hw, t, ti, f, tilt, kind, pid); push(x0, y0, -nx, -ny, -hw, t, ti, f, tilt, kind, pid); push(x1, y1, -nx, -ny, -hw, t, ti, f, tilt, kind, pid);
+  };
+  for (let b = 0; b < NB; b++) for (let j = 0; j < NP - 1; j++) {
+    const k = (b * NP + j) * 7, k1 = k + 7, t = PTS[k + 2];
+    quad(PTS[k], PTS[k + 1], PTS[k1], PTS[k1 + 1], 0.5 * PTS[k + 6] * (1 - 0.55 * t), t, PTS[k + 3], PTS[k + 4], PTS[k + 5], 0, b * NP + j);
+  }
+  for (let j = 0; j < F.nshaft - 1; j++) { const k = j * 4; if (SH[k + 3] < 0.5) continue; quad(SH[k], SH[k + 1], SH[k + 4], SH[k + 5], 0.5 * SH[k + 2], 0, 0, 0, 0, 1, 0); }
+  return new Float32Array(out);
+}
+const MESH = buildMesh(), NV_MESH = MESH.length / STRIDE;
+
+const VS = `#version 300 es
+precision highp float; precision highp int;
+in vec2 a_pos; in vec2 a_off; in float a_hw; in float a_t; in float a_ti; in float a_f; in float a_tilt; in float a_kind; in float a_pid;
+uniform vec2 u_res; uniform vec2 u_center; uniform float u_scale; uniform float u_minpx; uniform float u_rot; uniform float u_flip; uniform float u_gain;
+uniform float u_thc; uniform float u_thl;
+uniform sampler2D u_tab; uniform vec3 u_base; uniform float u_amb, u_expo, u_sl;
+uniform sampler2D u_sh; uniform int u_learn; uniform float u_floor; uniform float u_alpha;
+out vec4 v_col; out float v_edge; out float v_ink;
+const float PI = 3.14159265358979;
+vec3 T(float ti, float tdeg) {
+  float x = clamp(tdeg / ${F.td_step.toFixed(1)}, 0.0, ${(F.nang - 1).toFixed(1)});
+  int i0 = int(floor(x)); int i1 = min(i0 + 1, ${F.nang - 1}); float fr = x - float(i0);
+  return mix(texelFetch(u_tab, ivec2(i0, int(ti + 0.5)), 0).rgb, texelFetch(u_tab, ivec2(i1, int(ti + 0.5)), 0).rgb, fr);
+}
+vec3 srgb(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+vec3 seen(float thc) {                          // = dark_feather.radiance + feather_v4.shade
+  float h = 0.5 * (u_thl + thc), tdeg = degrees(abs(thc - u_thl) / 2.0), delta = h - a_tilt;
+  float D = exp(-0.5 * (delta / u_sl) * (delta / u_sl)) / (2.0 * PI * u_sl * u_sl);
+  float spec = PI * D / (4.0 * cos(thc));
+  vec3 lin = (T(a_ti, tdeg) * spec + u_amb * T(a_ti, degrees(abs(thc)))) * a_f + u_base;
+  lin = u_gain * u_expo * lin / (1.0 + u_amb);
+  lin = lin / (1.0 + 0.25 * max(lin.r, max(lin.g, lin.b)));
+  return srgb(lin);
+}
+vec3 learned(float thc) {                       // what the 3D model learned: 7 coefficients per point, fitted to the cameras it has seen
+  int pid = int(a_pid + 0.5), row = pid / 128, col = (pid - row * 128) * 7;
+  float b[7]; b[0] = 1.0; b[1] = cos(thc); b[2] = sin(thc); b[3] = cos(2.0 * thc); b[4] = sin(2.0 * thc); b[5] = cos(3.0 * thc); b[6] = sin(3.0 * thc);
+  vec3 c = vec3(0.0);
+  for (int k = 0; k < 7; k++) c += b[k] * texelFetch(u_sh, ivec2(col + k, row), 0).rgb;
+  return max(clamp(c, 0.0, 1.0), vec3(u_floor));
+}
+vec3 lab(vec3 c) {                              // sRGB to CIELAB (D65), the same formula as srgbLab() on the CPU
+  c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+  vec3 xyz = vec3(dot(vec3(0.4124, 0.3576, 0.1805), c) / 0.9505, dot(vec3(0.2126, 0.7152, 0.0722), c), dot(vec3(0.0193, 0.1192, 0.9505), c) / 1.089);
+  vec3 f = mix(7.787 * xyz + 16.0 / 116.0, pow(xyz, vec3(1.0 / 3.0)), step(0.008856, xyz));
+  return vec3(116.0 * f.y - 16.0, 500.0 * (f.x - f.y), 200.0 * (f.y - f.z));
+}
+void main() {
+  // 16 Dec: barbs drawn 2.6x wider with soft edges, so neighbours blend into one glossy vane as barbules make them do
+  v_edge = sign(a_hw);
+  v_ink = (a_kind < 0.5 && u_learn != 2) ? 1.0 : 0.0;   // ink at barb edges for the feather and model, not the error map or shaft
+  float hwpx = abs(a_hw) * (a_kind > 0.5 ? 1.0 : 2.6) * u_scale, cover = sqrt(clamp(hwpx / u_minpx, 0.0, 1.0));
+  // 16 Dec ("absolute shit"): barbs were see-through, fading from the root (alpha 1 - 0.75 t^3) and at both edges, so the white
+  // page showed through and the feather looked pale and sketched. Photos: opaque, deep, a thin dark line between barbs. Now opaque,
+  // only the last 12% of each tip fades, and the edges darken (fragment shader).
+  float alpha = (a_kind > 0.5 ? 1.0 : 1.0 - smoothstep(0.88, 1.0, a_t)) * cover;
+  vec3 col;
+  if (a_kind > 0.5) col = vec3(150.0, 120.0, 70.0) / 255.0 * u_gain;
+  else if (u_learn == 2) {                      // error map: CIE76 dE between the feather and the model at this point; dark = right, bright = wrong
+    float e = clamp(distance(lab(seen(u_thc)), lab(max(clamp(learned(u_thc), 0.0, 1.0), vec3(u_floor)))) / 30.0, 0.0, 1.0);
+    col = mix(vec3(0.93, 0.72, 0.30), vec3(0.80, 0.33, 0.10), smoothstep(0.25, 0.65, e));   // on the white page: nothing where right,
+    col = mix(col, vec3(0.50, 0.07, 0.05), smoothstep(0.65, 1.0, e));                    // gold, then vermilion, then deep red where far off
+    alpha *= 0.07 + 0.93 * smoothstep(0.03, 0.35, e);
+  }
+  else col = u_learn == 1 ? u_gain * learned(u_thc) : seen(u_thc);
+  v_col = vec4(col, alpha * u_alpha);
+  vec2 q = a_pos + a_off * max(hwpx, u_minpx) / u_scale;
+  q.x *= u_flip;
+  float c = cos(u_rot), s = sin(u_rot);
+  q = vec2(c * q.x + s * q.y, -s * q.x + c * q.y);      // positive u_rot turns the feather to the right
+  vec2 p = u_center + vec2(q.x, -q.y) * u_scale;
+  gl_Position = vec4(p / u_res * 2.0 - 1.0, 0.0, 1.0); gl_Position.y = -gl_Position.y; gl_PointSize = 1.0;
+}`;
+const FS = `#version 300 es
+precision highp float; in vec4 v_col; in float v_edge; in float v_ink; out vec4 o;
+void main() { float e = abs(v_edge); o = vec4(v_col.rgb * (1.0 - v_ink * 0.62 * smoothstep(0.45, 1.0, e)), v_col.a * (1.0 - smoothstep(0.9, 1.0, e))); }`;
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+function program(tf) { const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, FS));
+  if (tf) gl.transformFeedbackVaryings(p, ["v_col"], gl.SEPARATE_ATTRIBS);
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
+const PROG = program(false);
+const UN = ["u_res", "u_center", "u_scale", "u_minpx", "u_rot", "u_flip", "u_gain", "u_thc", "u_thl", "u_tab", "u_base", "u_amb", "u_expo", "u_sl", "u_sh", "u_learn", "u_floor", "u_alpha"];
+const uniforms = p => Object.fromEntries(UN.map(n => [n, gl.getUniformLocation(p, n)]));
+const U = uniforms(PROG);
+
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+const T4 = new Float32Array(F.ntypes * F.nang * 4);
+for (let i = 0; i < F.ntypes * F.nang; i++) T4.set([F.table[3 * i], F.table[3 * i + 1], F.table[3 * i + 2], 1], 4 * i);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, F.nang, F.ntypes, 0, gl.RGBA, gl.FLOAT, T4);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+
+function makeVAO(prog, arr) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  for (const [n, sz, o] of [["a_pos", 2, 0], ["a_off", 2, 2], ["a_hw", 1, 4], ["a_t", 1, 5], ["a_ti", 1, 6], ["a_f", 1, 7], ["a_tilt", 1, 8], ["a_kind", 1, 9], ["a_pid", 1, 10]]) {
+    const l = gl.getAttribLocation(prog, n); if (l < 0) continue; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, STRIDE * 4, o * 4); }
+  gl.bindVertexArray(null); return vao;
+}
+const VAO = makeVAO(PROG, MESH);
+function setConst(u) { gl.uniform1f(u.u_alpha, 1); gl.uniform1f(u.u_thl, F.lamp); gl.uniform1i(u.u_tab, 0); gl.uniform1i(u.u_sh, 1); gl.uniform3fv(u.u_base, F.base);
+  gl.uniform1f(u.u_amb, F.ambient); gl.uniform1f(u.u_expo, F.expo); gl.uniform1f(u.u_sl, F.sigma_lobe); }
+
+/* ---------- the 3D model that learns the feather from the cameras you visit ----------
+   View dependent colour as in 3D Gaussian Splatting (Kerbl et al. 2023): spherical harmonics up to degree 3.
+   Our view directions lie in one plane, where SH of degree <= 3 span 1, cos k.th, sin k.th (k <= 3): 7 numbers per
+   colour channel per point. Trained coarse to fine as stagedW() below explains. sh_test.py checks the same model in Python. */
+const SHW = 128 * 7, SHH = Math.ceil(NPTS / 128);
+const shTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shTex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const SHDATA = new Float32Array(SHW * SHH * 4);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SHW, SHH, 0, gl.RGBA, gl.FLOAT, SHDATA); gl.activeTexture(gl.TEXTURE0);
+const PROG_TF = program(true), U_TF = uniforms(PROG_TF);
+const TF_ARR = new Float32Array(NPTS * STRIDE);
+for (let i = 0; i < NPTS; i++) { const k = i * 7; TF_ARR.set([PTS[k], PTS[k + 1], 0, 0, 0, PTS[k + 2], PTS[k + 3], PTS[k + 4], PTS[k + 5], 0, i], i * STRIDE); }
+const TF_VAO = makeVAO(PROG_TF, TF_ARR), TF_BUF = gl.createBuffer(), TF_OBJ = gl.createTransformFeedback();
+gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, TF_BUF); gl.bufferData(gl.TRANSFORM_FEEDBACK_BUFFER, NPTS * 16, gl.STREAM_READ); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, null);
+function colours(thcDeg, learn, n) {             // per point sRGB (n x 4) exactly as the feathers are drawn, read back from the GPU
+  n = Math.min(n || NPTS, NPTS);
+  gl.useProgram(PROG_TF); setConst(U_TF); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shTex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.uniform2f(U_TF.u_res, 100, 100); gl.uniform2f(U_TF.u_center, 0, 0); gl.uniform1f(U_TF.u_scale, 1); gl.uniform1f(U_TF.u_minpx, 1);
+  gl.uniform1f(U_TF.u_rot, 0); gl.uniform1f(U_TF.u_flip, 1); gl.uniform1f(U_TF.u_gain, 1); gl.uniform1f(U_TF.u_thc, thcDeg * DEG);
+  gl.uniform1i(U_TF.u_learn, learn ? 1 : 0); gl.uniform1f(U_TF.u_floor, 0);
+  gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, TF_OBJ); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, TF_BUF);
+  gl.enable(gl.RASTERIZER_DISCARD); gl.bindVertexArray(TF_VAO); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, n); gl.endTransformFeedback();
+  gl.disable(gl.RASTERIZER_DISCARD); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
+  const o = new Float32Array(n * 4); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, TF_BUF); gl.getBufferSubData(gl.TRANSFORM_FEEDBACK_BUFFER, 0, o); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, null);
+  gl.bindVertexArray(null); return o;
+}
+const CAM_RGB = {}; for (const c of CAMS) CAM_RGB[c] = colours(c, false);      // what each camera recorded (its frozen copy)
+const basis7 = th => { th *= DEG; return [1, Math.cos(th), Math.sin(th), Math.cos(2 * th), Math.sin(2 * th), Math.cos(3 * th), Math.sin(3 * th)]; };
+function solve(A, B) {                              // A (n x n) X = B (n x m), Gauss with partial pivoting
+  const n = A.length, M = A.map((r, i) => r.concat(B[i]));
+  for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const q = M[r][c] / M[c][c]; for (let k = c; k < M[c].length; k++) M[r][k] -= q * M[c][k]; } }
+  return M.map((r, i) => r.slice(n).map(v => v / M[i][i]));
+}
+/* Training as 3D Gaussian Splatting does it: degree 0 (one colour) first, then degree 1, 2 and 3 switched on in turn.
+   Gradient descent on a linear least squares problem ends at the solution closest to where it started, so each stage is
+   c_L = argmin |c - c_(L-1)| subject to B_L c = y when the views do not pin it down, or the least squares fit when they do.
+   With one view this gives that view's colour everywhere, as a real splat would. Same procedure in sh_test.py. */
+function stagedW(S) {
+  const k = S.length, W = [0, 1, 2, 3, 4, 5, 6].map(() => new Array(k).fill(0));
+  for (let m = 0; m < k; m++) {                     // the response to each view alone gives one column of W
+    const y = S.map((_, i) => +(i === m)); let c = [0, 0, 0, 0, 0, 0, 0];
+    for (let L = 0; L <= 3; L++) {
+      const n = 2 * L + 1, B = S.map(th => basis7(th).slice(0, n)), cp = c.slice(0, n);
+      if (k <= n) { const r = y.map((v, i) => v - B[i].reduce((s, b, j) => s + b * cp[j], 0));
+        const G = B.map(a => B.map(b => a.reduce((s, v, j) => s + v * b[j], 0)));
+        const z = solve(G, r.map(v => [v])).map(v => v[0]);
+        for (let j = 0; j < n; j++) c[j] = cp[j] + B.reduce((s, row, i) => s + row[j] * z[i], 0); }
+      else { const A = [...Array(n)].map((_, i) => [...Array(n)].map((_, j) => B.reduce((s, row) => s + row[i] * row[j], 0)));
+        const z = solve(A, [...Array(n)].map((_, i) => [B.reduce((s, row, q) => s + row[i] * y[q], 0)]));
+        for (let j = 0; j < n; j++) c[j] = z[j][0]; }
+    }
+    for (let i = 0; i < 7; i++) W[i][m] = c[i];
+  }
+  return W;
+}
+const SEEN = [];                                    // the cameras the model has been given, in the order you visited them
+function refit() {
+  SHDATA.fill(0);
+  if (SEEN.length) {
+    const W = stagedW(SEEN), k = SEEN.length;        // 7 x k: maps the k views of a point to its 7 coefficients
+    const Y = SEEN.map(c => CAM_RGB[c]);
+    for (let p = 0; p < NPTS; p++) { const row = (p / 128) | 0, base = (row * SHW + (p - row * 128) * 7) * 4;
+      for (let i = 0; i < 7; i++) for (let ch = 0; ch < 3; ch++) { let v = 0; for (let m = 0; m < k; m++) v += W[i][m] * Y[m][4 * p + ch]; SHDATA[base + 4 * i + ch] = v; } }
+  }
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shTex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SHW, SHH, gl.RGBA, gl.FLOAT, SHDATA); gl.activeTexture(gl.TEXTURE0);
+}
+refit();
+const srgbLab = (r, g, b) => { const l = c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); r = l(r); g = l(g); b = l(b);
+  const X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505, Y = 0.2126 * r + 0.7152 * g + 0.0722 * b, Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089;
+  const fx = v => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116); return [116 * fx(Y) - 16, 500 * (fx(X) - fx(Y)), 200 * (fx(Y) - fx(Z))]; };
+function modelError(thcDeg) {                       // mean CIE76 dE over all points between the feather and the model, at this angle
+  const a = colours(thcDeg, false), b = colours(thcDeg, true); let s = 0;
+  for (let p = 0; p < NPTS; p++) { const x = srgbLab(a[4 * p], a[4 * p + 1], a[4 * p + 2]), y = srgbLab(b[4 * p], b[4 * p + 1], b[4 * p + 2]); s += Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
+  return s / NPTS;
+}
+
+/* ---------- the layout, as a computer vision figure: the feather | the error map | the model, and below them the
+   eight camera views as a strip, in order of angle, with a dot where you stand (16 Dec: the wide, measured vane
+   no longer fits a fan from one base) ---------- */
+let W = 0, H = 0, DPR = 1;
+const UPRIGHT = (() => {                              // bounds of the feather once its 16 deg lean is undone
+  const c = Math.cos(-LEAN * DEG), sn = Math.sin(-LEAN * DEG); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let p = 0; p < NPTS; p++) { const x = PTS[p * 7], y = PTS[p * 7 + 1], u = c * x + sn * y, v = -sn * x + c * y;
+    x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+  for (let j = 0; j < F.nshaft; j++) { const x = SH[j * 4], y = SH[j * 4 + 1]; y0 = Math.min(y0, -sn * x + c * y); }
+  return { x0, x1, y0, y1, aspect: (x1 - x0) / (y1 - y0) };
+})();
+const FAN = CAMS.map(c => ({ cam: c, flash: 0, seen: 0, hold: 0, box: null }));
+const BOX = { feather: null, error: null, model: null }, STRIP = { x0: 0, x1: 0, y: 0 };
+FAN.forEach(f => { f.lab = document.createElement("div"); f.lab.className = "camlab"; f.lab.setAttribute("aria-hidden", "true"); document.body.appendChild(f.lab); });
+{ // the legend's ramp = the shader's error colours over the page (same formula, sampled)
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t), bg = [0.984, 0.980, 0.969], stops = [];
+  for (let k = 0; k <= 15; k++) { const e = k / 15; let c = mix([0.93, 0.72, 0.30], [0.80, 0.33, 0.10], sm(0.25, 0.65, e)); c = mix(c, [0.50, 0.07, 0.05], sm(0.65, 1, e));
+    const al = 0.07 + 0.93 * sm(0.03, 0.35, e), o = mix(bg, c, al).map(v => Math.round(255 * v)); stops.push(`rgb(${o}) ${(100 * e).toFixed(1)}%`); }
+  document.querySelector("#legend .bar").style.background = `linear-gradient(90deg, ${stops.join(", ")})`;
+}
+const box = (cx, by, h) => ({ cx, by, h });
+function layout() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const a = UPRIGHT.aspect, E = 0.72;                  // the error map is drawn smaller than the two it compares
+  const capH = W < H ? 0.23 * H : 100, stripH = (W < H ? 0.11 : 0.17) * H;   // 16 Dec: 74 -> 100, room for the seen / held out labels
+  const wide = W >= 1280 && H > 700;                    // same test as the CSS that shows the full text column
+  const left = wide ? Math.min(430, 0.34 * W) : 0.03 * W;
+  const aboutB = wide ? 0 : document.getElementById("about").getBoundingClientRect().bottom + 10;   // 16 Dec: small screens, start below the short text
+  const top = wide ? 0.04 * H : Math.max((W < H ? 0.15 : 0.2) * H, aboutB);
+  const right = W - 0.03 * W, bottom = H - capH - stripH - 0.03 * H, rw = right - left, rh = bottom - top;
+  if (W >= H) {                                         // one row: feather, error map, model
+    const g = 0.03 * W, h = Math.min(rh, (rw - 2 * g) / (a * (2 + E)));
+    const used = a * h * (2 + E) + 2 * g, x = left + (rw - used) / 2;
+    BOX.feather = box(x + a * h / 2, bottom, h);
+    BOX.error = box(x + a * h + g + a * E * h / 2, bottom - (1 - E) * h * 0.5, E * h);
+    BOX.model = box(x + a * h * (1 + E) + 2 * g + a * h / 2, bottom, h);
+  } else {                                              // phone: the two side by side, the error map small between them, on top
+    const h = Math.min(rh * 0.62, (1.04 * W) / (2 * a));
+    BOX.feather = box(W / 2 - 0.49 * a * h, bottom, h); BOX.model = box(W / 2 + 0.49 * a * h, bottom, h);
+    BOX.error = box(W / 2, bottom - 0.9 * h, Math.min(0.62 * h, rh - 0.9 * h));
+  }
+  const sw = Math.min(W * 0.94, (W >= H ? rw : W) * 0.98), sh = stripH * 0.86, cw = sw / CAMS.length;
+  STRIP.x0 = (W >= H ? left + (rw - sw) / 2 : (W - sw) / 2); STRIP.x1 = STRIP.x0 + sw; STRIP.y = H - capH - 0.02 * H;
+  FAN.forEach((f, i) => { f.box = box(STRIP.x0 + cw * (i + 0.5), STRIP.y - 10, Math.min(sh, 0.92 * cw / a)); });
+  FAN.forEach(f => { if (f.lab) f.lab.style.transform = `translate(calc(${f.box.cx}px - 50%), ${STRIP.y + 14}px)`; });
+  const lg = document.getElementById("legend"), phone = W < H, lw = phone ? 132 : Math.max(150, Math.min(240, a * BOX.error.h * 0.9));
+  lg.style.width = lw + "px";
+  lg.style.transform = phone ? `translate(${Math.min(W - lw - 8, BOX.error.cx + a * BOX.error.h * 0.55)}px, ${BOX.error.by - BOX.error.h * 0.6}px)`   // phone: beside the error map
+                             : `translate(${BOX.error.cx - lw / 2}px, ${BOX.error.by + 6}px)`;
+  lg.classList.toggle("phone", phone);
+}
+addEventListener("resize", layout); layout(); document.fonts.ready.then(layout);   // text height can change once fonts arrive
+const stripX = th => STRIP.x0 + (STRIP.x1 - STRIP.x0) * (th - CAMS[0] + 8) / (CAMS.at(-1) - CAMS[0] + 16);   // cameras sit 16 deg apart, centred in their cells
+
+const dlg = document.getElementById("how");
+let thTarget = 2, thLive = 2, lastInput = -1e9, prevTh = 2, speed = 0;
+const fromX = x => Math.max(-60, Math.min(60, (x / W - 0.5) * 130));
+let frozen = false;                                 // tests only: __set holds the angle
+const onMove = x => { if (frozen) return; thTarget = fromX(x); lastInput = performance.now(); };
+addEventListener("pointermove", e => { if (!dlg.open) onMove(e.clientX); });
+addEventListener("pointerdown", e => { if (!dlg.open && !e.target.closest("button")) onMove(e.clientX); });
+addEventListener("deviceorientation", e => { if (e.gamma != null) { thTarget = Math.max(-60, Math.min(60, e.gamma)); lastInput = performance.now(); } });
+
+function drawOne(b, thc, gain, learn, alpha = 1, rotDeg = 0) {   // b: centre x, bottom y and height of the upright feather, css px
+  const sc = b.h / (UPRIGHT.y1 - UPRIGHT.y0);
+  gl.uniform1i(U.u_learn, +learn); gl.uniform1f(U.u_alpha, alpha); gl.uniform1f(U.u_floor, learn && !SEEN.length ? 0.03 : 0);
+  gl.uniform2f(U.u_center, (b.cx - sc * (UPRIGHT.x0 + UPRIGHT.x1) / 2) * DPR, (b.by + sc * UPRIGHT.y0) * DPR); gl.uniform1f(U.u_scale, sc * DPR);
+  gl.uniform1f(U.u_minpx, 0.75 * DPR); gl.uniform1f(U.u_rot, (rotDeg - LEAN) * DEG); gl.uniform1f(U.u_flip, 1);
+  gl.uniform1f(U.u_gain, gain); gl.uniform1f(U.u_thc, thc * DEG);
+  gl.drawArrays(gl.TRIANGLES, 0, NV_MESH);
+}
+const HOLD = 0.8, FORGET = 30000;                    // seconds to hold still at a camera; ms without anyone before it forgets
+const START = [8];                                   // the one photograph the model starts from, so even an empty room shows it failing
+SEEN.push(...START); refit();
+let last = performance.now(), matchCam = null, allSeenAt = 0, errDirty = true, errNow = NaN, errAt = 0;
+const you = document.getElementById("you");
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
+  if (now - lastInput > 6000) thTarget = 50 * Math.sin(now / 1000 * 0.16);
+  thLive += (thTarget - thLive) * (1 - Math.exp(-dt * 7));
+  speed += (Math.abs(thLive - prevTh) / Math.max(dt, 1e-3) - speed) * 0.2; prevTh = thLive;
+  gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0.984, 0.980, 0.969, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(PROG); gl.bindVertexArray(VAO); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.uniform2f(U.u_res, cv.width, cv.height); setConst(U);
+  matchCam = null;
+  const visitor = !frozen && now - lastInput < 6000;  // only a person teaches; the idle drift only shows what the model knows
+  if (window.__soloOn) { drawOne({ cx: W / 2, by: H * 0.98, h: H * 0.95 }, thLive, 1.0, false); window.__frames = (window.__frames || 0) + 1; requestAnimationFrame(frame); return; }   // tests only: one big feather
+  for (const f of FAN) {
+    const near = Math.abs(f.cam - thLive) < 3, has = SEEN.includes(f.cam);
+    if (near) matchCam = f.cam;
+    f.hold = near && visitor && !has ? f.hold + dt : Math.max(0, f.hold - dt * 2);     // hold still at a camera to give the view
+    if (f.hold >= HOLD) { f.hold = 0; SEEN.push(f.cam); refit(); errDirty = true; Snd.shutter(); f.flash = 1; if (SEEN.length === CAMS.length) { allSeenAt = now; Snd.bloom(); } }
+    f.flash = Math.max(f.hold / HOLD, f.flash - dt * 1.2);
+    f.seen += ((has ? 1 : 0) - f.seen) * (1 - Math.exp(-dt * 3));
+    drawOne(f.box, f.cam, 1 + 0.35 * f.flash, false, 0.22 + 0.78 * Math.max(f.seen, f.flash));   // a camera the model has not seen stays faint
+  }
+  drawOne(BOX.feather, thLive, 1.0, false, 1, thLive * 0.05);              // the feather, left
+  drawOne(BOX.error, thLive, 1.0, 2, 1, thLive * 0.05);                     // the error map, between: coloured where the model is wrong
+  drawOne(BOX.model, thLive, 1.0, true, 1, thLive * 0.05);                  // what the 3D model has learned, right
+  you.style.transform = `translate(${stripX(thLive)}px, ${STRIP.y + 4}px)`;
+  if ((allSeenAt && now - allSeenAt > 40000) || (!frozen && now - lastInput > FORGET && SEEN.join() !== START.join())) {   // the model forgets, for the next visitor
+    SEEN.length = 0; SEEN.push(...START); allSeenAt = 0; refit(); errDirty = true; }
+  if (now - errAt > 350) { errAt = now; errNow = modelError(thLive); caption(); }
+  Snd.update();
+  window.__frames = (window.__frames || 0) + 1;
+  requestAnimationFrame(frame);
+}
+
+/* ---------- the rings, read on the CPU (for the sound and the Live tab) ---------- */
+const RING_NAMES = ["dark blue core", "turquoise", "bronze", "green"];
+const lerp = (arr, x) => { x = Math.max(0, Math.min(arr.length - 1, x)); const i = Math.floor(x), j = Math.min(i + 1, arr.length - 1); return arr[i] + (arr[j] - arr[i]) * (x - i); };
+function ringLin(r, thcDeg) {          // CPU copy of seen() for one ring (its first variant) at tilt 0: linear RGB after exposure, before the tone curve
+  const thc = thcDeg * DEG, h = 0.5 * (F.lamp + thc), tdeg = Math.abs(thc - F.lamp) / 2 / DEG;
+  const D = Math.exp(-0.5 * (h / F.sigma_lobe) ** 2) / (2 * Math.PI * F.sigma_lobe ** 2), spec = Math.PI * D / (4 * Math.cos(thc));
+  const b = r * F.nvar * F.nang;
+  const tab = (a, c) => { const x = Math.max(0, Math.min(F.nang - 1, a / F.td_step)), i = Math.floor(x), j = Math.min(i + 1, F.nang - 1);
+    return F.table[3 * (b + i) + c] + (F.table[3 * (b + j) + c] - F.table[3 * (b + i) + c]) * (x - i); };
+  return [0, 1, 2].map(c => F.expo * ((tab(tdeg, c) * spec + F.ambient * tab(Math.abs(thcDeg), c)) * F.ring_f[r] + F.base[c]) / (1 + F.ambient));
+}
+function ringRGB(r, thcDeg) { let l = ringLin(r, thcDeg); const m = Math.max(...l); l = l.map(v => v / (1 + 0.25 * m));
+  return l.map(c => { c = Math.min(1, Math.max(0, c)); return Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)); }); }
+const STATE = { freq: [0, 0, 0, 0], note: [0, 0, 0, 0].map(() => ({ f: 440, name: "Pa" })), amp: [0, 0, 0, 0], nm: [0, 0, 0, 0], rustle: 0 };
+function readRings() {
+  const tdeg = Math.abs(thLive * DEG - F.lamp) / 2 / DEG;
+  for (let r = 0; r < 4; r++) {
+    const nm = lerp(F.peak_nm[r], tdeg / F.td_step), l = ringLin(r, thLive);
+    STATE.nm[r] = nm; STATE.freq[r] = 299792458 / (nm * 1e-9) / 2 ** 40;               // the colour's light, 40 octaves down
+    STATE.note[r] = snap(STATE.freq[r]);                                                 // rounded to raga Mohanam
+    STATE.amp[r] = Math.min(0.22, 0.02 + 0.18 * Math.sqrt(Math.max(0, 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2])));
+  }
+  STATE.rustle = window.__forceRustle != null ? window.__forceRustle : performance.now() - lastInput < 1500 ? Math.min(0.5, speed / 90) : 0;   // only a visitor's own move rustles (tests may force it)
+  return tdeg;
+}
+
+/* ---------- sound: a glass speaker button, off until pressed, M toggles ---------- */
+/* 16 Dec, user, twice: "bad bgm". A sine cluster, then a synthesised tanpura and bansuri, both sounded cheap. So no music:
+   a soft rustle while you move (the barbs brushing), and one small bell when you give the model a view. The bell's pitch is
+   the turquoise ring's light forty octaves down, rounded to the nearest note of raga Mohanam, so it moves with the colour. */
+const SA = 146.83;                                    // Sa = D3; light / 2^40 lands two octaves up
+const MOHANAM = [[1, "Sa"], [9 / 8, "Ri"], [5 / 4, "Ga"], [3 / 2, "Pa"], [5 / 3, "Dha"]];
+const NOTES = []; for (let o = 0; o < 4; o++) for (const [r, n] of MOHANAM) NOTES.push({ f: SA * r * 2 ** o, name: n });
+const snap = f => NOTES.reduce((a, b) => Math.abs(Math.log2(b.f / f)) < Math.abs(Math.log2(a.f / f)) ? b : a);
+const Snd = (() => {
+  let AC = null, S = null, on = false, started = false;
+  function bell(f, t, amp) {                        // 16 Dec v8: an FM bell (carrier and modulator 1 : 3.5, the brightness dying away),
+    const car = AC.createOscillator(), mod = AC.createOscillator(), mg = AC.createGain(), g = AC.createGain();   // in place of four plain sines
+    car.frequency.value = f; mod.frequency.value = f * 3.5;
+    mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.08, t + 1.6);
+    mod.connect(mg); mg.connect(car.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(amp, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+    const lo = AC.createOscillator(), lg = AC.createGain();   // a soft body an octave down
+    lo.frequency.value = f / 2; lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(amp * 0.35, t + 0.02); lg.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+    car.connect(g); lo.connect(lg); g.connect(S.master); lg.connect(S.master);
+    [car, mod, lo].forEach(o => { o.start(t); o.stop(t + 3.4); });
+  }
+  function build() {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const master = AC.createGain(); master.gain.value = 0;
+    const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    const rev = AC.createConvolver(), n = AC.sampleRate * 2.6, ir = AC.createBuffer(2, n, AC.sampleRate);   // a small warm room
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3.2; }
+    rev.buffer = ir; const wet = AC.createGain(); wet.gain.value = 0.28;
+    master.connect(comp); master.connect(rev); rev.connect(wet); wet.connect(comp); comp.connect(AC.destination);
+    // 16 Dec v8: the rustle was a steady hiss. Now a rattle of single quill clicks, about 26 a second, the rate at which
+    // a displaying peacock shakes its train (Dakin and colleagues 2016), louder the faster you move.
+    const gl = Math.round(AC.sampleRate * 0.012), gb = AC.createBuffer(1, gl, AC.sampleRate), gd = gb.getChannelData(0);
+    for (let i = 0; i < gl; i++) gd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (AC.sampleRate * 0.0016));
+    const rustle = AC.createGain(); rustle.gain.value = 1; rustle.connect(master);
+    S = { master, rustle, grain: gb, next: 0 };
+  }
+  function set(v) {
+    try { if (!AC) build(); on = v; started = true; AC.resume(); S.master.gain.setTargetAtTime(on ? 0.5 : 0, AC.currentTime, 0.4); }
+    catch (err) { on = false; }
+    document.dispatchEvent(new Event("joysound"));
+  }
+  return {
+    get on() { return on; },
+    get ctx() { return AC; }, get out() { return S && S.master; },   // tests only
+    toggle() { set(!on); },
+    autostart() { if (!started) set(true); },
+    shutter() {                                       // kept as the name the train calls: a small bell when a view is given
+      if (!S || !on) return;
+      bell(STATE.note[1].f * 2, AC.currentTime, 0.07);  // pitched at the turquoise ring's light
+    },
+    bloom() {                                         // 16 Dec v8: all eight views given, the feather is whole: the five notes of Mohanam, rising
+      if (!S || !on) return;
+      const t = AC.currentTime + 0.35, base = STATE.note[1].f;
+      [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2].forEach((r, i) => bell(base * r, t + 0.22 * i + 0.02 * Math.random(), 0.05 * (i === 5 ? 1.3 : 1)));
+    },
+    update() {
+      readRings();
+      if (!S) return;
+      const t = AC.currentTime;
+      // 16 Dec, user (twice): the music was bad. No drone and no tune now: only the barbs' rustle as you move, and a bell
+      if (STATE.rustle > 0.01) {                       // schedule quill clicks a little ahead
+        if (S.next < t) S.next = t;
+        while (S.next < t + 0.08) {
+          const n = 1 + Math.floor(3 * Math.random());  // a few quills at once
+          for (let k = 0; k < n; k++) {
+            const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(), pan = AC.createStereoPanner ? AC.createStereoPanner() : null;
+            src.buffer = S.grain; src.playbackRate.value = 0.8 + 0.5 * Math.random();
+            bp.type = "bandpass"; bp.frequency.value = 2200 + 4200 * Math.random(); bp.Q.value = 2.5;
+            g.gain.value = STATE.rustle * (0.35 + 0.65 * Math.random()) * 1.4;
+            src.connect(bp); bp.connect(g);
+            if (pan) { pan.pan.value = 1.6 * Math.random() - 0.8; g.connect(pan); pan.connect(S.rustle); } else g.connect(S.rustle);
+            src.start(S.next + 0.004 * k * Math.random());
+          }
+          S.next += (1 / 26) * (0.75 + 0.5 * Math.random());
+        }
+      }
+    },
+  };
+})();
+{ const b = document.getElementById("sndbtn");
+  const icon = () => { b.setAttribute("aria-pressed", Snd.on); b.setAttribute("aria-label", Snd.on ? "Sound on, press to mute" : "Sound off, press to play");
+    b.innerHTML = `<svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5h4.5L16 7v18l-6.5-5.5H5z"/>` +
+      (Snd.on ? `<path d="M20.5 11.5c1.6 1.3 2.4 2.8 2.4 4.5s-.8 3.2-2.4 4.5"/><path d="M23.8 8.4c2.6 2.2 3.9 4.7 3.9 7.6s-1.3 5.4-3.9 7.6"/>` : `<path d="M21 12l7 8M28 12l-7 8"/>`) + `</svg>`; };
+  icon(); document.addEventListener("joysound", icon);
+  b.onclick = () => Snd.toggle();
+  // 16 Dec, user: the music is bad. It no longer starts on the first touch; only the speaker button (or M) plays it.
+  addEventListener("keydown", e => { if (e.key === "m" || e.key === "M") Snd.toggle(); });
+}
+
+/* ---------- the eye: the glass sheet with tabs, as in Kannadi ---------- */
+{
+  const tabs = [...dlg.querySelectorAll('[role="tab"]')], thumb = dlg.querySelector(".seg .thumb");
+  const current = () => tabs.find(t => t.getAttribute("aria-selected") === "true");
+  const pick = (t, focus) => { tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on; });
+    const vert = getComputedStyle(t.parentElement).flexDirection === "column";
+    if (vert) { thumb.style.width = ""; thumb.style.height = t.offsetHeight + "px"; thumb.style.transform = `translateY(${t.offsetTop}px)`; }
+    else { thumb.style.height = ""; thumb.style.width = t.offsetWidth + "px"; thumb.style.transform = `translateX(${t.offsetLeft}px)`; }
+    if (focus) t.focus({ preventScroll: true }); live(); };
+  const open = () => { dlg.showModal(); requestAnimationFrame(() => pick(current())); };
+  document.getElementById("eyebtn").onclick = open;
+  document.getElementById("howclose").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  addEventListener("resize", () => { if (dlg.open) pick(current()); });
+  tabs.forEach((t, i) => { t.onclick = () => pick(t);
+    t.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }; });
+  addEventListener("keydown", e => { if (e.key === "e" || e.key === "E") { if (dlg.open) dlg.close(); else open(); } });
+  const el = id => document.getElementById(id), deg = v => (v > 0.05 ? "+" : v < -0.05 ? "−" : "") + Math.abs(v).toFixed(1) + "°";
+  el("lv-rings").innerHTML = RING_NAMES.map((n, r) => `<tr><td>${n}</td><td><span class="sw" id="lv-sw${r}"></span><span id="lv-rgb${r}"></span></td><td id="lv-nm${r}"></td><td id="lv-hz${r}"></td><td id="lv-amp${r}"></td></tr>`).join("");
+  function live() {
+    if (!dlg.open || el("p-live").hidden) return;
+    const tdeg = readRings();
+    el("lv-ang").textContent = deg(thLive);
+    el("lv-fac").textContent = tdeg.toFixed(1) + "° (the lamp stays at −8°)";
+    const near = CAMS.reduce((a, c) => Math.abs(c - thLive) < Math.abs(a - thLive) ? c : a);
+    el("lv-match").textContent = matchCam === null ? "none yet, the nearest camera stands at " + deg(near) : "the camera at " + deg(matchCam);
+    el("lv-seen").textContent = SEEN.length ? SEEN.length + " of 8: " + SEEN.map(deg).join(", ") : "none yet";
+    el("lv-err").textContent = Number.isFinite(errNow) ? "ΔE " + errNow.toFixed(2) + " (mean over all points)" : "";
+    el("lv-rus").textContent = STATE.rustle < 0.01 ? "still" : (100 * STATE.rustle / 0.5).toFixed(0) + "%";
+    for (let r = 0; r < 4; r++) { const c = ringRGB(r, thLive);
+      el("lv-sw" + r).style.background = `rgb(${c})`; el("lv-rgb" + r).textContent = `rgb ${c.join(", ")}`;
+      el("lv-nm" + r).textContent = STATE.nm[r].toFixed(0) + " nm"; el("lv-hz" + r).textContent = STATE.freq[r].toFixed(0) + " Hz, played as " + STATE.note[r].name + " " + STATE.note[r].f.toFixed(0) + " Hz";
+      el("lv-amp" + r).textContent = (100 * STATE.amp[r] / 0.22).toFixed(0) + "%"; }
+  }
+  setInterval(live, 200);
+  window.__open = id => { dlg.showModal(); pick(el("t-" + id) || tabs[0]); };
+}
+const capEl = document.getElementById("cap");
+let heldKey = "", heldErr = NaN, heldN = 0;
+function caption() {
+  const n = SEEN.length;
+  capEl.querySelector(".k").textContent = n === 0 ? "it has seen no camera yet" : n === CAMS.length ? "it has seen all eight cameras" : `it has seen ${n} of 8 cameras`;
+  const key = SEEN.join();
+  if (key !== heldKey) {                              // the error on views the model was never given (or, with all 8, between them)
+    heldKey = key; const un = CAMS.filter(c => !SEEN.includes(c));
+    const angs = un.length ? un : CAMS.slice(0, -1).map((c, i) => (c + CAMS[i + 1]) / 2);
+    heldErr = angs.reduce((t, a) => t + modelError(a), 0) / angs.length; heldN = un.length;
+  }
+  FAN.forEach(f => { const has = SEEN.includes(f.cam); f.lab.className = has ? "camlab" : "camlab held";
+    f.lab.textContent = W < H ? (has ? "seen" : "held") : `${f.cam > 0 ? "+" : f.cam < 0 ? "−" : ""}${Math.abs(f.cam)}° ${has ? "seen" : "held out"}`; });
+  capEl.querySelector(".e").textContent = !Number.isFinite(errNow) ? "" :
+    `mean ΔE at your angle ${errNow.toFixed(1)} · ` + (heldN ? `at the ${heldN} held out views ${heldErr.toFixed(1)}` : `between the cameras ${heldErr.toFixed(1)}`);
+}
+window.__sound = () => JSON.parse(JSON.stringify(STATE));
+window.__snd = Snd;                                 // tests only: the sound object
+window.__snd = Snd;
+window.__model = () => ({ seen: SEEN.slice(), error: errNow });
+window.__teach = list => { SEEN.length = 0; for (const c of list) SEEN.push(c); refit(); errAt = 0; };
+window.__error = th => modelError(th);
+window.__layout = () => ({ BOX, STRIP, UPRIGHT });
+window.__set = d => { frozen = true; thTarget = thLive = d; lastInput = performance.now() + 1e9; };
+requestAnimationFrame(frame);
+
+/* ---------- exactness check against the Python physics (tests only) ---------- */
+window.__verify = function (thcDeg, n) {
+  n = Math.min(n || 4000, NB * NP);
+  const p = program(true), u = uniforms(p);
+  const arr = new Float32Array(n * STRIDE);
+  for (let i = 0; i < n; i++) { const k = i * 7; arr.set([PTS[k], PTS[k + 1], 0, 0, 0, PTS[k + 2], PTS[k + 3], PTS[k + 4], PTS[k + 5], 0, i], i * STRIDE); }
+  const vao = makeVAO(p, arr); gl.useProgram(p); setConst(u);
+  gl.uniform2f(u.u_res, 100, 100); gl.uniform2f(u.u_center, 0, 0); gl.uniform1f(u.u_scale, 1); gl.uniform1f(u.u_minpx, 1);
+  gl.uniform1f(u.u_rot, 0); gl.uniform1f(u.u_flip, 1); gl.uniform1f(u.u_gain, 1); gl.uniform1f(u.u_thc, thcDeg * DEG); gl.uniform1i(u.u_learn, 0); gl.uniform1f(u.u_floor, 0);
+  const tb = gl.createBuffer(); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, tb); gl.bufferData(gl.TRANSFORM_FEEDBACK_BUFFER, n * 16, gl.STATIC_READ);
+  const tf = gl.createTransformFeedback(); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, tb);
+  gl.enable(gl.RASTERIZER_DISCARD); gl.bindVertexArray(vao); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, n); gl.endTransformFeedback();
+  gl.disable(gl.RASTERIZER_DISCARD); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
+  const o = new Float32Array(n * 4); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, tb); gl.getBufferSubData(gl.TRANSFORM_FEEDBACK_BUFFER, 0, o);
+  const ref = window.CHECK && window.CHECK[thcDeg.toFixed(1)]; let maxd = 0;
+  if (ref) for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) maxd = Math.max(maxd, Math.abs(o[4 * i + c] - ref[i][c]));
+  return { n, max_abs_diff_255: maxd * 255 };
+};
+}
+</script>
+</body>
+</html>
