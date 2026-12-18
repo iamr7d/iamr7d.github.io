@@ -1,47 +1,26 @@
-/* The site header: clear over the hero, frosted once you scroll, the section in
-   view lit, Projects opening into a list of them, and on a phone a menu that
-   opens over the page. */
-(function () {
-  "use strict";
-  var head = document.querySelector(".site-head");
-  if (!head) return;
-  var btn = head.querySelector(".site-head__menu");
-  var drop = head.querySelector(".site-head__drop");
-  var group = head.querySelector(".site-head__group");
-  var links = [].slice.call(head.querySelectorAll(".site-head__nav a"));
-
-  function onScroll() { head.classList.toggle("is-scrolled", window.scrollY > 24); }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  function setOpen(open) { head.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open); }
-  function setDrop(open) { group.classList.toggle("is-open", open); drop.setAttribute("aria-expanded", open); }
-  btn.addEventListener("click", function () { setOpen(!head.classList.contains("is-open")); });
-  drop.addEventListener("click", function (e) { e.stopPropagation(); setDrop(!group.classList.contains("is-open")); });
-  /* on a mouse, Projects also opens on hover */
-  if (window.matchMedia("(hover: hover) and (min-width: 1101px)").matches) {
-    var t;
-    group.addEventListener("mouseenter", function () { clearTimeout(t); setDrop(true); });
-    group.addEventListener("mouseleave", function () { t = setTimeout(function () { setDrop(false); }, 180); });
-  }
-  links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); setDrop(false); }); });
-  document.addEventListener("click", function (e) { if (!group.contains(e.target)) setDrop(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); setDrop(false); } });
-
-  /* the section in view lights its link; any project lights Projects */
-  if (!("IntersectionObserver" in window)) return;
-  var byId = {};
-  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove("is-here"); });
-      drop.classList.remove("is-here");
-      var a = byId[e.target.id];
-      if (!a) return;
-      a.classList.add("is-here");
-      if (group.contains(a)) drop.classList.add("is-here");
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+/* header: projects menu, phone menu, and the current section lit */
+(() => {
+  const dd = document.querySelector(".hdr__dd"), btn = dd && dd.querySelector(".hdr__ddbtn");
+  const nav = document.getElementById("hdrNav"), burger = document.querySelector(".hdr__burger");
+  const setDD = (o) => { if (!dd) return; dd.classList.toggle("is-open", o); btn.setAttribute("aria-expanded", o); };
+  if (btn) btn.addEventListener("click", (e) => { e.stopPropagation(); setDD(!dd.classList.contains("is-open")); });
+  const setNav = (o) => { nav.classList.toggle("is-open", o); burger.setAttribute("aria-expanded", o); };
+  if (burger) burger.addEventListener("click", (e) => { e.stopPropagation(); setNav(!nav.classList.contains("is-open")); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".hdr__dd")) setDD(false); if (!e.target.closest(".hdr")) setNav(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setDD(false); setNav(false); } });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { setDD(false); setNav(false); }));
+  /* scrollspy */
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const map = new Map();
+  links.forEach(a => { const el = document.querySelector(a.getAttribute("href")); if (el) map.set(el, a); });
+  const projEls = [...document.querySelectorAll('section[id^="p-"]')];
+  const onScroll = () => {
+    const y = innerHeight * 0.35; let cur = null;
+    [...map.keys(), ...projEls].forEach(el => { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = el; });
+    links.forEach(a => a.classList.remove("on")); btn && btn.classList.remove("on");
+    if (!cur) return;
+    if (cur.id.startsWith("p-")) { btn && btn.classList.add("on"); nav.querySelectorAll(".hdr__panel a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id)); }
+    else if (map.get(cur)) map.get(cur).classList.add("on");
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 })();

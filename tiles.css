@@ -1,0 +1,96 @@
+/* Light Windows 8 Start screen: many small tiles in groups, frosted glass, round corners */
+:root {
+  --u: 70px;            /* one grid unit; a small tile is 2x2 units */
+  --g: 8px;
+  --r: 18px;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #1c1c1e; font: 14px/1.45 var(--sans); -webkit-font-smoothing: antialiased; background: #f6f6f8; }
+a { color: inherit; text-decoration: none; }
+
+/* light pastel backdrop so the glass has colour to blur */
+.bg { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(35% 40% at 8% 10%, #ffd9cc 0%, transparent 70%),
+  radial-gradient(35% 45% at 92% 8%, #d9e6ff 0%, transparent 70%),
+  radial-gradient(40% 45% at 85% 90%, #e8dcff 0%, transparent 70%),
+  radial-gradient(35% 40% at 12% 92%, #d4f5ee 0%, transparent 70%), #f7f7f9; }
+
+/* header */
+.start { max-width: 1400px; margin: 0 auto; padding: 34px 40px 8px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.logo { margin: 0; position: relative; font: 800 clamp(30px, 4vw, 54px)/1 "Archivo", var(--sans); font-stretch: 122%; letter-spacing: -.035em; white-space: nowrap;
+  background: linear-gradient(90deg, #ff3a1f 0%, #ff1fb4 28%, #6a2bff 58%, #18c9e6 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.who { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #555; }
+.who img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; }
+.who__name { font-weight: 600; letter-spacing: .04em; }
+
+/* groups flow left to right like the Start screen, then wrap */
+.groups { max-width: 1400px; margin: 0 auto; padding: 18px 40px 10px; display: flex; flex-wrap: wrap; gap: 34px 46px; align-items: flex-start; }
+.group h2 { margin: 0 0 12px 2px; font: 500 20px/1 var(--sans); letter-spacing: -.01em; color: #333; }
+.tiles { display: grid; grid-template-columns: repeat(8, var(--u)); grid-auto-rows: var(--u); gap: var(--g); grid-auto-flow: row dense; }
+
+.w2 { grid-column: span 2; } .w6 { grid-column: span 6; } .w4 { grid-column: span 4; } .w8 { grid-column: span 8; }
+.h2 { grid-row: span 2; } .h4 { grid-row: span 4; }
+
+/* tile */
+.t { position: relative; overflow: hidden; border-radius: var(--r); padding: 12px 13px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px rgba(30, 30, 60, .08);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+a.t:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 12px 28px rgba(30, 30, 60, .16); }
+a.t:active { transform: scale(.96); transition-duration: .1s; }
+a.t:focus-visible { outline: 3px solid #6a2bff; outline-offset: 3px; }
+.t__lbl { position: relative; z-index: 1; font: 500 12.5px/1.2 var(--sans); }
+.ic { margin-bottom: auto; display: block; }
+.ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Windows 8 colours as tinted glass */
+.c-orange  { background: linear-gradient(150deg, rgba(255, 120, 40, .88), rgba(240, 70, 20, .82)); }
+.c-red     { background: linear-gradient(150deg, rgba(240, 70, 80, .88), rgba(210, 30, 60, .82)); }
+.c-magenta { background: linear-gradient(150deg, rgba(230, 60, 200, .86), rgba(180, 30, 170, .82)); }
+.c-violet  { background: linear-gradient(150deg, rgba(130, 80, 255, .86), rgba(90, 40, 220, .84)); }
+.c-blue    { background: linear-gradient(150deg, rgba(40, 130, 255, .86), rgba(20, 90, 220, .84)); }
+.c-sky     { background: linear-gradient(150deg, rgba(30, 170, 240, .86), rgba(10, 130, 210, .84)); }
+.c-teal    { background: linear-gradient(150deg, rgba(20, 190, 170, .86), rgba(0, 150, 140, .84)); }
+.c-green   { background: linear-gradient(150deg, rgba(60, 190, 90, .86), rgba(20, 150, 70, .84)); }
+.c-ink     { background: linear-gradient(150deg, rgba(60, 60, 70, .86), rgba(30, 30, 40, .86)); }
+.c-white   { background: rgba(255, 255, 255, .62); color: #1c1c1e; border-color: rgba(255, 255, 255, .9); }
+
+/* photo tiles */
+.photo { padding: 10px 12px; background: #ddd; }
+.photo img, .photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.photo.light { background: #fff; }
+.photo.light img { object-fit: contain; padding: 10px 10px 30px; }
+a.photo:hover img, a.photo:hover video { transform: scale(1.05); }
+.photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(transparent, rgba(0, 0, 0, .45)); pointer-events: none; }
+.photo.light::after { background: linear-gradient(transparent, rgba(0, 0, 0, .28)); }
+.photo:not(:has(.t__lbl))::after { display: none; }
+
+/* special tiles */
+.about { justify-content: space-between; }
+.about p { margin: 0; font: 500 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.about .t__lbl { opacity: .85; }
+.clock b { font: 600 34px/1 var(--sans); letter-spacing: -.03em; margin-bottom: auto; }
+.clock span#day { font-size: 11.5px; opacity: .9; margin-bottom: 4px; }
+.news { justify-content: flex-start; gap: 8px; }
+.news .t__lbl { color: #6a2bff; font-weight: 600; }
+.news ul { margin: 0; padding: 0 0 0 16px; font-size: 12.5px; display: grid; gap: 3px; color: #333; }
+.news a { color: #6a2bff; }
+
+.foot { text-align: center; padding: 30px 0 34px; font-size: 12.5px; color: #777; }
+
+@media (max-width: 760px) {
+  :root { --u: calc((100vw - 28px - 7 * 6px) / 8); --g: 6px; --r: 14px; }
+  .start { padding: 20px 14px 4px; }
+  .who__name { display: none; }
+  .groups { padding: 12px 14px 6px; gap: 26px; }
+  .group, .tiles { width: 100%; }
+  .about p { font-size: 12.5px; } .about .t__lbl { display: none; } .clock b { font-size: 22px; } .clock span#day { display: none; }
+  .clock b { font-size: 26px; }
+  .t { padding: 9px 10px; }
+  .ic svg { width: 24px; height: 24px; }
+  .t__lbl { font-size: 11.5px; }
+  .news ul { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .t, .photo img, .photo video { transition: none; } }

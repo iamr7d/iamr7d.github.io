@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story · Rahulraj P V</title>
+<meta name="description" content="Rahulraj P V. I study how people watch films, and use machine learning to investigate attention, perception and audience behaviour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css?v=1">
+</head>
+<body class="sub">
+<div class="page">
+<header class="top">
+  <a class="name" href="index.html">Rahulraj P V</a>
+  <nav class="menu" aria-label="Pages">
+    <a href="kannadi/">Kannadi</a>
+    <a href="research.html">Research</a>
+    <a href="films.html">Films</a>
+    <a href="story.html">Story</a>
+    <a href="moments.html">Moments</a>
+    <a href="cv.html">Curriculum Vitae</a>
+  </nav>
+</header>
+<h1 class="ptitle">How I got here</h1>
+<p class="plede">In my own words, from my MTech and MRes theses.</p>
+<section class="sec sec--tint" id="story">
+  <div class="wrap">
+    
+    <ol class="story">
+      <li><span class="story__when">Kannur</span><div><p>I grew up in Kannur, in the north of Kerala, India.</p></div></li>
+      <li class="story--meme"><span class="story__when">7 April 2021</span><div class="meme">
+        <figure class="meme__pic"><img src="media/story/meme.webp?v=2" alt="A troll meme drawing four directors' films as graphs: Quentin Tarantino, Christopher Nolan, David Fincher and Alfred Hitchcock" loading="lazy">
+          <figcaption>The troll meme showing different movie directors and movie graphs, that I have seen in Facebook in 2021, April. <span class="src">Figure 1.1, MTech thesis. Meme from the Facebook page G.F.M.Y.L. Better, 2019.</span></figcaption></figure>
+        <div class="meme__text">
+        <blockquote>This journey began with a simple Facebook meme. I never imagined that such a small moment could eventually lead to JOY.</blockquote>
+        <p>On April 7, 2021, during the early days of the COVID-19 pandemic, I saw a troll meme featuring graphs of movies by various directors. That night, I called my best friend Maharoof, and we felt there was something significant in it. That was the moment when the journey towards this thesis project started.</p>
+        <p class="src">Acknowledgements, MTech and MRes theses</p></div></div></li>
+      <li><span class="story__when">2021</span><div>
+        <p>During my Master&rsquo;s in Physics, I saw a troll meme showing different movie directors and their unique movie graphs. This piqued my interest, leading me to discuss it with friends and subsequently conduct a social experiment. The experiment involved 8 participants, who were asked to rate movies in real-time based on their interest, on a scale from 0 to 100. Each participant watched 10 different movies, and their ratings were recorded throughout the viewing process.</p>
+        <p>Following participant data collection, I plotted the data using the basic level knowledge I had with Microsoft Excel. As predicted, each participant&rsquo;s rating graph had a similar shape, suggesting that each movie had its own graph. We realized at that point that there was a hidden pattern and that there was something more going on with the videos!</p>
+        <p class="src">Chapter 1, MTech thesis, <i>AI Driven Film Analytics and Next Generation Filmmaking</i></p></div></li>
+      <li><span class="story__when">2021&ndash;24</span><div>
+        <p>After realizing the potential of these patterns, I made the decision to pursue an M.Tech in Computer Science and a one-year postgraduate diploma in data science and analytics. My professors were my biggest supporters during my studies since they had faith in the work I was doing.</p>
+        <blockquote>In this long journey, I laughed a lot, cried, felt depressed, experienced fear, and enjoyed. Beyond academics, I had the chance to learn about real life.</blockquote>
+        <p class="src">MTech thesis, Digital University Kerala, guided by Prof. Asharaf S</p>
+        <div class="story__pics"><figure><img src="media/me/hackathon-talk.webp" alt="Speaking at Digital University Kerala" loading="lazy"><figcaption>Smart India Hackathon 2023</figcaption></figure><figure><img src="media/li/li07.webp" alt="MTech graduation" loading="lazy"><figcaption>MTech graduation, Outstanding Student Award</figcaption></figure></div></div></li>
+      <li><span class="story__when">2025</span><div>
+        <blockquote>To Prof. Tim J. Smith: JOY would not exist without you.</blockquote>
+        <p>You believed in an idea that was still unclear when I first brought it to you, encouraged me to pursue it, helped me find my way to UAL CCI, and supported me through its many failures, changes, and uncertain moments. You gave me the freedom to explore, the patience to fail, and the confidence to continue.</p>
+        <p class="src">Acknowledgements, MRes thesis, <i>JOY</i>, 2026</p></div></li>
+      <li><span class="story__when">London</span><div>
+        <blockquote>Finally, thank you, London, for the struggles, beautiful memories, hungry days, uncertainty, and unexpected lessons.</blockquote>
+        <p>This journey often felt like that: uncertain, difficult, and sometimes lonely, but still worth taking. I am grateful to everyone who helped me get here.</p>
+        <p class="src">Acknowledgements, MRes thesis</p>
+        <div class="story__pics"><figure><img src="media/me/portrait.webp" alt="Rahulraj P V" loading="lazy"></figure><figure><img src="media/me/home.webp" alt="Rahulraj P V at home" loading="lazy"></figure></div></div></li>
+    </ol>
+  </div>
+</section>
+<footer class="copy">&copy; Rahulraj P V &middot; <a href="mailto:rahulrajpv.ai@gmail.com">rahulrajpv.ai@gmail.com</a></footer>
+</div>
+<script>
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.4 });
+  document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+}
+</script>
+</body>
+</html>

@@ -247,7 +247,11 @@
   document.addEventListener("pointerdown", unmuteOnGesture, { once: true });
   document.addEventListener("keydown", unmuteOnGesture, { once: true });
 
-  applyPower();
+  /* switch on only when the set comes near the screen, so its film is not fetched with the page */
+  if ("IntersectionObserver" in window) {
+    var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near.disconnect(); applyPower(); } }, { rootMargin: "50% 0px" });
+    near.observe(tv);
+  } else applyPower();
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {

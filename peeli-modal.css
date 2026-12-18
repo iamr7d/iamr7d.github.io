@@ -1,0 +1,82 @@
+  /* the modal: Kannadi's light glass sheet, sidebar tabs with icons on the left */
+.hdlg { --ink:#1c1c1e; --muted:rgba(60,60,67,.7); --rule:rgba(60,60,67,.14); --panel:rgba(255,255,255,.55); --accent:#7a5a12;
+  width:min(980px, 94vw); height:min(720px, 86vh); max-height:none; overflow:hidden; padding:0; border-radius:30px; color:var(--ink);
+  border:1px solid rgba(255,255,255,.6); background:linear-gradient(160deg, rgba(250,248,243,.90), rgba(244,240,232,.84) 55%, rgba(248,245,238,.88));
+  -webkit-backdrop-filter:blur(28px) saturate(190%); backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:0 30px 80px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.9); font:16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+.hdlg[open] { display:grid; grid-template-columns:212px minmax(0, 1fr); grid-template-rows:minmax(0, 1fr); animation:howin .38s cubic-bezier(.2,.9,.25,1); }
+@keyframes howin { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:none; } }
+.hdlg::backdrop { background:rgba(251,250,247,.35); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.hdlg .hhead { grid-row:1; grid-column:1; display:flex; flex-direction:column; gap:14px; padding:26px 14px 20px 18px; margin:0; border-right:1px solid var(--rule); background:rgba(255,255,255,.22); }
+.hdlg .hhead h1 { font:400 30px/1.05 "Instrument Serif", Georgia, serif; margin:0 6px 4px; }
+.hdlg .hhead h1 span { display:block; font:italic 600 18px/1.2 "Cormorant Garamond", Georgia, serif; color:var(--accent); margin-top:2px; }
+.hdlg .seg { position:relative; display:flex; flex-direction:column; padding:6px; gap:2px; border-radius:16px; }
+.hdlg .seg button { position:relative; z-index:1; display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:10px 12px; border:0; border-radius:11px; background:none;
+  color:var(--ink); font:500 15px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; opacity:.78; cursor:pointer; }
+.hdlg .seg button:hover { opacity:1; } .hdlg .seg button[aria-selected="true"] { opacity:1; color:var(--accent); }
+.hdlg .seg button:focus-visible { outline:2px solid #007aff; outline-offset:-2px; }
+.hdlg .seg button .ic { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.hdlg .seg .thumb { position:absolute; left:6px; right:6px; top:0; border-radius:11px; background:#fff; box-shadow:0 3px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04);
+  transition:transform .32s cubic-bezier(.2,.9,.25,1), height .32s cubic-bezier(.2,.9,.25,1); }
+.hdlg .side-note { margin:auto 6px 0; font-size:12.5px; line-height:1.45; color:var(--muted); }
+.hdlg > .x { position:absolute; top:16px; right:18px; z-index:3; width:34px; height:34px; border-radius:50%; border:0; background:rgba(118,118,128,.14); color:rgba(60,60,67,.8); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.hdlg > .x:hover { background:rgba(118,118,128,.24); } .hdlg > .x:focus-visible { outline:2px solid #007aff; outline-offset:2px; }
+.hdlg .panel { grid-row:1; grid-column:2; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:30px 34px 34px; scrollbar-width:thin; scrollbar-color:rgba(60,60,67,.28) transparent; }
+.hdlg .panel p, .hdlg .panel ul { max-width:72ch; }
+.hdlg h2 { font:700 26px/1.15 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; letter-spacing:-.02em; margin:0 0 14px; }
+.hdlg h3 { font:700 18px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin:24px 0 8px; }
+.hdlg .steps h3 { font-size:16px; margin:0 0 4px; }
+.hdlg p { margin:0 0 10px; } .hdlg .lede { font-size:18px; line-height:1.5; } .hdlg .muted { color:var(--muted); } .hdlg .small { font-size:14px; }
+.hdlg table { border-collapse:collapse; width:100%; font-size:14.5px; } .hdlg .tablewrap { overflow-x:auto; }
+.hdlg th, .hdlg td { text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+.hdlg th { font-weight:500; color:var(--muted); white-space:nowrap; } .hdlg td { font-variant-numeric:tabular-nums; }
+.hdlg .eq { font-family:"Cascadia Mono", Consolas, ui-monospace, monospace; font-size:14px; background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:8px 12px; overflow-x:auto; white-space:pre; }
+.hdlg .sw { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; border:1px solid var(--rule); }
+.hdlg .steps { list-style:none; margin:6px 0 0; padding:0; } .hdlg .steps li { display:grid; grid-template-columns:36px 1fr; gap:4px 12px; padding:14px 0; border-top:1px solid var(--rule); }
+.hdlg .steps li:last-child { border-bottom:1px solid var(--rule); } .hdlg .n { font-family:Consolas, ui-monospace, monospace; color:var(--muted); }
+.hdlg .thoughts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:6px 0 18px; }
+.hdlg blockquote { margin:0; padding:16px 18px; border-radius:16px; background:var(--panel); border:1px solid var(--rule); }
+.hdlg blockquote p { font:italic 500 19px/1.35 "Cormorant Garamond", Georgia, serif; margin:0 0 8px; }
+.hdlg blockquote cite { font-style:normal; font-size:12.5px; color:var(--muted); }
+.hdlg ul.refs { padding-left:20px; font-size:14.5px; } .hdlg ul.refs li { margin-bottom:6px; }
+@media (max-width:760px) {
+  .hdlg[open] { display:flex; flex-direction:column; }
+  .hdlg .hhead { border-right:0; border-bottom:1px solid var(--rule); padding:16px 16px 10px; }
+  .hdlg .seg { flex-direction:row; overflow-x:auto; scrollbar-width:none; } .hdlg .seg button { width:auto; flex:none; padding:9px 12px; } .hdlg .seg button span { white-space:nowrap; }
+  .hdlg .seg .thumb { left:0; right:auto; top:6px; bottom:6px; height:auto !important; } .hdlg .side-note { display:none; } .hdlg .panel { padding:16px 16px 24px; }
+  .hdlg .thoughts { grid-template-columns:minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .hdlg[open] { animation:none; } .hdlg .seg .thumb { transition:none; } }
+
+/* Kannadi panels in the same sheet */
+.hdlg .dreams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.hdlg .dreams img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+.hdlg .steps img { width: 100%; border-radius: 12px; margin-bottom: 8px; }
+.hdlg .tag { display: inline-block; font-size: 12.5px; line-height: 1; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--rule); margin: 4px 6px 0 0; color: var(--muted); }
+.hdlg svg:not(.ic) { max-width: 100%; height: auto; }
+.hdlg .hhead h1 { font: 400 30px/1.05 "Instrument Serif", Georgia, serif; }
+@media (max-width: 760px) { .hdlg .dreams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* sound and eye: the same glass circles as on the feather page, under the details */
+.pbtns { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.gbtn { width: 54px; height: 54px; flex: none; padding: 0; border-radius: 50%; cursor: pointer; color: #1c1c1e;
+  display: flex; align-items: center; justify-content: center; border: 1px solid rgba(0,0,0,.10);
+  background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(236,232,224,.55)); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.05); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s; }
+.gbtn:hover { background: linear-gradient(160deg, rgba(255,255,255,.95), rgba(228,223,212,.7)); }
+.gbtn:active { transform: scale(.92); }
+.gbtn:focus-visible { outline: 2px solid #007aff; outline-offset: 3px; }
+.pbtns__lbl { margin-left: 4px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 13px Inter, sans-serif; color: #111; text-align: left; }
+.pbtns__lbl:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* use the site's own fonts in both sheets: Newsreader for titles, Inter for text */
+.hdlg { font: 15px/1.6 Inter, system-ui, sans-serif !important; }
+.hdlg .hhead h1 { font: 600 26px/1.1 "Newsreader", Georgia, serif !important; letter-spacing: 0; }
+.hdlg .hhead h1 span { font: italic 400 16px/1.3 "Newsreader", Georgia, serif !important; color: #6b6b72 !important; }
+.hdlg h2 { font: 600 24px/1.2 "Newsreader", Georgia, serif !important; letter-spacing: 0 !important; }
+.hdlg h3 { font: 600 16px/1.3 Inter, system-ui, sans-serif !important; }
+.hdlg .seg button { font: 500 14px/1.2 Inter, system-ui, sans-serif !important; }
+.hdlg blockquote p { font: italic 400 18px/1.4 "Newsreader", Georgia, serif !important; }
+.hdlg { --accent: #111 !important; }
+.hdlg .seg button[aria-selected="true"] { color: #111 !important; }
+.hdlg .hhead h1 span[style] { display: inline !important; font: inherit !important; color: inherit !important; }

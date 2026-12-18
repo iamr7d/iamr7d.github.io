@@ -1,0 +1,193 @@
+.radio {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1536 / 1024;
+  user-select: none; -webkit-user-select: none;
+}
+.radio__chassis {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6));
+  pointer-events: none;
+}
+.radio__back { position: absolute; inset: 0; z-index: 1; }
+
+/* ── screen, seen through the grille cutout ── */
+.screen {
+  position: absolute;
+  left: 17.90%; top: 12.79%; width: 64.26%; height: 33.30%;
+  overflow: hidden;
+  display: grid; place-items: center;
+  background: radial-gradient(120% 140% at 50% 40%, #14100c 0%, #070605 70%);
+  container-type: inline-size;
+}
+.screen::after {                       /* glass */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(255,220,170,0.07), transparent 45%);
+  pointer-events: none;
+}
+.screen__vu {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.radio.is-on .screen__vu { opacity: 1; }
+.screen__hud {
+  position: absolute; inset: 0;
+  padding: 4.2% 4.6% 0;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  pointer-events: none;
+}
+.screen__mark {
+  font-family: "Syne", "Inter", sans-serif;
+  line-height: 1;
+  opacity: 0.16;
+  transition: opacity 0.55s ease, filter 0.55s ease;
+}
+.radio.is-on .screen__mark { opacity: 0.75; }
+.radio.is-playing .screen__mark { opacity: 1; }
+.screen__mark-en {
+  font-weight: 400;
+  font-size: clamp(0.5rem, 1.5cqw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.3em; text-transform: lowercase;
+  background: linear-gradient(96deg, #ff5ea0, #d63cdc 55%, #8b5cf6);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #ff8ec0;
+}
+
+.screen__state {
+  display: flex; align-items: center; gap: 0.45em;
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(0.36rem, 0.95cqw, 0.72rem);
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255, 205, 150, 0.45);
+  transition: color 0.4s ease;
+}
+.screen__state i {
+  width: 0.5em; height: 0.5em; border-radius: 50%;
+  background: currentColor; flex: none;
+}
+.radio.is-on .screen__state { color: rgba(255, 200, 130, 0.85); }
+.radio.is-playing .screen__state { color: #ff6b8f; }
+.radio.is-playing .screen__state i { animation: onair 1.6s ease-in-out infinite; }
+@keyframes onair { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.screen__scan {
+  position: absolute; inset: 0; opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px);
+  transition: opacity 0.5s ease;
+}
+
+.radio.is-on .screen__scan { opacity: 1; }
+
+/* ── tuning scale, seen through the slot ── */
+.dialface {
+  position: absolute;
+  left: 26.95%; top: 50.39%; width: 46.22%; height: 2.93%;
+  background: linear-gradient(to bottom, #17120c, #241a10);
+  overflow: hidden;
+}
+.dialface canvas { width: 100%; height: 100%; }
+
+/* ── knobs, filling their holes ── */
+.knob {
+  position: absolute; z-index: 3;
+  border-radius: 50%;
+  cursor: grab; touch-action: none;
+}
+.knob:active { cursor: grabbing; }
+.knob--vol  { left: 18.82%; top: 59.18%; width: 11.78%; height: 18.07%; }
+.knob--tune { left: 69.40%; top: 59.18%; width: 11.78%; height: 18.16%; }
+
+.knob__face {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(60% 60% at 34% 28%, #6b6357 0%, #40392f 45%, #241f19 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255,225,180,0.28),
+    inset 0 -3px 8px rgba(0,0,0,0.75),
+    0 2px 6px rgba(0,0,0,0.6);
+}
+.knob__face::after {                   /* brass collar */
+  content: ""; position: absolute; inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(60% 60% at 36% 30%, #b99a5e, #6d5730 70%, #3a2e19);
+  box-shadow: inset 0 -2px 5px rgba(0,0,0,0.6);
+}
+.knob__pointer {
+  position: absolute; left: 50%; top: 8%;
+  width: 6%; height: 34%;
+  margin-left: -3%;
+  transform-origin: 50% 123%;
+  transform: rotate(0deg);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #ffd9a0, rgba(255,180,90,0.15));
+  box-shadow: 0 0 6px rgba(255,170,80,0.5);
+  opacity: 0.25;
+  transition: opacity 0.4s ease, box-shadow 0.4s ease;
+  pointer-events: none;
+}
+.radio.is-on .knob__pointer {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(255,150,60,0.9);
+}
+.knob input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0;
+  /* the knob handles the rotary drag; the input keeps it keyboard-operable */
+  pointer-events: none;
+}
+.knob:focus-within { box-shadow: 0 0 0 3px #ff3d00; }
+
+/* ── the five keys, filling their holes ── */
+.radio__keys button {
+  position: absolute; z-index: 3;
+  top: 71.00%; width: 3.12%; height: 4.79%;
+  border: 0; border-radius: 50%;
+  font-size: 0; color: transparent;
+  cursor: pointer;
+  background: radial-gradient(62% 62% at 36% 28%, #efe6d2 0%, #cbbfa4 55%, #8d8168 100%);
+  box-shadow: inset 0 -2px 3px rgba(0,0,0,0.45), 0 2px 3px rgba(0,0,0,0.6);
+  transition: transform 0.07s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.radio__keys button:nth-child(1) { left: 36.91%; }
+.radio__keys button:nth-child(2) { left: 42.58%; }
+.radio__keys button:nth-child(3) { left: 48.37%; }
+.radio__keys button:nth-child(4) { left: 54.17%; }
+.radio__keys button:nth-child(5) { left: 59.96%; }
+.radio__keys button:hover { filter: brightness(1.15); }
+.radio__keys button:active { transform: translateY(9%); }
+.radio__keys button:focus-visible { box-shadow: 0 0 0 3px #ff3d00; }
+.radio__keys button[aria-pressed="true"] {
+  transform: translateY(9%);
+  background: radial-gradient(62% 62% at 36% 28%, #ffd9ea 0%, #f07ab4 55%, #b93b78 100%);
+  box-shadow: inset 0 -2px 3px rgba(0,0,0,0.4), 0 0 12px 2px rgba(236,72,153,0.8);
+}
+
+@media (max-width: 640px) {
+  .radio__chassis { filter: none; }
+}
+
+/* the set is on but silent — nudge the play key, since the legend is gone */
+.radio.is-on:not(.is-playing) .radio__keys button[data-key="play"] {
+  animation: keyhint 1.9s ease-in-out infinite;
+}
+@keyframes keyhint {
+  0%, 100% { box-shadow: inset 0 -2px 3px rgba(0,0,0,0.45), 0 0 0 0 rgba(236,72,153,0); }
+  50%      { box-shadow: inset 0 -2px 3px rgba(0,0,0,0.45), 0 0 10px 2px rgba(236,72,153,0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio.is-on:not(.is-playing) .radio__keys button[data-key="play"] { animation: none; }
+}
+
+@keyframes onair { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+.screen__scan {
+  position: absolute; inset: 0; opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom, rgba(255,255,255,0.045) 0 1px, transparent 1px 3px);
+  transition: opacity 0.5s ease;
+}

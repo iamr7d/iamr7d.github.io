@@ -1,0 +1,27 @@
+/* light theme preview (html.light): research sections on paper; project scenes keep their own dark sets */
+html.light { background-color: #f6f4f0; color-scheme: light; }
+html.light body { color: #2b2b2b; }
+html.light body::before { background: radial-gradient(52rem 38rem at 78% 0%, rgba(150, 104, 214, 0.08), transparent 60%), linear-gradient(178deg, #faf8f4 0%, #f4f1ec 100%); }
+html.light body::after { opacity: 0.12; }
+html.light { --bg: #f6f4f0; --type-1: #141414; --type-2: #2b2b2b; --type-3: #555; --muted: #6a6a6a; --ink: #6b3fc4; }
+
+html.light .site-head__name, html.light .site-head__nav a, html.light .site-head__drop, html.light .site-head__menu { color: #141414; }
+html.light .site-head.is-scrolled { background: rgba(250, 248, 244, 0.85); border-bottom-color: rgba(0, 0, 0, 0.08); }
+
+html.light .intro, html.light .work { color: #2b2b2b; }
+html.light .intro__name, html.light .work__title, html.light .work h3, html.light .feat h3 { color: #111; }
+html.light .intro__links a { border-color: rgba(0, 0, 0, 0.2); }
+html.light .intro__links .intro__cv { background: #6b3fc4; border-color: #6b3fc4; color: #fff; }
+html.light .intro__photo { border-color: rgba(0, 0, 0, 0.12); }
+html.light .feat li { border-bottom-color: rgba(0, 0, 0, 0.1); }
+html.light .feat__btns a { border-color: rgba(0, 0, 0, 0.22); }
+html.light .feat__todo { color: #b25c00; }
+html.light .work__label::before { -webkit-text-stroke-color: rgba(107, 63, 196, 0.5); }
+html.light .work::before { background: linear-gradient(90deg, rgba(107, 63, 196, 0.4) 0%, rgba(0, 0, 0, 0.1) 22%, rgba(0, 0, 0, 0.06) 100%); }
+html.light .work p, html.light .work li, html.light .cite { color: #333; }
+html.light .work a { color: inherit; }
+
+/* the switch */
+.themesw { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(20, 20, 24, 0.7); color: #fff; font-size: 1.1rem; cursor: pointer; }
+html.light .themesw { background: rgba(255, 255, 255, 0.85); color: #111; border-color: rgba(0, 0, 0, 0.2); }

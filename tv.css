@@ -1,0 +1,182 @@
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.tv {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1422 / 984;
+  /* the cabinet is cut out now, so this shadow follows its actual
+     silhouette instead of a rectangle */
+  filter: drop-shadow(0 26px 42px rgba(0,0,0,0.72));
+}
+.tv__body { width: 100%; height: 100%; display: block; }
+
+/* screen face, measured off the photograph */
+.tv__screen {
+  container-type: inline-size;
+  position: absolute;
+  left: 12.38%; top: 11.69%; width: 56.33%; height: 56.10%;
+  border-radius: 4% / 5%;
+  overflow: hidden;
+  background: #050505;
+  display: grid; place-items: center;
+}
+.tv__frame { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ── panel on the right ── */
+.about--right { order: 2; }
+
+.store--plain .store__icon { color: #d8d8d8; }
+.about__meta {
+  margin-top: 1.1rem;
+  font-size: 0.58rem; letter-spacing: 0.12em; line-height: 1.8;
+  color: #5c5c5c;
+}
+
+@media (max-width: 900px) {
+  .gradient { grid-template-columns: 1fr; }
+  .about--right { order: 0; }
+}
+
+/* ── keep YouTube's furniture off the screen ───────────────── */
+.tv__frame {
+  /* non-interactive, so hover can never raise the title bar, channel
+     avatar, CC button or logo overlay */
+  pointer-events: none;
+}
+/* Once the broadcast is running, the tube takes no mouse at all — no
+   clicks, no hover, no cursor change. The set is driven from its knobs. */
+/* the tube never takes the mouse at all — the set is worked from its knobs */
+.tv__screen { pointer-events: none; }
+
+/* ── the picture fills the tube ─────────────────────────────
+   The screen face is 1.451:1 and the video is 16:9, so a
+   100%-wide iframe letterboxes. Widen it to 16/9 ÷ 1.451 =
+   122.5% and let the screen clip the overspill.
+   ─────────────────────────────────────────────────────────── */
+.tv__frame {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  /* the tube is 1.451:1 and the video 16:9, so a full-width iframe would
+     letterbox. Cover it instead, with a little overscan so no edge shows. */
+  height: 106%;
+  width: 129.86%;          /* 106% x 16/9 / 1.451 */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── snow ──────────────────────────────────────────────────
+   Opaque while it is covering. Screen blending cannot darken —
+   a white YouTube logo underneath would stay white however much
+   static sat on top — so normal blending is what actually hides
+   the branding. Only the leftover grain, once the picture is
+   running, blends as screen.
+   ─────────────────────────────────────────────────────────── */
+.tv__noise {
+  position: absolute; inset: 0;
+  z-index: 2;                        /* over the picture, always */
+  width: 100%; height: 100%;
+  pointer-events: none;
+  opacity: 0;                        /* a set that is off is simply black */
+  transition: opacity 1.1s ease;
+  mix-blend-mode: normal;
+}
+/* once the picture is genuinely running, dissolve to a trace of grain */
+.tv__screen.is-live .tv__noise { opacity: 1; }
+.tv__screen.is-tuned .tv__noise {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+/* ── the set's own knobs, made real ────────────────────────
+   Positions read off the artwork. Only an index mark is drawn:
+   the knob faces are already in the photograph.
+   ─────────────────────────────────────────────────────────── */
+.tvknob {
+  position: absolute; z-index: 3;
+  left: 81.01%; width: 9.00%; height: 13.01%;
+  border-radius: 50%;
+  cursor: grab; touch-action: none;
+}
+.tvknob:active { cursor: grabbing; }
+.tvknob--power { top: 11.91%; }
+.tvknob--vol  { top: 30.64%; }
+
+/* A real control rather than a mark floating on the artwork: dark face,
+   amber ring, cream index. Sized to sit inside its painted hole. */
+.tvknob__face {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 2px solid #d97f31;
+  background:
+    radial-gradient(62% 62% at 36% 28%, #40382f 0%, #241e18 52%, #120f0c 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 214, 165, 0.18),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.8),
+    0 3px 9px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tvknob:hover .tvknob__face { border-color: #f0954a; }
+
+.tvknob__mark {
+  position: absolute; left: 50%; top: 12%;
+  width: 6.5%; height: 32%;
+  margin-left: -3.25%;
+  transform-origin: 50% 125%;
+  transform: rotate(0deg);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #fff4e2, #e8cfa8);
+  box-shadow: 0 0 7px rgba(255, 210, 150, 0.75);
+  pointer-events: none;
+}
+
+.tvknob__state {
+  position: absolute; left: 50%; top: 104%;
+  transform: translateX(-50%);
+  font-size: clamp(0.32rem, 0.85cqw, 0.56rem);
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: #8a7660;
+  white-space: nowrap; pointer-events: none;
+  transition: color 0.3s ease;
+}
+.tv.is-live .tvknob--power .tvknob__state { color: #ff9d4d; }
+
+/* The input is the keyboard handle and nothing else. Without this it paints
+   as a native range slider: a horizontal track with a thumb, straight across
+   the cabinet. */
+.tvknob input {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+}
+
+.tvknob:focus-within { box-shadow: 0 0 0 3px var(--accent); }
+
+.tv__card {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: #000; z-index: 1; opacity: 0;
+  transition: opacity .25s steps(2, end);
+  pointer-events: none;
+}
+.tv__card.is-up { opacity: 1; }
+
+/* phones: the later .work grid rule overrode the single-column one, and the
+   fixed caption under the eyes was wider than the screen */
+@media (max-width: 900px) {
+  .work { grid-template-columns: 1fr; }
+  .work__body { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .intro-cap { left: 0; right: 0; width: 100%; box-sizing: border-box; transform: translateY(0.6rem); }
+  .intro-cap.is-up { transform: translateY(0); }
+}
+
+/* ── the television takes the head's place in the hero ───────── */

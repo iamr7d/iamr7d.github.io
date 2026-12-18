@@ -1,0 +1,96 @@
+/* research-first opening (Dec 2026): the story moved behind "Read my story" (/?story) */
+
+/* without the story, the hero no longer slides up under it */
+html.no-story .bloom { display: none; }
+html.no-story .bloom + .hero, html.no-story .hero { margin-top: 0; }
+html.no-story .loader { display: none; }
+
+.intro {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(7rem, 16vh, 10rem) clamp(1.1rem, 4vw, 4rem) clamp(3rem, 8vh, 5rem);
+}
+.intro__k {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.85;
+  margin: 0 0 1rem;
+}
+.intro__name {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.4rem;
+}
+.intro__lede {
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  line-height: 1.45;
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+.intro__note {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 40rem;
+  opacity: 0.75;
+  margin: 0 0 1.6rem;
+}
+.intro__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.intro__links a {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.intro__links a:hover, .intro__links a:focus-visible { border-color: var(--ink); background: rgba(201, 166, 255, 0.08); }
+.intro__links .intro__cv { background: var(--ink); color: #111; border-color: var(--ink); font-weight: 600; }
+.intro__links .intro__story { border-style: dashed; }
+.intro__photo {
+  width: clamp(9rem, 18vw, 14rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+@media (max-width: 720px) {
+  .intro { grid-template-columns: 1fr; }
+  .intro__photo { order: -1; width: 8rem; }
+}
+
+/* featured research: title, authors, venue, one line, buttons */
+.feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+.feat li { padding-bottom: 1.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.feat li:last-child { border-bottom: 0; }
+.feat h3 { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.3; margin: 0 0 0.35rem; }
+.feat .feat__by { font-size: 0.92rem; opacity: 0.75; margin: 0 0 0.5rem; }
+.feat .feat__status { color: var(--ink); opacity: 0.95; }
+.feat p { margin: 0 0 0.7rem; line-height: 1.55; }
+.feat__btns { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.feat__btns a {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+}
+.feat__btns a:hover, .feat__btns a:focus-visible { border-color: var(--ink); }
+
+/* placeholder for his own words; must be gone before publishing */
+.feat__todo { color: #ffb86b; font-style: italic; }
