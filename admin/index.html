@@ -106,11 +106,21 @@ select.st{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;p
 </style>
 </head>
 <body>
-<div id="app">
+<div id="lock">
+  <form id="f" class="glass" autocomplete="off">
+    <a class="name" href="/">Rahulraj P V</a>
+    <h1>Tracker</h1>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button>Open</button>
+    <p class="err" id="err"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
   <div class="bar"><div class="bar__in glass">
     <a class="name" href="/">Rahulraj P V</a>
     <nav class="nav"><a href="#deadlines">Deadlines</a><a href="#apps">Applications</a></nav>
-    <a class="pill dark" href="/">Portfolio ↗</a>
+    <button class="pill dark" id="out">Lock</button>
   </div></div>
 
   <div class="wrap">
@@ -149,11 +159,20 @@ select.st{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;p
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const LS = { get: k => { try { return JSON.parse(localStorage.getItem("trk:" + k)) } catch { return null } }, set: (k, v) => localStorage.setItem("trk:" + k, JSON.stringify(v)) };
 const hash = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
 let DATA = null, ticks = {}, stOver = {}, starOnly = false, limit = 60;
 const openSet = new Set();
 
+async function decrypt(pw) {
+  const r = await fetch("data.enc.json?" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("nodata");
+  const e = await r.json();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(e.salt), iterations: e.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(e.iv) }, key, b64(e.ct))));
+}
 
 const LABEL = { applied: "Applied", interview: "Interview", offer: "Offer / accepted", rejected: "Rejected", draft: "To do", closed: "Skipped / closed", other: "Other" };
 const COLOR = { applied: "var(--blue)", interview: "var(--green)", offer: "#0f6a36", rejected: "#aaa", draft: "var(--amber)" };
@@ -294,8 +313,12 @@ $("stats").addEventListener("click", e => { const s = e.target.closest(".stat");
 $("dstar").onclick = () => { starOnly = !starOnly; $("dstar").classList.toggle("on", starOnly); renderDeadlines(); };
 $("moreBtn").onclick = () => { limit += 80; renderApps(); };
 
-fetch("data.json?" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => { DATA = d; prep(); renderAll(); })
-  .catch(() => { $("built").textContent = "Could not load the data."; });
+$("f").addEventListener("submit", async e => {
+  e.preventDefault(); $("err").textContent = "Opening…";
+  try { DATA = await decrypt($("pw").value); $("pw").value = ""; prep(); $("lock").hidden = true; $("app").hidden = false; renderAll(); }
+  catch (x) { $("err").textContent = x.message === "nodata" ? "No data uploaded yet." : "Wrong password."; $("pw").value = ""; $("pw").focus(); }
+});
+$("out").onclick = () => { DATA = null; openSet.clear(); $("dl").innerHTML = $("al").innerHTML = ""; $("app").hidden = true; $("lock").hidden = false; $("err").textContent = ""; scrollTo(0, 0); };
 })();
 </script>
 </body>
