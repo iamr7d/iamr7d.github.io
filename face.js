@@ -179,7 +179,7 @@ void main(){
   let mx = 0, my = 0, tx = 0, ty = 0;
   addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5); ty = ((e.clientY - r.top) / r.height - .5); });
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   const CYCLE = 46;                     // seconds: pour and fill, hold, drain
   function state(t) {
     const c = t % CYCLE;

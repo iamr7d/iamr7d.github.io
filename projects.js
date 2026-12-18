@@ -1,6 +1,6 @@
 /* Live centrepieces for the Creative projects screens. */
 (() => {
-  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = false;
   const seen = (el, fn) => new IntersectionObserver(es => fn(es[0].isIntersecting), { rootMargin: "200px" }).observe(el);
 
   /* ── JOY: the film seen through a moving fovea ───────────────
@@ -192,7 +192,7 @@
      Its own names throughout: ShadowStage above shares this scope. */
   var dna = document.querySelector("#p-ndna .dna");
   if (!dna) return;
-  var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var REDUCED = false;
   var whenSeen = function (el, start, stop) { new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }).observe(el); };
   var GENRES = [
     { k: "drama", name: "Drama", c: "#6aa8ff" },

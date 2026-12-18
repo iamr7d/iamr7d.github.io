@@ -69,7 +69,7 @@ img, video { display: block; max-width: 100%; }
   .sec { padding-top: 38px; margin-top: 26px; }
   .foot { padding: 22px 18px 34px; }
 }
-@media (prefers-reduced-motion: reduce) { .lens, .work__media img, .work__media video { transition: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .lens, .work__media img, .work__media video { transition: none; } }
 
 /* publications, education, experience, awards, talks */
 .pubs { list-style: none; margin: 0; padding: 0; max-width: 900px; display: grid; gap: 16px; }
@@ -141,7 +141,7 @@ img, video { display: block; max-width: 100%; }
   .mirror { height: min(62vh, 520px); }
   .corner { font-size: 12px; } .corner--l { left: 16px; } .corner--r { right: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .mirror { animation: none; } .mirror__glass img { animation: none; } .mirror__glass img:first-child { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .mirror { animation: none; } .mirror__glass img { animation: none; } .mirror__glass img:first-child { opacity: 1; } }
 
 /* background from the reference: warm off-white with a thin grid */
 body { background-color: #f4f3ef;
@@ -468,7 +468,7 @@ body { background-image:
 .who__scrap { position: absolute; z-index: 0; left: -14%; top: -12%; width: 128%; height: auto; opacity: .95; }
 .who__scrap path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scrap 3.2s cubic-bezier(.45,.1,.3,1) .3s forwards; }
 @keyframes scrap { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .who__scrap path { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .who__scrap path { animation: none; stroke-dashoffset: 0; } }
 .who__photo--cut img { filter: none !important; object-fit: contain !important; }
 /* bust in a circle: gradient disc behind the body, head breaking out of the top, the scrawl around the head */
 .who__photo--cut { width: 300px; }
@@ -500,7 +500,7 @@ body { background-image:
 .who__photo--cut img { position: relative; z-index: 1; }
 .who__doodle .dd { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scrap 2.4s cubic-bezier(.45,.1,.3,1) .2s forwards; }
 .who__doodle .dd:not(.dd--fill) { animation-delay: 1.6s; animation-duration: 1s; }
-@media (prefers-reduced-motion: reduce) { .who__doodle .dd { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .who__doodle .dd { animation: none; stroke-dashoffset: 0; } }
 @media (max-width: 900px) { .who { padding: 96px 16px 24px !important; } .who__text { order: 0; } }
 
 /* full shoulders: wider cut-out; fewer, fainter grid lines */
@@ -519,7 +519,7 @@ body { background-image:
 .who__doodle .dd--x { animation-delay: 2s !important; animation-duration: .8s !important; }
 .who__doodle .dd-dot { opacity: 0; animation: ddot .4s ease 2.4s forwards; }
 @keyframes ddot { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .who__doodle .dd-dot { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .who__doodle .dd-dot { animation: none; opacity: 1; } }
 .who__hi { font-family: "Unbounded", "Inter", sans-serif !important; font-weight: 700 !important; font-size: 46px !important; line-height: 1.08 !important; letter-spacing: -.02em !important; }
 .who__hi span:first-child { font-weight: 400; }
 @media (max-width: 900px) { .who__hi { font-size: 32px !important; } }
@@ -540,7 +540,7 @@ body { background-image:
 .who__doodle > :nth-child(3n+1) { --dx: -6px; --dy: 4px;  --dr: -14deg; --t: 9.5s; }
 .who__doodle > :nth-child(3n+2) { --dx: 3px;  --dy: 6px;  --dr: 22deg;  --t: 11s; }
 @keyframes drift { from { translate: 0 0; rotate: 0deg; } to { translate: var(--dx, 4px) var(--dy, -5px); rotate: var(--dr, 12deg); } }
-@media (prefers-reduced-motion: reduce) { .who__doodle .dd, .who__doodle .dd-dot { animation: none !important; stroke-dashoffset: 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .who__doodle .dd, .who__doodle .dd-dot { animation: none !important; stroke-dashoffset: 0; opacity: 1; } }
 .who__doodle > g:nth-child(3n) > * { --dx: 5px; --dy: -7px; --dr: 18deg; --t: 7s; }
 .who__doodle > g:nth-child(3n+1) > * { --dx: -6px; --dy: 4px; --dr: -14deg; --t: 9.5s; }
 .who__doodle > g:nth-child(3n+2) > * { --dx: 3px; --dy: 6px; --dr: 22deg; --t: 11s; }
@@ -548,7 +548,7 @@ body { background-image:
 .who__doodle > :nth-child(3n), .who__doodle > g:nth-child(3n) > *       { --dx: 12px;  --dy: -14px; --dr: 40deg;  --t: 4.5s !important; }
 .who__doodle > :nth-child(3n+1), .who__doodle > g:nth-child(3n+1) > *   { --dx: -14px; --dy: 9px;   --dr: -35deg; --t: 5.5s !important; }
 .who__doodle > :nth-child(3n+2), .who__doodle > g:nth-child(3n+2) > *   { --dx: 9px;   --dy: 13px;  --dr: 50deg;  --t: 6.5s !important; }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) {
   .who__doodle .dd--x, .who__doodle .dd:not(.dd--fill) { animation: drift var(--t, 6s) ease-in-out infinite alternate !important; stroke-dashoffset: 0; }
   .who__doodle .dd-dot { animation: drift var(--t, 6s) ease-in-out infinite alternate !important; opacity: 1; }
 }
@@ -1316,7 +1316,7 @@ main.wrap .sec > h2, main.wrap .sec > div > h2 { font: 600 40px/1 Fraunces, Geor
 .who__specs .sp { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scrap 1.1s cubic-bezier(.45,.1,.3,1) 1.9s forwards; }
 .who__specs .sp--2 { opacity: .7; animation-delay: 2.4s; }
 .who__specs .sp--x { animation-delay: 2.9s; animation-duration: .5s; }
-@media (prefers-reduced-motion: reduce) { .who__specs .sp { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .who__specs .sp { animation: none; stroke-dashoffset: 0; } }
 /* tighter project screens; height set from content by projects.js */
 .stage--cp { padding: 34px 20px !important; }
 @media (min-width: 1280px) { .stage--cp, #p-pitute.stage--cp, #p-dino.stage--cp { min-height: 0 !important; } }
@@ -1325,7 +1325,7 @@ main.wrap .sec > h2, main.wrap .sec > div > h2 { font: 600 40px/1 Fraunces, Geor
 .cp-sep path, .cp-sep circle { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s cubic-bezier(.45,.1,.3,1); }
 .cp-sep.is-drawn path, .cp-sep.is-drawn circle { stroke-dashoffset: 0; }
 .cp-sep.is-drawn :nth-child(2) { transition-delay: .35s; } .cp-sep.is-drawn :nth-child(3) { transition-delay: .6s; } .cp-sep.is-drawn :nth-child(4) { transition-delay: .8s; }
-@media (prefers-reduced-motion: reduce) { .cp-sep path, .cp-sep circle { stroke-dashoffset: 0; transition: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 0px) { .cp-sep path, .cp-sep circle { stroke-dashoffset: 0; transition: none; } }
 /* header: frosted bar once scrolled */
 .top3.hdr { transition: background .3s, box-shadow .3s; }
 .top3.hdr.is-scrolled { background: rgba(244,243,239,.82) !important; -webkit-backdrop-filter: blur(14px) saturate(160%) !important; backdrop-filter: blur(14px) saturate(160%) !important; box-shadow: 0 1px 0 rgba(0,0,0,.06) !important; padding-top: 10px !important; padding-bottom: 10px !important; }

@@ -21,7 +21,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 export function initDino(stage) {
-  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = false;  /* the walk always plays; it is the point of the piece */
   const box = stage.querySelector(".dino__canvas");
   const waves = stage.querySelector(".dino__waves");
   const audio = document.getElementById("dino-a-call");

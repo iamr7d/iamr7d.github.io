@@ -184,7 +184,7 @@
      The display does not sit on one colour. The palette drifts slowly
      through violet -> magenta -> amber, and it desaturates towards grey
      as she goes off-station, so the colour itself reports the tuning. */
-  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var REDUCED = false;
   var HUE_LO = 258, HUE_SPAN = 116;      /* violet round to amber */
   var BARS = 56;
   var SOURCE_RATE = 22050;   /* the intro was downsampled to this */
@@ -330,7 +330,7 @@
      and do the same when motion is not wanted. */
   function snapTo(target) {
     if (document.hidden ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        false) {
       tuneEl.value = Math.round(target * 100);
       applyTuning();
       return;

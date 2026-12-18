@@ -2,7 +2,7 @@
    gaze: viewers' gaze points drift over a JOY film frame and gather into a heat cloud.
    flow: soft coloured lines drift behind the UAL CCI wordmark. */
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   const DPR = Math.min(devicePixelRatio || 1, 2);
 
   function fit(c) {

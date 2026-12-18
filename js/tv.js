@@ -17,7 +17,7 @@
 (function () {
   "use strict";
 
-  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var REDUCED = false;
 
   /* every set on the page runs on its own: the one in the hero and the copy
      beside Gradient's panel, each with its own knobs */
