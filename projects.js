@@ -110,7 +110,7 @@
     let D = null, dots = null, cuts = [], W = 0, H = 0, cell = 0, ox = 0, oy = 0, on = false, agents = [], sayI = -1;
     const merc = l => -Math.log(Math.tan(Math.PI / 4 + l * Math.PI / 360));
     const bucket = n => { let b = 0; while (b < cuts.length && n >= cuts[b]) b++; return b; };
-    fetch("media/map-dots.json").then(r => r.json()).then(d => {
+    new Promise(res => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); res(); } }, { rootMargin: "1200px 0px" }); o.observe(box); }).then(() => fetch("media/map-dots.json")).then(r => r.json()).then(d => {
       D = d; const b = atob(d.dots), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); dots = new Uint16Array(u.buffer);
       const v = d.countries.map(c => c.n).filter(n => n > 0).sort((a, b) => a - b);
       cuts = [1, 2, 3, 4, 5].map(q => v[Math.floor(v.length * q / 6)] || 1);
@@ -176,7 +176,7 @@
   const btns = [...document.querySelectorAll(".dsnd")]; if (!btns.length) return;
   let cur = null, raf = 0;
   const stop = () => { if (!cur) return; cur.a.pause(); cur.b.classList.remove("is-on"); cur.b.style.setProperty("--p", 0); cancelAnimationFrame(raf); cur = null; };
-  btns.forEach(b => { const a = new Audio(b.dataset.src); a.preload = "none";
+  btns.forEach(b => { const a = new Audio(); a.preload = "none"; a.src = b.dataset.src;
     a.onended = stop;
     b.onclick = () => { const same = cur && cur.b === b; stop(); if (same) return;
       const call = document.getElementById("dino-a-call"); if (call) call.pause();

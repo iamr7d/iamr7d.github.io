@@ -415,7 +415,7 @@
      the first click or key anywhere starts the sound.
      Playback follows the viewport: the radio only sounds while it is on
      screen, so it never talks over the television further down. */
-  var inView = true, waitingForGesture = false;
+  var inView = false, waitingForGesture = false;
 
   function resumeAudio() {
     if (!on || !inView || !ctx) return;
@@ -453,7 +453,7 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       inView = es[0].isIntersecting;
-      if (!on) return;
+      if (!on) { if (inView) autoStart(); return; }
       if (inView) { startLoop(); resumeAudio(); }
       else {
         audio.pause();
@@ -467,5 +467,5 @@
   applyVolume();
   applyTuning();
   fit();
-  autoStart();
+  if (!("IntersectionObserver" in window)) { inView = true; autoStart(); }
 })();
