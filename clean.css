@@ -1660,3 +1660,15 @@ header.top3.hdr > a.mid { transition: opacity .3s, transform .3s; }
 /* no shadow behind the header pills */
 header.top3.hdr > a.mid, header.top3.hdr .hdr__nav, header.top3.hdr .hdr__nav:not(.is-open), header.top3.hdr .hdr__burger { box-shadow: inset 0 1px 0 rgba(255,255,255,.9) !important; }
 header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: none !important; }
+
+/* hover: no tilt, no layout shift; label as a tooltip under the icon */
+.hdr .hdr__nav > a:hover .nic, .hdr .hdr__ddbtn:hover .nic { transform: none !important; }
+@media (min-width: 901px) {
+  .hdr .hdr__nav > a, .hdr .hdr__ddbtn { position: relative; }
+  .hdr .ntx, .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx, .hdr .hdr__ddbtn[aria-expanded="true"] .ntx, .hdr .hdr__nav > a.on .ntx, .hdr .hdr__ddbtn.on .ntx {
+    position: absolute; top: calc(100% + 10px); left: 50%; max-width: none !important; margin: 0 !important; padding: 5px 10px; border-radius: 8px;
+    background: #111; color: #fff !important; font: 500 12px Inter, sans-serif; white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translate(-50%, -4px); transition: opacity .18s, transform .18s; }
+  .hdr .hdr__nav > a:hover .ntx, .hdr .hdr__nav > a:focus-visible .ntx, .hdr .hdr__ddbtn:hover .ntx { opacity: 1; transform: translate(-50%, 0); }
+  .hdr .hdr__ddbtn[aria-expanded="true"] .ntx { opacity: 0 !important; }
+}
