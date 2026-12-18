@@ -43,7 +43,7 @@
   var cv = document.createElement("canvas"); cv.className = "who__intro"; cv.setAttribute("aria-hidden", "true");
   var hud = document.createElement("div"); hud.className = "who__load"; hud.setAttribute("role", "status");
   hud.innerHTML = "<b>0%</b><span>loading frames</span>";
-  fig.appendChild(cv); fig.appendChild(hud);
+  fig.appendChild(cv); document.body.appendChild(hud);
   var num = hud.querySelector("b"), lab = hud.querySelector("span"), ctx = cv.getContext("2d"), offY = 0;
 
   function Z() { return parseFloat(getComputedStyle(root).zoom) || 1; }

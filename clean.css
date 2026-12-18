@@ -1731,17 +1731,17 @@ header.top3.hdr, header.top3.hdr::before, header.top3.hdr::after { box-shadow: n
 
 /* ---- first-load intro: blank page, portrait fills with numbered gradient cells, small % rides the edge ---- */
 html.js-intro { overflow: hidden; }
-.js-intro body > *:not(.who) { opacity: 0 !important; pointer-events: none !important; }
+.js-intro body > *:not(.who):not(.who__load) { opacity: 0 !important; pointer-events: none !important; }
 .js-intro .who__text, .js-intro .who__doodle, .js-intro .who__scrap { opacity: 0 !important; }
 .js-intro .who__photo--cut img { opacity: 0 !important; }
 .js-intro .who__fall, .js-intro .who__matrix { opacity: 0 !important; }
 .intro-play ~ *, .intro-after .top3 { animation: wiFade .7s ease backwards; }
 .who__intro { position: absolute; z-index: 2; pointer-events: none; }
-.who__load { position: absolute; z-index: 4; left: calc(100% + 18px); top: 50%; transform: translateY(-50%); display: grid; justify-items: start; gap: 8px; white-space: nowrap; pointer-events: none; transition: opacity .5s ease, transform .5s ease; }
+.who__load { position: fixed; z-index: 9999; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; white-space: nowrap; pointer-events: none; transition: opacity .5s ease; }
 .who__load b { display: none !important; font: 600 64px/1 "Fraunces", Georgia, serif; color: #111; font-variant-numeric: tabular-nums; letter-spacing: -.02em; min-width: 3.4ch; text-align: center; text-shadow: 0 0 2px #f4f3ef, 0 0 14px #f4f3ef, 0 0 28px rgba(244,243,239,.9); }
 .who__load span { font: 600 13px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: #ff3d00; text-shadow: 0 0 6px #f4f3ef, 0 0 12px #f4f3ef; }
-.who__load.is-done { opacity: 0; transform: translateY(-50%) translateX(8px); }
-@media (max-width: 900px) { .who__load { left: auto; right: 6px; top: 40%; } }
+.who__load.is-done { opacity: 0; }
+
 
 x-c, x-w { display: inline-block; white-space: pre; }
 .intro-play .who__hi x-c { animation: wiChar .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 32ms); }
