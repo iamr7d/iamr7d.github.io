@@ -63,3 +63,23 @@
     const i = document.createElement("i"); i.className = "hic"; i.innerHTML = I[k]; a.prepend(i);
   });
 })();
+
+/* Icons for the top menu */
+(() => {
+  const S = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const I = {
+    "#about": S('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.8-6 7-6s6 2.2 7 6"/>'),
+    "proj": S('<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>'),
+    "#research-projects": S('<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 005.9 21h12.2a1.6 1.6 0 001.4-2.5L14 9V3"/><path d="M7.5 15h9"/>'),
+    "#publications": S('<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>'),
+    "#awards": S('<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a2.5 2.5 0 003 3.5M16 6h3a2.5 2.5 0 01-3 3.5M12 13v4M8.5 21h7M9.5 17h5"/>'),
+    "#talks": S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>'),
+    "#films": S('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>'),
+    "#story": S('<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3 3 0 000-6h-5a3 3 0 010-6H16"/>'),
+    "mailto": S('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>')
+  };
+  const nav = document.getElementById("hdrNav"); if (!nav) return;
+  const put = (el, k) => { if (!I[k] || el.querySelector(".nic")) return; const i = document.createElement("i"); i.className = "nic"; i.innerHTML = I[k]; el.prepend(i); };
+  nav.querySelectorAll(":scope > a").forEach(a => { const h = a.getAttribute("href") || ""; put(a, h.startsWith("mailto") ? "mailto" : h); });
+  const dd = nav.querySelector(".hdr__ddbtn"); if (dd) put(dd, "proj");
+})();

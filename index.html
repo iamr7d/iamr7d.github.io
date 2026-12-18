@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wdth,wght@112..125,800&family=Unbounded:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
-<link rel="stylesheet" href="clean.css?v=221">
+<link rel="stylesheet" href="clean.css?v=223">
 <link rel="stylesheet" href="peeli-modal.css?v=21">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,400,100,1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tv.css?v=1">
@@ -25,7 +25,7 @@
       <button type="button" class="hdr__ddbtn" aria-expanded="false" aria-controls="hdrProj">Projects <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg></button>
       <div class="hdr__panel" id="hdrProj"><p class="hdr__grp">Research</p><a href="#p-joy"><b>JOY</b><span>An artificial viewer</span></a><a href="#p-adam"><b>ADAM</b><span>An artificial participant</span></a><a href="#p-track"><b>animtrack</b><span>Tracking animated characters</span></a><a href="#p-engage"><b>Viewer engagement</b><span>An audience read frame by frame</span></a><a href="#p-ndna"><b>Narrative DNA</b><span>Scripts read as a sequence</span></a><a href="#p-gradient"><b>Gradient</b><span>An AI newsroom</span></a><a href="#p-dino"><b>DinoSynthesis</b><span>What a dinosaur sounded like</span></a><p class="hdr__grp">Art</p><a href="#p-kannadi"><b>Kannadi</b><span>A mirror that dreams</span></a><a href="#p-mayilpeeli"><b>Mayilpeeli</b><span>How the feather is seen</span></a><a href="#p-silhouette"><b>Silhouette</b><span>Kerala&rsquo;s shadow puppetry, in code</span></a><p class="hdr__grp">Built tools</p><a href="#p-pitute"><b>pitute</b><span>Research opportunities, mapped</span></a><a href="#p-madhuri"><b>Madhuri</b><span>A campus radio run by AI</span></a><a href="#p-shoo"><b>shoo shoo</b><span>A private space for two</span></a><a href="#p-windmill"><b>windmill.ai</b><span>Decks from one line</span></a></div>
     </div>
-    <a href="research.html">Research</a>
+    <a href="#research-projects">Research</a>
     <a href="#publications">Papers</a>
     <a href="#awards">Awards</a>
     <a href="#talks">Talks</a>
@@ -868,7 +868,7 @@ n.classList.add("mid--hide");new IntersectionObserver(function(e){n.classList.to
 <script src="js/tv.js?v=2"></script>
 <script src="js/radio.js?v=3"></script>
 <script src="js/agents.js?v=1"></script>
-<script src="js/header.js?v=4" defer></script>
+<script src="js/header.js?v=5" defer></script>
 <script src="projects.js?v=27"></script>
 <script type="module">const es=document.getElementById("eng-stage");if(es){const io2=new IntersectionObserver(e=>{if(e[0].isIntersecting){io2.disconnect();import("./js/engage.js?v=3").then(m=>m.initEngage(es));}},{rootMargin:"600px"});io2.observe(es);}const st=document.getElementById("dino-stage");if(st){const go=()=>import("./js/dino.js?v=2").then(m=>m.initDino(st));const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go();}},{rootMargin:"600px"});io.observe(st);}</script>
 <script src="thread.js?v=8"></script>
